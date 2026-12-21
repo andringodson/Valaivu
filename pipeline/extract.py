@@ -44,7 +44,8 @@ def read(path):
     data = Extract()
     wkb = osmium.geom.WKBFactory()
     boundary = osmium.filter.TagFilter(("boundary", "administrative"))
-    for obj in osmium.FileProcessor(path).with_areas(boundary):
+    tagged = osmium.filter.KeyFilter("highway", "boundary")
+    for obj in osmium.FileProcessor(path).with_areas(boundary).with_filter(tagged):
         if obj.is_way() and "highway" in obj.tags:
             _add_way(data, obj)
         elif obj.is_area() and obj.tags.get("boundary") == "administrative":
