@@ -51,4 +51,15 @@ jobs:
           path: bin
           key: antt-${{ runner.os }}-${{ env.RATTLE_SHA }}
 
-      - run: bin/antt help | head -40
+      # A fresh cache folder, so the recheck reads only what this run wrote.
+      - name: Check the proof
+        run: |
+          echo "ANTT_CACHE_DIR=$(mktemp -d)" >> "$GITHUB_ENV"
+          . "$GITHUB_ENV"
+          export ANTT_CACHE_DIR
+          bin/antt check proof/src
+
+      - name: Recheck with the slow kernel and print the statements
+        run: |
+          bin/antt-core --allow-native-ext nat --show valaivu.safe --show valaivu.multiple_of_5 \
+            --show valaivu.largest --show valaivu.tight --show valaivu.monotone "$ANTT_CACHE_DIR"
