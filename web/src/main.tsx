@@ -1,0 +1,49 @@
+import { Refine } from '@refinedev/core'
+import routerProvider from '@refinedev/react-router'
+import { lazy, StrictMode, Suspense } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Link, NavLink, Outlet, Route, Routes } from 'react-router'
+import { dataProvider } from './data'
+import './styles.css'
+
+const Console = lazy(() => import('./pages/Console'))
+const Method = lazy(() => import('./pages/Method'))
+
+function Layout() {
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="top">
+        <Link className="brand" to="/">Valaivu <span lang="ta">வளைவு</span></Link>
+        <nav className="nav" aria-label="Main">
+          <NavLink to="/" end>Bends</NavLink>
+          <NavLink to="/method">Method</NavLink>
+        </nav>
+      </header>
+      <main id="main" tabIndex={-1}>
+        <Suspense fallback={<p className="page" role="status">Loading…</p>}><Outlet /></Suspense>
+      </main>
+    </>
+  )
+}
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <Refine
+        dataProvider={dataProvider}
+        routerProvider={routerProvider}
+        resources={[{ name: 'bends', list: '/', show: '/bend/:id' }]}
+        options={{ disableTelemetry: true, syncWithLocation: true }}
+      >
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Console />} />
+            <Route path="method" element={<Method />} />
+            <Route path="*" element={<div className="page"><h1>Page not found</h1><p><Link to="/">Go to the bend list</Link></p></div>} />
+          </Route>
+        </Routes>
+      </Refine>
+    </BrowserRouter>
+  </StrictMode>,
+)
