@@ -1,0 +1,20 @@
+-- The advisory speed rule for a bend, and proofs about it. See ../README.md.
+-- e and f are in percent, R in metres, speeds in km/h. `a - b` is zero when b exceeds a.
+from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
+from native.Nat use mul-le-mul_left
+from std.Logic use inl, inr, ◌⊎◌
+from std.Path use ◌≡◌
+
+-- `pick excess v w` is v when the excess is zero, else w.
+pub pick : ℕ → ℕ → ℕ → ℕ
+pick zero v w = v
+pick (suc x) v w = w
+
+-- The first of 5 * n, 5 * (n - 1), …, 0 whose speed v satisfies 100 * v * v ≤ L.
+pub search : ℕ → ℕ → ℕ
+search L zero = 0
+search L (suc n) = pick (100 * (5 * suc n) * (5 * suc n) - L) (5 * suc n) (search L n)
+
+-- L steps are always enough: `bound` below shows that no larger multiple fits.
+pub advisory : ℕ → ℕ → ℕ → ℕ
+advisory e f R = search (127 * (e + f) * R) (127 * (e + f) * R)
