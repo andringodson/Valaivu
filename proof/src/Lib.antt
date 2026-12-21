@@ -49,3 +49,29 @@ search_multiple L (suc n) = pick_multiple _ (suc n) (search L n) (search_multipl
 pub multiple_of_5 : (e f R : ℕ) → (k : ℕ) × (advisory e f R ≡ 5 * k)
 unfolding advisory
 multiple_of_5 e f R = search_multiple (127 * (e + f) * R) (127 * (e + f) * R)
+
+pick_largest : (L n w k x : ℕ) → x ≡ 100 * (5 * suc n) * (5 * suc n) - L
+    → k ≤ suc n → 100 * (5 * k) * (5 * k) ≤ L → (k ≤ n → 5 * k ≤ w)
+    → 5 * k ≤ pick x (5 * suc n) w
+unfolding pick
+pick_largest L n w k zero e le fits ih = omega
+pick_largest L n w k (suc x) e le fits ih = go omega
+  where
+    go : (k ≤ n) ⊎ (k ≡ suc n) → 5 * k ≤ w
+    go (inl h) = ih h
+    go (inr p) = absurd (omega (rw p at fits))
+
+search_largest : (L n k : ℕ) → k ≤ n → 100 * (5 * k) * (5 * k) ≤ L → 5 * k ≤ search L n
+unfolding search
+search_largest L zero k le fits = omega
+search_largest L (suc n) k le fits =
+    pick_largest L n (search L n) k _ refl le fits (λ h. search_largest L n k h fits)
+
+bound : (L k : ℕ) → 100 * (5 * k) * (5 * k) ≤ L → k ≤ L
+bound L zero fits = omega
+bound L (suc k) fits = omega
+
+-- Every multiple of 5 that satisfies the inequality is at most the advisory speed.
+pub largest : (e f R k : ℕ) → 100 * (5 * k) * (5 * k) ≤ 127 * (e + f) * R → 5 * k ≤ advisory e f R
+unfolding advisory
+largest e f R k fits = search_largest _ _ k (bound _ k fits) fits
