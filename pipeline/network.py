@@ -7,6 +7,8 @@ from math import atan2, cos, degrees, hypot, radians
 M_PER_DEG = 111_320
 # Largest change of direction, in degrees, that still counts as going straight on at a junction.
 STRAIGHT_ON = 45
+# Two ways meeting at a sharper point than this are different roads, even with no third way there.
+REVERSAL = 135
 HEADING_M = 20
 
 
@@ -53,7 +55,7 @@ def _pair_ends(ways):
             if a[0].oneway and b[0].oneway and a[1] == b[1]:
                 continue
             turn = _deflection(a, b)
-            if not junction or turn < STRAIGHT_ON:
+            if turn < (REVERSAL if not junction else STRAIGHT_ON):
                 options.append((a[0].road != b[0].road, turn, a, b))
         for *_, a, b in sorted(options, key=lambda o: o[:2]):
             if a not in partner and b not in partner:
