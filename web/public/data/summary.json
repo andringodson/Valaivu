@@ -1,0 +1,552 @@
+{
+ "generated_at": "2026-12-21T23:37:18+00:00",
+ "osm_timestamp": "2026-12-20T21:21:20Z",
+ "state": {
+  "count": 23165,
+  "by_conf": {
+   "A": 3067,
+   "B": 8878,
+   "C": 11220
+  },
+  "by_class": {
+   "primary": 5963,
+   "secondary": 15620,
+   "trunk": 1582
+  },
+  "score_50_plus": 9733
+ },
+ "districts": {
+  "Ariyalur": {
+   "count": 297,
+   "by_conf": {
+    "A": 28,
+    "B": 108,
+    "C": 161
+   },
+   "by_class": {
+    "primary": 118,
+    "secondary": 164,
+    "trunk": 15
+   },
+   "score_50_plus": 171
+  },
+  "Chengalpattu": {
+   "count": 313,
+   "by_conf": {
+    "A": 70,
+    "B": 119,
+    "C": 124
+   },
+   "by_class": {
+    "primary": 94,
+    "secondary": 188,
+    "trunk": 31
+   },
+   "score_50_plus": 120
+  },
+  "Chennai": {
+   "count": 384,
+   "by_conf": {
+    "A": 88,
+    "B": 145,
+    "C": 151
+   },
+   "by_class": {
+    "primary": 150,
+    "secondary": 227,
+    "trunk": 7
+   },
+   "score_50_plus": 167
+  },
+  "Coimbatore": {
+   "count": 1613,
+   "by_conf": {
+    "A": 247,
+    "B": 646,
+    "C": 720
+   },
+   "by_class": {
+    "primary": 452,
+    "secondary": 1072,
+    "trunk": 89
+   },
+   "score_50_plus": 593
+  },
+  "Cuddalore": {
+   "count": 659,
+   "by_conf": {
+    "A": 77,
+    "B": 262,
+    "C": 320
+   },
+   "by_class": {
+    "primary": 137,
+    "secondary": 500,
+    "trunk": 22
+   },
+   "score_50_plus": 333
+  },
+  "Dharmapuri": {
+   "count": 522,
+   "by_conf": {
+    "A": 55,
+    "B": 172,
+    "C": 295
+   },
+   "by_class": {
+    "primary": 78,
+    "secondary": 421,
+    "trunk": 23
+   },
+   "score_50_plus": 211
+  },
+  "Dindigul": {
+   "count": 1987,
+   "by_conf": {
+    "A": 216,
+    "B": 912,
+    "C": 859
+   },
+   "by_class": {
+    "primary": 291,
+    "secondary": 1670,
+    "trunk": 26
+   },
+   "score_50_plus": 720
+  },
+  "Erode": {
+   "count": 806,
+   "by_conf": {
+    "A": 88,
+    "B": 266,
+    "C": 452
+   },
+   "by_class": {
+    "primary": 181,
+    "secondary": 518,
+    "trunk": 107
+   },
+   "score_50_plus": 316
+  },
+  "Kallakurichi": {
+   "count": 473,
+   "by_conf": {
+    "A": 43,
+    "B": 198,
+    "C": 232
+   },
+   "by_class": {
+    "primary": 64,
+    "secondary": 408,
+    "trunk": 1
+   },
+   "score_50_plus": 236
+  },
+  "Kanchipuram": {
+   "count": 229,
+   "by_conf": {
+    "A": 54,
+    "B": 94,
+    "C": 81
+   },
+   "by_class": {
+    "primary": 102,
+    "secondary": 116,
+    "trunk": 11
+   },
+   "score_50_plus": 104
+  },
+  "Kanniyakumari": {
+   "count": 390,
+   "by_conf": {
+    "A": 37,
+    "B": 140,
+    "C": 213
+   },
+   "by_class": {
+    "primary": 144,
+    "secondary": 209,
+    "trunk": 37
+   },
+   "score_50_plus": 144
+  },
+  "Karur": {
+   "count": 388,
+   "by_conf": {
+    "A": 60,
+    "B": 149,
+    "C": 179
+   },
+   "by_class": {
+    "primary": 84,
+    "secondary": 300,
+    "trunk": 4
+   },
+   "score_50_plus": 189
+  },
+  "Krishnagiri": {
+   "count": 783,
+   "by_conf": {
+    "A": 121,
+    "B": 264,
+    "C": 398
+   },
+   "by_class": {
+    "primary": 147,
+    "secondary": 577,
+    "trunk": 59
+   },
+   "score_50_plus": 279
+  },
+  "Madurai": {
+   "count": 632,
+   "by_conf": {
+    "A": 68,
+    "B": 230,
+    "C": 334
+   },
+   "by_class": {
+    "primary": 161,
+    "secondary": 422,
+    "trunk": 49
+   },
+   "score_50_plus": 281
+  },
+  "Mayiladuthurai": {
+   "count": 293,
+   "by_conf": {
+    "A": 36,
+    "B": 118,
+    "C": 139
+   },
+   "by_class": {
+    "primary": 68,
+    "secondary": 183,
+    "trunk": 42
+   },
+   "score_50_plus": 143
+  },
+  "Nagapattinam": {
+   "count": 320,
+   "by_conf": {
+    "A": 78,
+    "B": 113,
+    "C": 129
+   },
+   "by_class": {
+    "primary": 121,
+    "secondary": 192,
+    "trunk": 7
+   },
+   "score_50_plus": 128
+  },
+  "Namakkal": {
+   "count": 1166,
+   "by_conf": {
+    "A": 168,
+    "B": 471,
+    "C": 527
+   },
+   "by_class": {
+    "primary": 277,
+    "secondary": 886,
+    "trunk": 3
+   },
+   "score_50_plus": 464
+  },
+  "Nilgiris": {
+   "count": 1776,
+   "by_conf": {
+    "A": 150,
+    "B": 733,
+    "C": 893
+   },
+   "by_class": {
+    "primary": 426,
+    "secondary": 1014,
+    "trunk": 336
+   },
+   "score_50_plus": 593
+  },
+  "Perambalur": {
+   "count": 267,
+   "by_conf": {
+    "A": 21,
+    "B": 87,
+    "C": 159
+   },
+   "by_class": {
+    "primary": 71,
+    "secondary": 188,
+    "trunk": 8
+   },
+   "score_50_plus": 157
+  },
+  "Pudukkottai": {
+   "count": 711,
+   "by_conf": {
+    "A": 92,
+    "B": 287,
+    "C": 332
+   },
+   "by_class": {
+    "primary": 135,
+    "secondary": 558,
+    "trunk": 18
+   },
+   "score_50_plus": 329
+  },
+  "Ramanathapuram": {
+   "count": 333,
+   "by_conf": {
+    "A": 39,
+    "B": 107,
+    "C": 187
+   },
+   "by_class": {
+    "primary": 67,
+    "secondary": 222,
+    "trunk": 44
+   },
+   "score_50_plus": 147
+  },
+  "Ranipet": {
+   "count": 189,
+   "by_conf": {
+    "A": 29,
+    "B": 65,
+    "C": 95
+   },
+   "by_class": {
+    "primary": 96,
+    "secondary": 89,
+    "trunk": 4
+   },
+   "score_50_plus": 67
+  },
+  "Salem": {
+   "count": 1206,
+   "by_conf": {
+    "A": 186,
+    "B": 469,
+    "C": 551
+   },
+   "by_class": {
+    "primary": 370,
+    "secondary": 781,
+    "trunk": 55
+   },
+   "score_50_plus": 491
+  },
+  "Sivagangai": {
+   "count": 422,
+   "by_conf": {
+    "A": 50,
+    "B": 145,
+    "C": 227
+   },
+   "by_class": {
+    "primary": 75,
+    "secondary": 290,
+    "trunk": 57
+   },
+   "score_50_plus": 172
+  },
+  "Tenkasi": {
+   "count": 408,
+   "by_conf": {
+    "A": 26,
+    "B": 149,
+    "C": 233
+   },
+   "by_class": {
+    "primary": 80,
+    "secondary": 297,
+    "trunk": 31
+   },
+   "score_50_plus": 202
+  },
+  "Thanjavur": {
+   "count": 708,
+   "by_conf": {
+    "A": 125,
+    "B": 271,
+    "C": 312
+   },
+   "by_class": {
+    "primary": 200,
+    "secondary": 467,
+    "trunk": 41
+   },
+   "score_50_plus": 336
+  },
+  "Theni": {
+   "count": 806,
+   "by_conf": {
+    "A": 72,
+    "B": 323,
+    "C": 411
+   },
+   "by_class": {
+    "primary": 230,
+    "secondary": 384,
+    "trunk": 192
+   },
+   "score_50_plus": 315
+  },
+  "Thiruvallur": {
+   "count": 577,
+   "by_conf": {
+    "A": 132,
+    "B": 188,
+    "C": 257
+   },
+   "by_class": {
+    "primary": 229,
+    "secondary": 334,
+    "trunk": 14
+   },
+   "score_50_plus": 257
+  },
+  "Thiruvarur": {
+   "count": 660,
+   "by_conf": {
+    "A": 112,
+    "B": 223,
+    "C": 325
+   },
+   "by_class": {
+    "primary": 205,
+    "secondary": 436,
+    "trunk": 19
+   },
+   "score_50_plus": 310
+  },
+  "Thoothukudi": {
+   "count": 296,
+   "by_conf": {
+    "A": 23,
+    "B": 111,
+    "C": 162
+   },
+   "by_class": {
+    "primary": 62,
+    "secondary": 207,
+    "trunk": 27
+   },
+   "score_50_plus": 168
+  },
+  "Tiruchirappalli": {
+   "count": 772,
+   "by_conf": {
+    "A": 116,
+    "B": 281,
+    "C": 375
+   },
+   "by_class": {
+    "primary": 67,
+    "secondary": 672,
+    "trunk": 33
+   },
+   "score_50_plus": 343
+  },
+  "Tirunelveli": {
+   "count": 378,
+   "by_conf": {
+    "A": 54,
+    "B": 153,
+    "C": 171
+   },
+   "by_class": {
+    "primary": 154,
+    "secondary": 206,
+    "trunk": 18
+   },
+   "score_50_plus": 179
+  },
+  "Tirupattur": {
+   "count": 256,
+   "by_conf": {
+    "A": 33,
+    "B": 89,
+    "C": 134
+   },
+   "by_class": {
+    "primary": 157,
+    "secondary": 68,
+    "trunk": 31
+   },
+   "score_50_plus": 84
+  },
+  "Tiruppur": {
+   "count": 656,
+   "by_conf": {
+    "A": 68,
+    "B": 241,
+    "C": 347
+   },
+   "by_class": {
+    "primary": 163,
+    "secondary": 465,
+    "trunk": 28
+   },
+   "score_50_plus": 311
+  },
+  "Tiruvannamalai": {
+   "count": 734,
+   "by_conf": {
+    "A": 107,
+    "B": 286,
+    "C": 341
+   },
+   "by_class": {
+    "primary": 212,
+    "secondary": 503,
+    "trunk": 19
+   },
+   "score_50_plus": 338
+  },
+  "Vellore": {
+   "count": 202,
+   "by_conf": {
+    "A": 37,
+    "B": 71,
+    "C": 94
+   },
+   "by_class": {
+    "primary": 116,
+    "secondary": 44,
+    "trunk": 42
+   },
+   "score_50_plus": 67
+  },
+  "Viluppuram": {
+   "count": 279,
+   "by_conf": {
+    "A": 30,
+    "B": 103,
+    "C": 146
+   },
+   "by_class": {
+    "primary": 88,
+    "secondary": 176,
+    "trunk": 15
+   },
+   "score_50_plus": 132
+  },
+  "Virudhunagar": {
+   "count": 274,
+   "by_conf": {
+    "A": 31,
+    "B": 89,
+    "C": 154
+   },
+   "by_class": {
+    "primary": 91,
+    "secondary": 166,
+    "trunk": 17
+   },
+   "score_50_plus": 136
+  }
+ }
+}
