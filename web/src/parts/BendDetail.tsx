@@ -7,6 +7,7 @@ import { CONFIDENCE } from './Confidence'
 import { CLASS_NAME, Road } from './Road'
 
 const { radius_min_m, radius_max_m } = model.v85_curve
+const gap = (d: number) => (d > 0 ? `${d} km/h above` : d < 0 ? `${-d} km/h below` : 'equal to')
 
 export function BendDetail({ bend: b, total, back }: { bend: Bend; total: number; back: string }) {
   const speeds = [
@@ -50,12 +51,13 @@ export function BendDetail({ bend: b, total, back }: { bend: Bend; total: number
 
       <section>
         <h2>Why it ranks here</h2>
-        <p>
-          {drop > 0
-            ? <>Traffic is modelled to arrive {drop} km/h faster than the safe speed for this radius{(b.grade_pct ?? 0) >= 4 && <>, on a {b.grade_pct}% slope</>}. </>
-            : <>Traffic is not modelled to arrive faster than the safe speed for this radius. </>}
-          Its score is {b.score} out of 100. The score comes from the shape of the road, not from crash records or traffic counts.
-        </p>
+        <p>Score {b.score} out of 100, from three parts of the road’s shape:</p>
+        <ul className="parts">
+          <li>Typical speed is {gap(b.v_typical - b.v_safe)} the safe speed.</li>
+          <li>Traffic must shed {Math.max(0, drop)} km/h between the approach and the bend.</li>
+          <li>{b.grade_pct == null ? 'Slope is not known, so it adds nothing.' : `Slope through the bend is ${b.grade_pct}%.`}</li>
+        </ul>
+        <p className="muted small">The score does not use crash records or traffic counts.</p>
       </section>
 
       <section>
