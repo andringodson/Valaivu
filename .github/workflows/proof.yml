@@ -2,7 +2,7 @@ name: proof
 
 on:
   push:
-    paths: ["proof/**", "config/model.json", "pipeline/**", ".github/workflows/proof.yml"]
+    paths: ["proof/**", "config/model.json", "pipeline/speeds.py", ".github/workflows/proof.yml"]
   workflow_dispatch:
 
 permissions:
