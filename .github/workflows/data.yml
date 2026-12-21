@@ -1,0 +1,38 @@
+name: data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 20 * * 0"
+permissions:
+  contents: write
+concurrency: data
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "WEEK=$(date +%G-%V)" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        with:
+          path: india-south.osm.pbf
+          key: osm-${{ env.WEEK }}
+      - name: Download OpenStreetMap extract
+        run: |
+          [ -f india-south.osm.pbf ] || curl -fL --retry 3 -o india-south.osm.pbf \
+            https://download.geofabrik.de/asia/india/southern-zone-latest.osm.pbf
+      - run: sudo apt-get update -q && sudo apt-get install -qy osmium-tool
+      - name: Keep only roads and administrative boundaries
+        run: |
+          osmium tags-filter india-south.osm.pbf -o roads.osm.pbf \
+            w/highway=trunk,primary,secondary,tertiary,unclassified,residential,living_street,trunk_link,primary_link,secondary_link,tertiary_link \
+            r/boundary=administrative
+          ls -l *.pbf
+          osmium fileinfo india-south.osm.pbf
+          osmium tags-filter roads.osm.pbf -o major.osm.pbf w/highway=trunk,primary,secondary
+          ls -l *.pbf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roads
+          path: major.osm.pbf
+          retention-days: 3
