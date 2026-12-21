@@ -1,11 +1,12 @@
 import { GeoJSONSource, LngLatBounds, Map, NavigationControl } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import type { FeatureCollection } from 'geojson'
 import { useEffect, useRef, useState } from 'react'
 import type { Bend } from '../data'
 
 const TILES = 'https://tiles.openfreemap.org/styles/'
 
-const toGeoJson = (bends: Bend[]): GeoJSON.FeatureCollection => ({
+const toGeoJson = (bends: Bend[]): FeatureCollection => ({
   type: 'FeatureCollection',
   features: bends.map((b) => ({
     type: 'Feature', geometry: { type: 'Point', coordinates: [b.lon, b.lat] }, properties: { id: b.id, score: b.score },
