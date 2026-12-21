@@ -9,7 +9,7 @@ from math import degrees
 WEIGHTS = {"excess": 0.3, "slowdown": 0.5, "grade": 0.2}
 SCALE = {
     "excess": 15,  # km/h of typical speed above the safe speed; the V85 model peaks near 11
-    "slowdown": 40,  # km/h drivers must shed between the approach and the safe speed
+    "slowdown": 60,  # km/h drivers must shed; the free speed (78) less the safe speed of an 11 m hairpin
     "grade": 7,  # percent; IRC:52 exceptional limit on hill roads
 }
 
