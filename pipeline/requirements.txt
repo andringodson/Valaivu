@@ -1,0 +1,5 @@
+numpy==2.2.6
+osmium==4.4.0
+pytest==9.1.1
+rasterio==1.4.4
+shapely==2.1.2
