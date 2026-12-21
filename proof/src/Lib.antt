@@ -3,7 +3,7 @@
 from Prim.Native.Nat use suc, zero, ℕ, ◌*◌, ◌+◌, ◌-◌, ◌<◌, ◌≤◌
 from native.Nat use mul-le-mul_left
 from std.Logic use inl, inr, ◌⊎◌
-from std.Path use ◌≡◌
+from std.Path use refl, ◌≡◌
 
 -- `pick excess v w` is v when the excess is zero, else w.
 pub pick : ℕ → ℕ → ℕ → ℕ
@@ -18,3 +18,19 @@ search L (suc n) = pick (100 * (5 * suc n) * (5 * suc n) - L) (5 * suc n) (searc
 -- L steps are always enough: `bound` below shows that no larger multiple fits.
 pub advisory : ℕ → ℕ → ℕ → ℕ
 advisory e f R = search (127 * (e + f) * R) (127 * (e + f) * R)
+
+pick_safe : (L v w x : ℕ) → x ≡ 100 * v * v - L → 100 * w * w ≤ L
+    → 100 * pick x v w * pick x v w ≤ L
+unfolding pick
+pick_safe L v w zero e h = omega
+pick_safe L v w (suc x) e h = h
+
+search_safe : (L n : ℕ) → 100 * search L n * search L n ≤ L
+unfolding search
+search_safe L zero = omega
+search_safe L (suc n) = pick_safe L (5 * suc n) (search L n) _ refl (search_safe L n)
+
+-- 1. Safety
+pub safe : (e f R : ℕ) → 100 * advisory e f R * advisory e f R ≤ 127 * (e + f) * R
+unfolding advisory
+safe e f R = search_safe (127 * (e + f) * R) (127 * (e + f) * R)
