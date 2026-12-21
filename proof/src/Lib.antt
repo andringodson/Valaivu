@@ -75,3 +75,16 @@ bound L (suc k) fits = omega
 pub largest : (e f R k : ℕ) → 100 * (5 * k) * (5 * k) ≤ 127 * (e + f) * R → 5 * k ≤ advisory e f R
 unfolding advisory
 largest e f R k fits = search_largest _ _ k (bound _ k fits) fits
+
+next_breaks : (L a k : ℕ) → a ≡ 5 * k → (100 * (5 * suc k) * (5 * suc k) ≤ L → 5 * suc k ≤ a)
+    → L < 100 * (a + 5) * (a + 5)
+next_breaks L a k p h = rw p (go omega)
+  where
+    go : (100 * (5 * suc k) * (5 * suc k) ≤ L) ⊎ (L < 100 * (5 * k + 5) * (5 * k + 5))
+        → L < 100 * (5 * k + 5) * (5 * k + 5)
+    go (inl fits) = absurd (omega (h fits))
+    go (inr out) = out
+
+-- 3. Tightness: the next step up breaks the inequality.
+pub tight : (e f R : ℕ) → 127 * (e + f) * R < 100 * (advisory e f R + 5) * (advisory e f R + 5)
+tight e f R = let (k, p) = multiple_of_5 e f R in next_breaks _ _ k p (largest e f R (suc k))
