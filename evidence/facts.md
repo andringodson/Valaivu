@@ -63,3 +63,34 @@ What it covers:
 - Benefit-cost ratio above 8 to 1, assuming 30 to 160 dollars per sign (Table 11, page 32).
 
 How to use it fairly: say "18% fewer injury and fatal crashes", not "18% fewer crashes". The result is American, from marked rural roads, and has not been shown for Indian traffic.
+
+## Existing Indian work on curve warnings
+
+IIT Guwahati and IIT Bombay (Prof. Akhilesh Kumar Maurya and Prof. Avijit Maji) have worked on a "smart speed warning system" that warns drivers using road geometry and vehicle location, instead of one fixed speed limit.
+Sources: [The Tribune, October 2021](https://www.tribuneindia.com/news/nation/road-safety-iit-researchers-working-on-first-of-its-kind-geography-based-smart-speed-warning-system-325816);
+[IIT Guwahati project slides](https://www.iitg.ac.in/rnd/ongoingProj/slides/civil/Civil_A%20K%20Maurya-Development%20of%20Smart%20Speed%20Warning%20System.pdf) (seen only as a search summary).
+
+- Built from field data on 45 km of four-lane NH-40 between Jorabat (Assam) and Nongpoh (Meghalaya), with 285 horizontal curves of 20 to 800 m radius.
+- Pilot studies were reported on NH-160 and NH-61. A patent was being filed in 2021.
+- It covers more than Valaivu does in one respect: it aims to warn a moving driver in real time, using measured driving data.
+- Valaivu does something different: it ranks bends over a whole state road network from open map data, so that an agency can choose where to look first. It should not be called the first geometry-based curve warning work in India.
+- **Not confirmed:** whether the system was deployed, or any measured effect on crashes. The Tribune article gives none.
+
+## How authorities pick places to treat now
+
+**Official black spot definition.** "Road Accident black spot is a stretch of National Highway of about 500m in length in which either 5 road accidents (in all three years put together involving fatalities/ grievous injuries) took place during the last 3 calendar years or 10 fatalities (in all three years put together) took place during the last 3 calendar years."
+Source: [Press Information Bureau, 29 July 2021, release 1740263](https://pib.gov.in/PressReleasePage.aspx?PRID=1740263).
+
+- The Transport Research Wing of the ministry collects the data from States and passes it to NHAI, NHIDCL and DG Roads for action (same release).
+- The definition is reactive: a place qualifies only after crashes have happened. It is written for National Highways.
+- National count: 13,795 black spots identified, short-term work completed on 9,525 and permanent work on 4,777 ([PIB, 6 February 2025, release 2100384](https://pib.gov.in/PressReleasePage.aspx?PRID=2100384)).
+- 2026: 6,358 "Black Corridors" identified, with Villupuram (70), Trichy (56) and Cuddalore (49) among the top five places ([ThePrint, 23 July 2026](https://theprint.in/india/over-6000-black-corridors-in-india-tamil-nadu-had-highest-number-of-road-accidents-in-2020-2024/2994573/)). **Not confirmed** against the parliamentary reply itself. ThePrint words the second test as "10 accidents that have caused deaths", which differs from the official "10 fatalities".
+
+**Tamil Nadu.** From the Highways Department road safety note ([PDF](https://tnhighways.tn.gov.in/admin/uploads/roadsf_1.pdf)):
+
+- 1,208 black spots identified by the ministry from 2015-18 data, later 273 more on NHAI and NH roads. Long-term work was completed on 857.
+- A Special Task Force on Road Safety found 3,980 "hotspots" in its first field survey and 2,185 in its second, for short-term and long-term work.
+- 300 works worth Rs 207.47 crore were taken up in 2024-25, including curve widening, junction improvement and metal crash barriers. The note lists "straightening of curves" as a long-term measure.
+- In 2023 the minister said trained engineers were being sent to every district to study accident-prone places, with 236 such areas in Tirupur ([DT Next, 9 May 2023](https://www.dtnext.in/news/tamilnadu/mishap-prone-spots-being-studied-velu)).
+- **Not confirmed:** any published rule for ranking *bends* in Tamil Nadu by geometry. None was found. That is an absence in our search, not proof that no such rule exists.
+- **Not confirmed:** ministry circulars of 28 October 2015, 9 November 2020 (monitoring procedure) and 9 September 2021 (acting on accident spots before they become black spots). The ministry site did not return the files. The 2021 circular's title suggests that acting earlier is already ministry policy, so do not claim that nothing is done before the threshold is met.
