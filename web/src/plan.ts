@@ -5,7 +5,7 @@ export const RATES_URL =
   'https://d2facr2wyrkyod.cloudfront.net/Data+Bank/TN+STATE+PWD/TNPWD%20SOR/PWD/SOR%202024-25%20VOL%201.pdf'
 
 export const COSTS = {
-  chevron: { value: 4316, label: 'One chevron sign', unit: '₹ each', source: 'HW-W0074, 60 × 45 cm reflective sign with post and footing' },
+  chevron: { value: 4316, label: 'One chevron sign', unit: '₹ each', source: 'HW-W0074, 60 × 45 cm reflective sign with post and footing, the nearest item to a chevron' },
   warning: { value: 6900, label: 'Curve warning sign with speed plate', unit: '₹ each', source: 'HW-W0077, 90 cm triangle with definition board, post and footing' },
   marking: { value: 890, label: 'Thermoplastic marking', unit: '₹ per m²', source: 'HW-W0089, hot applied, 2.5 mm thick' },
   rumbleArea: { value: 28, label: 'Marking laid for rumble strips', unit: 'm² per bend', source: null },
