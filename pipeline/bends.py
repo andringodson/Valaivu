@@ -9,6 +9,7 @@ import speeds
 M_PER_DEG = 111_320
 NEAR_ROUNDABOUT_M = 40
 DUPLICATE_M = 40  # dual carriageway halves are closer than this
+KINK_SHARE = 0.5  # a bend with more than this share of its turn at one node is a drawing kink
 APPROACH_LOOKBACK_M = 1000  # beyond this a driver is back at the free speed
 
 
@@ -50,12 +51,14 @@ def from_chain(chain, arms, roundabouts, chain_no=0):
     found = geometry.find_bends(xy)
     s = geometry.along(xy)
     turn_at = vertex_turn_deg(xy)
+    at_junction = np.array([arms[n] >= 3 for n in nodes])
     near_roundabout = s[np.isin(nodes, list(roundabouts))] if roundabouts else np.array([])
     out = []
     for i, b in enumerate(found):
         span = (s >= b.start_m) & (s <= b.end_m)
-        junction_turn = turn_at[span & (np.array([arms[n] for n in nodes]) >= 3)]
-        if len(junction_turn) and junction_turn.max() >= abs(b.turn_deg) / 2:
+        if turn_at[span].max() > KINK_SHARE * abs(b.turn_deg):
+            continue
+        if turn_at[span & at_junction].sum() >= abs(b.turn_deg) / 2:
             continue
         if np.any((near_roundabout >= b.start_m - NEAR_ROUNDABOUT_M) & (near_roundabout <= b.end_m + NEAR_ROUNDABOUT_M)):
             continue
