@@ -39,3 +39,9 @@ def test_a_single_kink_is_not_a_bend():
 
 def test_bends_wider_than_the_ceiling_are_ignored():
     assert find_bends(arc(800, 20, turn_deg=40)) == []
+
+
+def test_large_radius_survives_heavy_noise_on_dense_nodes():
+    found = find_bends(arc(200, 10, noise=2, seed=3))
+    best = max(found, key=lambda b: abs(b.turn_deg))
+    assert best.radius == pytest.approx(200, rel=0.3)
