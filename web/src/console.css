@@ -1,6 +1,7 @@
 .console { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) clamp(27rem, 42vw, 40rem); min-height: 0; height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top)); }
 .map-wrap { position: relative; min-height: 0; background: var(--sunk); }
-.map { position: absolute; inset: 0; }
+/* beats .maplibregl-map { position: relative } */
+.map-wrap > .map { position: absolute; inset: 0; }
 .map-note { padding: var(--gap); background: var(--sunk); }
 .legend {
   position: absolute; left: 0.75rem; bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;
@@ -13,16 +14,16 @@
 .bends { width: 100%; border-collapse: collapse; }
 .bends th { padding: 0; text-align: right; font-size: 0.875rem; font-stretch: 90%; border-bottom: 2px solid var(--ink); }
 .bends th button { width: 100%; justify-content: flex-end; gap: 0.2rem; padding: 0 0.35rem; border: 0; background: none; font-weight: 550; }
-.bends th.road button { justify-content: flex-start; }
+.bends th.col-road button { justify-content: flex-start; }
 .bends td { padding: 0.5rem 0.35rem; text-align: right; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.bends td.road { display: flex; align-items: center; gap: 0.6rem; text-align: left; }
-.bends td.road > div { display: grid; min-width: 0; }
-.bends td.road a { padding-block: 0.15rem; color: var(--ink); font-weight: 600; text-decoration-color: var(--line); }
-.bends td.rank { color: var(--muted); }
-.bends td.score { font-weight: 650; }
+.bends td.col-road { display: flex; align-items: center; gap: 0.6rem; text-align: left; }
+.bends td.col-road > div { display: grid; min-width: 0; }
+.bends td.col-road a { padding-block: 0.15rem; color: var(--ink); font-weight: 600; text-decoration-color: var(--line); }
+.bends td.col-rank { color: var(--muted); }
+.bends td.col-score { font-weight: 650; }
 .bend-shape { flex: none; color: var(--muted); }
 @container (max-width: 32rem) {
-  .bends .radius_m, .bends .score { display: none; }
+  .bends .col-radius_m, .bends .col-score { display: none; }
 }
 .pager { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 

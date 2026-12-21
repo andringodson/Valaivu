@@ -101,7 +101,7 @@ function Bends({ file }: { file: BendFile }) {
                   <thead>
                     <tr>
                       {COLUMNS.map(([field, label]) => (
-                        <th key={field} scope="col" className={field} aria-sort={sort?.field === field ? (sort.order === 'asc' ? 'ascending' : 'descending') : undefined}>
+                        <th key={field} scope="col" className={`col-${field}`} aria-sort={sort?.field === field ? (sort.order === 'asc' ? 'ascending' : 'descending') : undefined}>
                           <button onClick={() => setSorters([{ field, order: sort?.field === field && sort.order === 'asc' ? 'desc' : 'asc' }])}>
                             {label}{sort?.field === field && <span aria-hidden="true">{sort.order === 'asc' ? '↑' : '↓'}</span>}
                           </button>
@@ -112,19 +112,19 @@ function Bends({ file }: { file: BendFile }) {
                   <tbody>
                     {result.data.map((b) => (
                       <tr key={b.id}>
-                        <td className="rank">{number.format(b.rank)}</td>
-                        <td className="road">
+                        <td className="col-rank">{number.format(b.rank)}</td>
+                        <td className="col-road">
                           <BendShape turn={b.turn_deg} />
                           <div>
                             <Link to={{ pathname: `/bend/${b.id}`, search }}><Road bend={b} /></Link>
                             <span className="muted small">{b.district ?? 'District not known'}</span>
                           </div>
                         </td>
-                        <td className="radius_m">{number.format(b.radius_m)}</td>
-                        <td className="v_approach">{b.v_approach}</td>
-                        <td className="v_advisory"><b className="plate">{b.v_advisory}</b></td>
-                        <td className="conf"><Confidence grade={b.conf} /></td>
-                        <td className="score">{b.score}</td>
+                        <td className="col-radius_m">{number.format(b.radius_m)}</td>
+                        <td className="col-v_approach">{b.v_approach}</td>
+                        <td className="col-v_advisory"><b className="plate">{b.v_advisory}</b></td>
+                        <td className="col-conf"><Confidence grade={b.conf} /></td>
+                        <td className="col-score">{b.score}</td>
                       </tr>
                     ))}
                   </tbody>
