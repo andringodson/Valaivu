@@ -28,7 +28,7 @@ def test_reads_roads_junctions_and_boundaries(tmp_path):
     assert (way.id, way.cls, way.road, way.posted, way.oneway) == (11, "primary", "SH37", 60, True)
     assert way.nodes == [7, 6, 5]
     assert way.lonlat[0] == (77.07, 11.05)
-    assert data.arms[6] == 5  # two of the primary, one residential, two of the roundabout arc
+    assert data.arms[6] == 4  # two of the primary, one residential, one roundabout
     assert data.roundabouts == {5, 6}
     assert data.state.contains(data.state.centroid)
     assert list(data.districts) == ["Nilgiris"]
