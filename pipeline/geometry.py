@@ -11,6 +11,9 @@ import numpy as np
 
 STEP_M = 5
 SMOOTH_M = 8
+# Extra smoothing per metre of digitising noise measured on the same road.
+SMOOTH_PER_NOISE_M = 12
+MAX_SMOOTH_M = 32
 # Above 360 m the safe speed reaches 100 km/h, the highest car limit off expressways.
 RADIUS_CEILING_M = 360
 DETECT_CURVATURE = 1 / 500
@@ -44,6 +47,27 @@ def _fit_circle(points):
     return radius, np.sqrt(np.mean((np.hypot(p[:, 0] - cx, p[:, 1] - cy) - radius) ** 2))
 
 
+def _smooth(heading, sigma_m):
+    n = int(3 * sigma_m / STEP_M)
+    kernel = np.exp(-0.5 * (np.arange(-n, n + 1) * STEP_M / sigma_m) ** 2)
+    heading = np.convolve(np.pad(heading, n, "edge"), kernel / kernel.sum(), "valid")
+    return heading, np.gradient(heading, STEP_M)
+
+
+def _noise(xy):
+    """Robust standard deviation of node positions, from how far nodes sit off their neighbours' chord.
+
+    The median ignores the offsets bends cause, as long as most of the road is straight.
+    """
+    a, b, c = xy[:-2], xy[1:-1], xy[2:]
+    chord = np.hypot(*(c - a).T)
+    ok = chord > 0
+    if ok.sum() < 5:
+        return 0.0
+    off = np.abs((c - a)[ok, 0] * (b - a)[ok, 1] - (c - a)[ok, 1] * (b - a)[ok, 0]) / chord[ok]
+    return float(np.median(off) / 0.6745 / np.sqrt(1.5))
+
+
 def find_bends(xy):
     keep = np.r_[True, np.any(np.diff(xy, axis=0) != 0, axis=1)]
     xy = xy[keep]
@@ -51,13 +75,12 @@ def find_bends(xy):
         return []
     s = along(xy)
     d = np.diff(xy, axis=0)
-    mid = (s[1:] + s[:-1]) / 2
     grid = np.arange(0, s[-1] + STEP_M, STEP_M)
-    n = int(3 * SMOOTH_M / STEP_M)
-    kernel = np.exp(-0.5 * (np.arange(-n, n + 1) * STEP_M / SMOOTH_M) ** 2)
-    heading = np.convolve(np.pad(np.interp(grid, mid, np.unwrap(np.arctan2(d[:, 1], d[:, 0]))), n, "edge"),
-                          kernel / kernel.sum(), "valid")
-    curvature = np.gradient(heading, STEP_M)
+    raw = np.interp(grid, (s[1:] + s[:-1]) / 2, np.unwrap(np.arctan2(d[:, 1], d[:, 0])))
+    heading, curvature = _smooth(raw, SMOOTH_M)
+    noise = _noise(xy)
+    if noise * SMOOTH_PER_NOISE_M > 1:
+        heading, curvature = _smooth(raw, min(SMOOTH_M + noise * SMOOTH_PER_NOISE_M, MAX_SMOOTH_M))
     side = np.where(abs(curvature) > DETECT_CURVATURE, np.sign(curvature), 0)
 
     runs = []
