@@ -1,8 +1,12 @@
-import { GeoJSONSource, LngLatBounds, Map, NavigationControl } from 'maplibre-gl'
+import { GeoJSONSource, LngLatBounds, Map, NavigationControl, setWorkerUrl } from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import type { FeatureCollection } from 'geojson'
 import { useEffect, useRef, useState } from 'react'
 import type { Bend } from '../data'
+
+// Bundled worker: MapLibre otherwise looks for it next to its own file, which the bundle renames
+setWorkerUrl(workerUrl)
 
 const TILES = 'https://tiles.openfreemap.org/styles/'
 
