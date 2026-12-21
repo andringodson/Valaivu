@@ -6,8 +6,10 @@ import { BrowserRouter, Link, NavLink, Outlet, Route, Routes } from 'react-route
 import { dataProvider } from './data'
 import './styles.css'
 import './console.css'
+import './plan.css'
 
 const Console = lazy(() => import('./pages/Console'))
+const Plan = lazy(() => import('./pages/Plan'))
 const Method = lazy(() => import('./pages/Method'))
 
 function Layout() {
@@ -18,6 +20,7 @@ function Layout() {
         <Link className="brand" to="/">Valaivu <span lang="ta">வளைவு</span></Link>
         <nav className="nav" aria-label="Main">
           <NavLink to="/" end>Bends</NavLink>
+          <NavLink to="/plan">Budget</NavLink>
           <NavLink to="/method">Method</NavLink>
         </nav>
       </header>
@@ -43,6 +46,7 @@ createRoot(document.getElementById('root')!).render(
               <Route index element={null} />
               <Route path="bend/:id" element={null} />
             </Route>
+            <Route path="plan" element={<Plan />} />
             <Route path="method" element={<Method />} />
             <Route path="*" element={<div className="page"><h1>Page not found</h1><p><Link to="/">Go to the bend list</Link></p></div>} />
           </Route>

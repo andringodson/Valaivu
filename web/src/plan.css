@@ -1,0 +1,28 @@
+.plan-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--gap); align-items: start; padding: var(--gap); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.plan-inputs .budget input { font-size: 1.375rem; font-weight: 600; }
+.result { display: grid; gap: var(--gap); }
+.totals { display: flex; flex-wrap: wrap; gap: var(--gap-l); }
+.totals b { display: block; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); font-weight: 650; line-height: 1.1; }
+.scroll { overflow-x: auto; }
+.plan .bends td.col-road { display: table-cell; }
+.plan .bends td.col-road > div { display: grid; }
+.plan .bends th:nth-child(-n + 2) { text-align: left; }
+.plan section { display: grid; gap: 0.75rem; }
+.missed summary { cursor: pointer; min-height: 2.75rem; display: flex; align-items: center; }
+.scenario, .costs { padding-top: var(--gap); border-top: 1px solid var(--line); }
+.scenario .field, .budget { max-width: 28rem; }
+.cost-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--gap); }
+.cost-grid .field > span:first-child { color: var(--ink); font-size: 0.9375rem; }
+.unit { color: var(--muted); }
+.tag { display: inline-block; padding: 0 0.4rem; border: 1px solid var(--alarm); border-radius: 3px; color: var(--alarm); font-weight: 600; }
+
+@media print {
+  .top, .nav, .skip, .no-print, .plan-inputs label.check, .missed { display: none !important; }
+  #root { padding: 0; }
+  :root { color-scheme: light; }
+  body { background: #fff; font-size: 10pt; }
+  .page { padding: 0; max-width: none; }
+  input { border: 0; padding: 0; min-height: 0; }
+  a { color: inherit; text-decoration: none; }
+  tr { break-inside: avoid; }
+}
