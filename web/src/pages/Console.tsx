@@ -1,5 +1,144 @@
-import { WithBends } from '../ui'
+import { useTable, type CrudFilter } from '@refinedev/core'
+import { useDeferredValue, useMemo } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import { matches, type Bend, type BendFile } from '../data'
+import { BendDetail } from '../parts/BendDetail'
+import { BendMap } from '../parts/BendMap'
+import { BendShape } from '../parts/BendShape'
+import { Confidence } from '../parts/Confidence'
+import { CLASS_NAME, Road } from '../parts/Road'
+import { number, WithBends } from '../ui'
+
+const COLUMNS = [
+  ['rank', 'Rank'],
+  ['road', 'Road'],
+  ['radius_m', 'Radius'],
+  ['v_approach', 'Arrives'],
+  ['v_advisory', 'Advise'],
+  ['conf', 'Grade'],
+  ['score', 'Score'],
+] as const
 
 export default function Console() {
-  return <WithBends>{(file) => <div className="page"><h1>{file.count} bends</h1></div>}</WithBends>
+  return <WithBends>{(file) => <Bends file={file} />}</WithBends>
+}
+
+function Bends({ file }: { file: BendFile }) {
+  const { id } = useParams()
+  const { search } = useLocation()
+  const navigate = useNavigate()
+  const { result, currentPage, setCurrentPage, pageCount, filters, setFilters, sorters, setSorters } = useTable<Bend>({
+    resource: 'bends',
+    pagination: { pageSize: 25 },
+    sorters: { initial: [{ field: 'rank', order: 'asc' }] },
+  })
+  const shown = useDeferredValue(filters)
+  const onMap = useMemo(() => file.bends.filter((b) => matches(b, shown)), [file, shown])
+  const districts = useMemo(() => [...new Set(file.bends.map((b) => b.district))].filter((d) => d != null).sort(), [file])
+  const selected = useMemo(() => file.bends.find((b) => b.id === id), [file, id])
+
+  const value = (field: string) => (filters.find((f) => 'field' in f && f.field === field)?.value as string | undefined) ?? ''
+  const filter = (field: string, v: string, operator: 'eq' | 'contains' = 'eq') => {
+    setFilters([{ field, operator, value: v || undefined } as CrudFilter])
+    setCurrentPage(1)
+  }
+  const sort = sorters[0]
+
+  return (
+    <div className="console">
+      <BendMap bends={onMap} selected={selected} onSelect={(next) => navigate({ pathname: `/bend/${next}`, search })} />
+      <div className="panel">
+        {id && selected && <BendDetail key={id} bend={selected} total={file.count} back={`/${search}`} />}
+        {id && !selected && (
+          <div className="notice" role="alert">
+            <h1>This bend is not in the current data</h1>
+            <p>The map may have changed since the link was made.</p>
+            <Link className="button" to="/">See all bends</Link>
+          </div>
+        )}
+        {!id && (
+          <>
+            <header>
+              <h1>Which bend to check first</h1>
+              <p className="muted" role="status">
+                {onMap.length === file.count ? `${number.format(file.count)} bends` : `${number.format(onMap.length)} of ${number.format(file.count)} bends`} on Tamil Nadu’s trunk, primary and secondary roads
+              </p>
+            </header>
+            <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
+              <label className="field">Road
+                <input type="search" value={value('road')} placeholder="Name or number" enterKeyHint="search" onChange={(e) => filter('road', e.target.value, 'contains')} />
+              </label>
+              <label className="field">District
+                <select value={value('district')} onChange={(e) => filter('district', e.target.value)}>
+                  <option value="">All</option>
+                  {districts.map((d) => <option key={d}>{d}</option>)}
+                </select>
+              </label>
+              <label className="field">Road class
+                <select value={value('cls')} onChange={(e) => filter('cls', e.target.value)}>
+                  <option value="">All</option>
+                  {Object.entries(CLASS_NAME).map(([k, name]) => <option key={k} value={k}>{name}</option>)}
+                </select>
+              </label>
+              <label className="field">Confidence
+                <select value={value('conf')} onChange={(e) => filter('conf', e.target.value)}>
+                  <option value="">All</option>
+                  <option value="A">A, well mapped</option>
+                  <option value="B">B, usable</option>
+                  <option value="C">C, needs a site check</option>
+                </select>
+              </label>
+            </form>
+            {result.total === 0 ? (
+              <div className="notice">
+                <p>No bend matches these filters.</p>
+                <button onClick={() => { setFilters([], 'replace'); setCurrentPage(1) }}>Clear filters</button>
+              </div>
+            ) : (
+              <>
+                <table className="bends num">
+                  <caption className="sr">Bends, 25 to a page. Speeds are in km/h and radius in metres.</caption>
+                  <thead>
+                    <tr>
+                      {COLUMNS.map(([field, label]) => (
+                        <th key={field} scope="col" className={field} aria-sort={sort?.field === field ? (sort.order === 'asc' ? 'ascending' : 'descending') : undefined}>
+                          <button onClick={() => setSorters([{ field, order: sort?.field === field && sort.order === 'asc' ? 'desc' : 'asc' }])}>
+                            {label}{sort?.field === field && <span aria-hidden="true">{sort.order === 'asc' ? '↑' : '↓'}</span>}
+                          </button>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {result.data.map((b) => (
+                      <tr key={b.id}>
+                        <td className="rank">{number.format(b.rank)}</td>
+                        <td className="road">
+                          <BendShape turn={b.turn_deg} />
+                          <div>
+                            <Link to={{ pathname: `/bend/${b.id}`, search }}><Road bend={b} /></Link>
+                            <span className="muted small">{b.district ?? 'District not known'}</span>
+                          </div>
+                        </td>
+                        <td className="radius_m">{number.format(b.radius_m)}</td>
+                        <td className="v_approach">{b.v_approach}</td>
+                        <td className="v_advisory"><b className="plate">{b.v_advisory}</b></td>
+                        <td className="conf"><Confidence grade={b.conf} /></td>
+                        <td className="score">{b.score}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <nav className="pager" aria-label="Pages">
+                  <button disabled={currentPage <= 1} onClick={() => setCurrentPage(currentPage - 1)}>Previous</button>
+                  <span className="num">Page {number.format(currentPage)} of {number.format(pageCount)}</span>
+                  <button disabled={currentPage >= pageCount} onClick={() => setCurrentPage(currentPage + 1)}>Next</button>
+                </nav>
+              </>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  )
 }
