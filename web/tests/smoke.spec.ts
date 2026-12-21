@@ -1,0 +1,51 @@
+import { expect, test as base } from '@playwright/test'
+import { sampleFile } from './fixture'
+
+// Sample data and no outside network, so the tests never depend on the tile server
+const test = base.extend<{ data: object | null }>({
+  data: [sampleFile(60), { option: true }],
+  page: async ({ page, data }, use) => {
+    await page.route(/openfreemap\.org/, (r) => r.fulfill({ json: { version: 8, sources: {}, layers: [] } }))
+    await page.route('**/data/*', (r) =>
+      data && r.request().url().endsWith('bends.json') ? r.fulfill({ json: data }) : r.fulfill({ status: 404 }))
+    await use(page)
+  },
+})
+
+test('filters the ranked list and opens a bend', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('status')).toContainText('60 bends')
+  await page.getByLabel('District').selectOption('Sample West')
+  await page.getByLabel('Road', { exact: true }).fill('sample 2')
+  await expect(page.getByRole('status')).toContainText('10 of 60 bends')
+  await page.getByRole('link', { name: 'SAMPLE 2' }).first().click()
+  await expect(page).toHaveURL(/\/bend\/w2-n2/)
+  await expect(page.getByText('Outside the speed model’s tested range.')).toBeVisible()
+  await expect(page.getByText('Check this bend')).toBeVisible()
+  await page.getByRole('link', { name: 'Back to the list' }).click()
+  await expect(page.getByRole('status')).toContainText('10 of 60 bends')
+})
+
+test('pages and sorts', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Next' }).click()
+  await expect(page.getByText('Page 2 of 3')).toBeVisible()
+  await page.getByRole('button', { name: 'Rank' }).click()
+  await expect(page.getByRole('columnheader', { name: 'Rank' })).toHaveAttribute('aria-sort', 'descending')
+})
+
+test('never scrolls sideways', async ({ page }) => {
+  for (const path of ['/', '/bend/w1-n1', '/method']) {
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0)
+  }
+})
+
+test.describe('before the pipeline has published', () => {
+  test.use({ data: null })
+  test('says the data is being prepared', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: 'Data is being prepared' })).toBeVisible()
+  })
+})
