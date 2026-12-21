@@ -34,3 +34,18 @@ search_safe L (suc n) = pick_safe L (5 * suc n) (search L n) _ refl (search_safe
 pub safe : (e f R : ℕ) → 100 * advisory e f R * advisory e f R ≤ 127 * (e + f) * R
 unfolding advisory
 safe e f R = search_safe (127 * (e + f) * R) (127 * (e + f) * R)
+
+pick_multiple : (x n w : ℕ) → (k : ℕ) × (w ≡ 5 * k) → (k : ℕ) × (pick x (5 * n) w ≡ 5 * k)
+unfolding pick
+pick_multiple zero n w h = (n, refl)
+pick_multiple (suc x) n w h = h
+
+search_multiple : (L n : ℕ) → (k : ℕ) × (search L n ≡ 5 * k)
+unfolding search
+search_multiple L zero = (0, refl)
+search_multiple L (suc n) = pick_multiple _ (suc n) (search L n) (search_multiple L n)
+
+-- 2. Multiple of 5
+pub multiple_of_5 : (e f R : ℕ) → (k : ℕ) × (advisory e f R ≡ 5 * k)
+unfolding advisory
+multiple_of_5 e f R = search_multiple (127 * (e + f) * R) (127 * (e + f) * R)
