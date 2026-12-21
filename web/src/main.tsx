@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Outlet, Route, Routes } from 'react-router'
 import { dataProvider } from './data'
 import './styles.css'
+import './console.css'
 
 const Console = lazy(() => import('./pages/Console'))
 const Method = lazy(() => import('./pages/Method'))
@@ -39,6 +40,7 @@ createRoot(document.getElementById('root')!).render(
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Console />} />
+            <Route path="bend/:id" element={<Console />} />
             <Route path="method" element={<Method />} />
             <Route path="*" element={<div className="page"><h1>Page not found</h1><p><Link to="/">Go to the bend list</Link></p></div>} />
           </Route>

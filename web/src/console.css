@@ -1,0 +1,60 @@
+.console { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) clamp(27rem, 42vw, 40rem); min-height: 0; height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top)); }
+.map-wrap { position: relative; min-height: 0; background: var(--sunk); }
+.map { position: absolute; inset: 0; }
+.map-note { padding: var(--gap); background: var(--sunk); }
+.legend {
+  position: absolute; left: 0.75rem; bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.25rem 0.6rem; background: var(--surface); border-radius: var(--radius); pointer-events: none;
+}
+.legend i { width: 5rem; height: 0.5rem; border-radius: 2px; background: linear-gradient(90deg, light-dark(#f0b98a, #6b3a1e), light-dark(#d2601f, #d9742f), light-dark(#6e1f06, #ffd9a8)); }
+.panel { overflow-y: auto; overscroll-behavior: contain; padding: var(--gap); display: grid; gap: var(--gap); align-content: start; border-left: 1px solid var(--line); container-type: inline-size; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 0.75rem; }
+
+.bends { width: 100%; border-collapse: collapse; }
+.bends th { padding: 0; text-align: right; font-size: 0.875rem; font-stretch: 90%; border-bottom: 2px solid var(--ink); }
+.bends th button { width: 100%; justify-content: flex-end; gap: 0.2rem; padding: 0 0.35rem; border: 0; background: none; font-weight: 550; }
+.bends th.road button { justify-content: flex-start; }
+.bends td { padding: 0.5rem 0.35rem; text-align: right; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.bends td.road { display: flex; align-items: center; gap: 0.6rem; text-align: left; }
+.bends td.road > div { display: grid; min-width: 0; }
+.bends td.road a { padding-block: 0.15rem; color: var(--ink); font-weight: 600; text-decoration-color: var(--line); }
+.bends td.rank { color: var(--muted); }
+.bends td.score { font-weight: 650; }
+.bend-shape { flex: none; color: var(--muted); }
+@container (max-width: 32rem) {
+  .bends .radius_m, .bends .score { display: none; }
+}
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+
+span.road { display: inline-flex; align-items: baseline; gap: 0.45rem; overflow-wrap: anywhere; }
+/* Kilometre stone: round top, coloured cap by road class */
+.stone { flex: none; align-self: center; width: 0.8em; height: 1em; border: 1.5px solid var(--ink); border-radius: 0.4em 0.4em 1px 1px; background: linear-gradient(var(--cap) 48%, #fff 48%); }
+.stone.trunk { --cap: #f5c518; }
+.stone.primary { --cap: #2e8b57; }
+.stone.secondary { --cap: #4d5a63; }
+/* Advisory plate: black on yellow, like the sign */
+.plate { display: inline-block; min-width: 2.2rem; padding: 0.05rem 0.35rem; text-align: center; background: var(--sign); color: var(--on-sign); border: 1.5px solid var(--on-sign); border-radius: 4px; }
+.conf { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1.5px solid currentColor; border-radius: 50%; font-weight: 650; text-decoration: none; }
+.conf-B { border-style: dashed; }
+.conf-C { border-style: dotted; color: var(--alarm); }
+
+.detail { display: grid; gap: var(--gap-l); }
+.detail > header { display: flex; align-items: center; gap: var(--gap); }
+.detail header .bend-shape { padding: 0.5rem; background: var(--sign); color: var(--on-sign); border-radius: var(--radius); }
+.detail section { display: grid; gap: 0.75rem; }
+.speeds { display: grid; gap: 0.75rem; }
+.speeds dd { display: flex; align-items: center; gap: 0.5rem; padding-right: 3rem; }
+.speeds i { height: 0.6rem; background: var(--accent); border-radius: 0 4px 4px 0; }
+.speeds b { width: 0; }
+.advice { display: flex; align-items: center; gap: 0.75rem; }
+.advice .plate { font-size: 1.5rem; padding: 0.1rem 0.7rem; }
+.flag { padding-left: 0.9rem; border-left: 4px solid var(--sign); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: var(--gap); }
+.facts dt { color: var(--muted); font-size: 0.875rem; }
+.facts dd { font-size: 1.25rem; font-weight: 600; }
+
+@media (max-width: 60rem) {
+  .console { display: block; height: auto; }
+  .map-wrap { height: 42svh; }
+  .panel { overflow: visible; border: 0; }
+}
