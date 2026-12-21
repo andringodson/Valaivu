@@ -37,3 +37,29 @@ Source: *Road Accident Analysis in Tamilnadu during the Year 2023 (Final Data)*,
 - Fewest deaths: The Nilgiris, 75 deaths in 213 accidents (Tables 3 and 4, pages 8 and 9). The hill district people think of first has the smallest toll.
 - 96.66% of accidents (64,971 of 67,213) were put down to driver fault (Highlights, page 2). The report has no table by road feature: a text search for "curve", "bend" and "black spot" finds nothing.
 - Table 1 is misaligned in the text layer of the PDF. The district figures above come from Tables 3 and 4 and from the written summary on page 5.
+
+## What signs on curves achieved: FHWA study
+
+Source: Srinivasan and others, *Safety Evaluation of Improved Curve Delineation*, full report FHWA-HRT-09-045, September 2009
+([PDF, National Transportation Library](https://rosap.ntl.bts.gov/view/dot/38043)). FHWA-HRT-09-046 is the short summary (TechBrief) of the same study
+([page](https://www.fhwa.dot.gov/publications/research/safety/09046/index.cfm)). The full report was read. **Not confirmed:** the TechBrief itself could not be opened, because the FHWA site refused the connection.
+
+Combined result, Connecticut and Washington (Table 7, page 26; recommended factors in Table 12, page 33):
+
+| Crash type (non-intersection) | Reduction | Standard error | Significant at 95% |
+|---|---|---|---|
+| Injury and fatal | 18.0% | 8.6 | Yes |
+| In the dark | 27.5% | 7.3 | Yes |
+| Lane departure in the dark | 25.4% | 7.8 | Yes |
+| All crashes | 8.6% | 6.4 | No |
+| All lane departure | 9.7% | 6.4 | No |
+
+What it covers:
+
+- 89 treated curves in Connecticut and 139 in Washington, all on two-lane rural roads in the United States.
+- Treatments: new chevrons, horizontal arrows, advance warning signs, and brighter fluorescent yellow sheeting on existing signs. Washington only added chevrons.
+- Method: Empirical Bayes before-after study, which allows for regression to the mean.
+- In Connecticut the effect looked stronger on curves with a radius under 150 m (492 ft): lane departure crashes fell 24.7% (SE 10.4) against 8.6% (SE 13.7) on wider curves (Table 8, page 27). Washington showed no clear trend with radius.
+- Benefit-cost ratio above 8 to 1, assuming 30 to 160 dollars per sign (Table 11, page 32).
+
+How to use it fairly: say "18% fewer injury and fatal crashes", not "18% fewer crashes". The result is American, from marked rural roads, and has not been shown for Indian traffic.
