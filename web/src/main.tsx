@@ -39,8 +39,10 @@ createRoot(document.getElementById('root')!).render(
       >
         <Routes>
           <Route element={<Layout />}>
-            <Route index element={<Console />} />
-            <Route path="bend/:id" element={<Console />} />
+            <Route element={<Console />}>
+              <Route index />
+              <Route path="bend/:id" />
+            </Route>
             <Route path="method" element={<Method />} />
             <Route path="*" element={<div className="page"><h1>Page not found</h1><p><Link to="/">Go to the bend list</Link></p></div>} />
           </Route>
