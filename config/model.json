@@ -1,0 +1,10 @@
+{
+  "superelevation_pct": 7,
+  "side_friction_pct": 15,
+  "advisory_step_kmh": 5,
+  "v85_curve": { "a": 78.5, "b": 215.19, "radius_min_m": 98, "radius_max_m": 672 },
+  "sources": {
+    "safe_speed": "IRC:73-1980, clause 9.4: R = V^2 / (127 (e + f)), f = 0.15",
+    "v85_curve": "Tottadi and Mehar 2024, doi:10.3389/ffutr.2024.1260051, Table 5"
+  }
+}
