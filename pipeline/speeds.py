@@ -25,3 +25,19 @@ def typical(radius_m):
 
 def extrapolated(radius_m):
     return not V85["radius_min_m"] <= radius_m <= V85["radius_max_m"]
+
+
+# Acceleration out of a curve, 0.85 m/s^2 (Lamm and Choueiri 1987), used by most speed-profile models.
+ACCEL = 0.85
+
+
+def approach(preceding):
+    """Speed on arrival, given (radius_m, metres since that bend ended) for the bends before it.
+
+    Drivers leave each earlier bend at its typical speed and accelerate towards
+    the free speed, which is the V85 curve's limit for an infinite radius.
+    """
+    speed = V85["a"]
+    for radius_m, distance_m in preceding:
+        speed = min(speed, 3.6 * ((typical(radius_m) / 3.6) ** 2 + 2 * ACCEL * distance_m) ** 0.5)
+    return round(speed)
