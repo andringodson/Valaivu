@@ -88,3 +88,10 @@ next_breaks L a k p h = rw p (go omega)
 -- 3. Tightness: the next step up breaks the inequality.
 pub tight : (e f R : ℕ) → 127 * (e + f) * R < 100 * (advisory e f R + 5) * (advisory e f R + 5)
 tight e f R = let (k, p) = multiple_of_5 e f R in next_breaks _ _ k p (largest e f R (suc k))
+
+-- 4. Monotone: a smaller radius never gives a higher advisory speed.
+pub monotone : (e f R S : ℕ) → R ≤ S → advisory e f R ≤ advisory e f S
+monotone e f R S h =
+    let (k, p) = multiple_of_5 e f R in
+    let fits : 100 * (5 * k) * (5 * k) ≤ 127 * (e + f) * R = rw p at (safe e f R) in
+    rw p (largest e f S k (omega (fits, mul-le-mul_left (127 * (e + f)) h)))
