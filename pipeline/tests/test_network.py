@@ -60,3 +60,9 @@ def test_a_closed_loop_becomes_one_chain():
     a = way(1, [(0, 0), (100, 0), (100, 100)], 1, last_node=2)
     b = way(2, [(100, 100), (0, 100), (0, 0)], 2, last_node=1)
     assert ids(join([a, b])) == [[1, 2]]
+
+
+def test_two_ways_meeting_at_a_sharp_point_do_not_join():
+    a = way(1, [(0, 0), (100, 0)], 1, last_node=2)
+    b = way(2, [(100, 0), (0, 10)], 2, road="NH1", last_node=3)
+    assert ids(join([a, b])) == [[1], [2]]

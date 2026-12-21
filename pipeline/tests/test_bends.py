@@ -42,3 +42,19 @@ def test_the_two_bends_of_a_one_way_s_bend_both_stay():
     xy = np.r_[arc(40, 5, tangent=60), arc(40, 5, tangent=60)[1:] * [1, -1] @ [[0, -1], [1, 0]] + [0, 0]]
     found = bends.from_chain(chain(xy, oneway=True), Counter(), set())
     assert len(bends.drop_duplicates(found)) == len(found)
+
+
+def test_a_corner_drawn_with_one_node_is_a_kink_not_a_bend():
+    xy = np.array([[0, 0], [30, 0], [60, 0], [90, 0], [92, 1], [110, 20], [130, 40], [150, 60]], float)
+    assert bends.from_chain(chain(xy), Counter(), set()) == []
+
+
+def test_a_line_that_doubles_back_is_not_a_bend():
+    xy = np.array([[0, 0], [50, 0], [100, 0], [150, 0], [100, 3], [60, 20], [20, 40]], float)
+    assert bends.from_chain(chain(xy), Counter(), set()) == []
+
+
+def test_a_turn_spread_over_several_junction_nodes_is_not_a_bend():
+    xy = np.array([[0, 0], [100, 0], [104, 1], [107, 3], [109, 6], [110, 10], [110, 100]], float)
+    arms = Counter({3: 3, 4: 3, 5: 3, 6: 3})
+    assert bends.from_chain(chain(xy), arms, set()) == []
