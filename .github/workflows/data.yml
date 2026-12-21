@@ -27,12 +27,10 @@ jobs:
           osmium tags-filter india-south.osm.pbf -o roads.osm.pbf \
             w/highway=trunk,primary,secondary,tertiary,unclassified,residential,living_street,trunk_link,primary_link,secondary_link,tertiary_link \
             r/boundary=administrative
-          ls -l *.pbf
-          osmium fileinfo india-south.osm.pbf
-          osmium tags-filter roads.osm.pbf -o major.osm.pbf w/highway=trunk,primary,secondary
+          osmium extract roads.osm.pbf -o tn.osm.pbf --bbox 76.1,7.9,80.5,13.7 -s smart -S types=boundary
           ls -l *.pbf
       - uses: actions/upload-artifact@v4
         with:
-          name: roads
-          path: major.osm.pbf
+          name: tn-roads
+          path: tn.osm.pbf
           retention-days: 3
