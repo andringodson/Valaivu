@@ -20,6 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Compare the definition with integer code
+        run: python3 proof/test_advisory.py
+
       - name: Fetch AnTT
         uses: actions/checkout@v4
         with:
