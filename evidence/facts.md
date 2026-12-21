@@ -25,3 +25,15 @@ Source: Ministry of Road Transport and Highways, *Road Accidents in India 2024*
 - On deaths Tamil Nadu was second (2,438), behind Uttar Pradesh (3,858).
 - Tamil Nadu total for 2024: 67,526 accidents and 18,449 killed (section 5 tables of the same report). Curved roads were 13.8% of its accidents and 13.2% of its deaths (our division).
 - These are police classifications of road feature. "Curved road" does not mean the curve caused the crash.
+
+## Tamil Nadu, 2023
+
+Source: *Road Accident Analysis in Tamilnadu during the Year 2023 (Final Data)*, State Transport Authority
+([PDF](https://tnsta.gov.in/pdfpage/pdfpage_en_4LPhMMh_2024_05_29.pdf)).
+
+- 67,213 accidents and 18,347 deaths (Table 1, page 3). An average of 50 deaths a day (Highlights, page 1).
+- Up 3,108 accidents and 463 deaths on 2022 (Highlights, page 1).
+- Most deaths: Coimbatore 1,044, Chengalpattu 936, Madurai 890, Tiruppur 875, Salem 797 (Table 4, page 9).
+- Fewest deaths: The Nilgiris, 75 deaths in 213 accidents (Tables 3 and 4, pages 8 and 9). The hill district people think of first has the smallest toll.
+- 96.66% of accidents (64,971 of 67,213) were put down to driver fault (Highlights, page 2). The report has no table by road feature: a text search for "curve", "bend" and "black spot" finds nothing.
+- Table 1 is misaligned in the text layer of the PDF. The district figures above come from Tables 3 and 4 and from the written summary on page 5.
