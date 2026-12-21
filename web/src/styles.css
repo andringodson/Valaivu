@@ -112,3 +112,11 @@ main { display: contents; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+.method section { display: grid; gap: 0.75rem; }
+.method h2 { margin-top: 0.75rem; }
+.method ul { padding-left: 1.25rem; display: grid; gap: 0.4rem; }
+.tree { display: grid; gap: 0.25rem; padding-left: 0.75rem; border-left: 2px solid var(--line); }
+.tree > div { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
+.tree dt { color: var(--muted); }
+.tree dt::after { content: ':'; }
