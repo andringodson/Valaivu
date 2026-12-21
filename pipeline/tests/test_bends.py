@@ -45,7 +45,7 @@ def test_the_two_bends_of_a_one_way_s_bend_both_stay():
 
 
 def test_a_corner_drawn_with_one_node_is_a_kink_not_a_bend():
-    xy = np.array([[0, 0], [30, 0], [60, 0], [90, 0], [92, 1], [110, 20], [130, 40], [150, 60]], float)
+    xy = np.array([[0, 0], [30, 0], [60, 0], [86, 0], [90, 0], [91, 1], [94, 4], [110, 20], [130, 40]], float)
     assert bends.from_chain(chain(xy), Counter(), set()) == []
 
 
