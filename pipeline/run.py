@@ -35,7 +35,7 @@ def build(data):
     tree = shapely.STRtree(list(data.districts.values()))
     points = shapely.points([(b["lon"], b["lat"]) for b in found])
     district = dict(zip(*tree.query(points, predicate="within")))
-    grades = terrain.grades([b["_line"] for b in found])
+    grades = terrain.grades([b["_profile"] for b in found])
     for i, b in enumerate(found):
         b["district"] = names[district[i]] if i in district else None
         b["grade_pct"] = grades[i]

@@ -5,11 +5,13 @@ import shapely
 import geometry
 import score
 import speeds
+import terrain
 
 M_PER_DEG = 111_320
 NEAR_ROUNDABOUT_M = 40
 DUPLICATE_M = 40  # dual carriageway halves are closer than this
 KINK_SHARE = 0.5  # a bend with more than this share of its turn at one node is a drawing kink
+PROFILE_M = 200  # length of road around the apex used for its grade
 APPROACH_LOOKBACK_M = 1000  # beyond this a driver is back at the free speed
 
 
@@ -43,6 +45,11 @@ def _approach(found, i, oneway):
     behind = [(b.radius, me.start_m - b.end_m) for b in found[:i] if me.start_m - b.end_m < APPROACH_LOOKBACK_M]
     ahead = [(b.radius, b.start_m - me.end_m) for b in found[i + 1:] if b.start_m - me.end_m < APPROACH_LOOKBACK_M]
     return speeds.approach(behind) if oneway else max(speeds.approach(behind), speeds.approach(ahead))
+
+
+def _profile(s, lonlat, apex_m):
+    d = np.arange(max(apex_m - PROFILE_M / 2, 0), min(apex_m + PROFILE_M / 2, s[-1]), terrain.SAMPLE_M)
+    return np.c_[np.interp(d, s, lonlat[:, 0]), np.interp(d, s, lonlat[:, 1])], d
 
 
 def from_chain(chain, arms, roundabouts, chain_no=0):
@@ -84,6 +91,7 @@ def from_chain(chain, arms, roundabouts, chain_no=0):
             "conf": score.confidence(len(b.nodes), b.max_gap_m, b.radius, b.rms_m),
             "_oneway": way.oneway,
             "_chain": chain_no,
+            "_profile": _profile(s, lonlat, b.apex_m),
             "_line": shapely.LineString(lonlat[span]) if span.sum() >= 2 else shapely.Point(lonlat[b.nodes[0]]),
         })
     return out
