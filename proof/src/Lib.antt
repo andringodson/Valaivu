@@ -15,9 +15,9 @@ pub search : ℕ → ℕ → ℕ
 search L zero = 0
 search L (suc n) = pick (100 * (5 * suc n) * (5 * suc n) - L) (5 * suc n) (search L n)
 
--- L steps are always enough: `bound` below shows that no larger multiple fits.
+-- e + f + R steps are always enough: `bound` below shows that no larger multiple fits.
 pub advisory : ℕ → ℕ → ℕ → ℕ
-advisory e f R = search (127 * (e + f) * R) (127 * (e + f) * R)
+advisory e f R = search (127 * (e + f) * R) (e + f + R)
 
 pick_safe : (L v w x : ℕ) → x ≡ 100 * v * v - L → 100 * w * w ≤ L
     → 100 * pick x v w * pick x v w ≤ L
@@ -33,7 +33,7 @@ search_safe L (suc n) = pick_safe L (5 * suc n) (search L n) _ refl (search_safe
 -- 1. Safety
 pub safe : (e f R : ℕ) → 100 * advisory e f R * advisory e f R ≤ 127 * (e + f) * R
 unfolding advisory
-safe e f R = search_safe (127 * (e + f) * R) (127 * (e + f) * R)
+safe e f R = search_safe (127 * (e + f) * R) (e + f + R)
 
 pick_multiple : (x n w : ℕ) → (k : ℕ) × (w ≡ 5 * k) → (k : ℕ) × (pick x (5 * n) w ≡ 5 * k)
 unfolding pick
@@ -48,7 +48,7 @@ search_multiple L (suc n) = pick_multiple _ (suc n) (search L n) (search_multipl
 -- 2. Multiple of 5
 pub multiple_of_5 : (e f R : ℕ) → (k : ℕ) × (advisory e f R ≡ 5 * k)
 unfolding advisory
-multiple_of_5 e f R = search_multiple (127 * (e + f) * R) (127 * (e + f) * R)
+multiple_of_5 e f R = search_multiple (127 * (e + f) * R) (e + f + R)
 
 pick_largest : (L n w k x : ℕ) → x ≡ 100 * (5 * suc n) * (5 * suc n) - L
     → k ≤ suc n → 100 * (5 * k) * (5 * k) ≤ L → (k ≤ n → 5 * k ≤ w)
@@ -67,14 +67,20 @@ search_largest L zero k le fits = omega
 search_largest L (suc n) k le fits =
     pick_largest L n (search L n) k _ refl le fits (λ h. search_largest L n k h fits)
 
-bound : (L k : ℕ) → 100 * (5 * k) * (5 * k) ≤ L → k ≤ L
-bound L zero fits = omega
-bound L (suc k) fits = omega
+too_big : (c R k d : ℕ) → k ≡ c + R + 1 + d → 100 * (5 * k) * (5 * k) ≤ 127 * c * R → ⊥
+too_big c R k d p fits = omega (rw p at fits)
+
+bound : (c R k : ℕ) → 100 * (5 * k) * (5 * k) ≤ 127 * c * R → k ≤ c + R
+bound c R k fits = go omega
+  where
+    go : (k ≤ c + R) ⊎ (k ≡ c + R + 1 + (k - (c + R + 1))) → k ≤ c + R
+    go (inl h) = h
+    go (inr p) = absurd (too_big c R k _ p fits)
 
 -- Every multiple of 5 that satisfies the inequality is at most the advisory speed.
 pub largest : (e f R k : ℕ) → 100 * (5 * k) * (5 * k) ≤ 127 * (e + f) * R → 5 * k ≤ advisory e f R
 unfolding advisory
-largest e f R k fits = search_largest _ _ k (bound _ k fits) fits
+largest e f R k fits = search_largest _ _ k (bound (e + f) R k fits) fits
 
 next_breaks : (L a k : ℕ) → a ≡ 5 * k → (100 * (5 * suc k) * (5 * suc k) ≤ L → 5 * suc k ≤ a)
     → L < 100 * (a + 5) * (a + 5)
