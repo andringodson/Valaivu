@@ -28,3 +28,19 @@ def test_typical_speed_follows_the_published_curve():
 
 def test_extrapolated_only_outside_the_fitted_range():
     assert [speeds.extrapolated(r) for r in (97, 98, 672, 673)] == [True, False, False, True]
+
+
+def test_approach_after_a_long_straight_is_the_free_speed():
+    assert speeds.approach([(20, 5000)]) == round(MODEL["v85_curve"]["a"])
+
+
+def test_approach_is_limited_by_a_sharp_bend_just_before():
+    assert speeds.approach([(20, 50)]) < 50 < speeds.approach([(20, 300)])
+
+
+def test_approach_uses_the_slowest_preceding_feature():
+    assert speeds.approach([(20, 100), (300, 10)]) == speeds.approach([(20, 100)])
+
+
+def test_approach_with_nothing_before_it_is_the_free_speed():
+    assert speeds.approach([]) == round(MODEL["v85_curve"]["a"])
