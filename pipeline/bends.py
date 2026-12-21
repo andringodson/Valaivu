@@ -1,0 +1,105 @@
+"""Turn joined roads into bend records, before slope and ranking."""
+import numpy as np
+import shapely
+
+import geometry
+import score
+import speeds
+
+M_PER_DEG = 111_320
+NEAR_ROUNDABOUT_M = 40
+DUPLICATE_M = 40  # dual carriageway halves are closer than this
+APPROACH_LOOKBACK_M = 1000  # beyond this a driver is back at the free speed
+
+
+def chain_line(chain):
+    """Node ids, lon/lat and the way each node is credited to, in driving order."""
+    nodes, lonlat, ways = [], [], []
+    for way, reverse in chain:
+        n, p = (way.nodes[::-1], way.lonlat[::-1]) if reverse else (way.nodes, way.lonlat)
+        skip = 1 if nodes and nodes[-1] == n[0] else 0
+        nodes += n[skip:]
+        lonlat += p[skip:]
+        ways += [way] * (len(n) - skip)
+    return np.array(nodes), np.array(lonlat), ways
+
+
+def to_metres(lonlat):
+    lat0 = np.radians(lonlat[:, 1].mean())
+    return (lonlat - lonlat.mean(0)) * [M_PER_DEG * np.cos(lat0), M_PER_DEG]
+
+
+def vertex_turn_deg(xy):
+    """Change of direction at each node, 0 at the ends."""
+    d = np.diff(xy, axis=0)
+    h = np.arctan2(d[:, 1], d[:, 0])
+    return np.r_[0, np.degrees(np.abs((np.diff(h) + np.pi) % (2 * np.pi) - np.pi)), 0]
+
+
+def _approach(found, i, oneway):
+    """Worst direction: slowest arrival over the bends before it in either direction."""
+    me = found[i]
+    behind = [(b.radius, me.start_m - b.end_m) for b in found[:i] if me.start_m - b.end_m < APPROACH_LOOKBACK_M]
+    ahead = [(b.radius, b.start_m - me.end_m) for b in found[i + 1:] if b.start_m - me.end_m < APPROACH_LOOKBACK_M]
+    return speeds.approach(behind) if oneway else max(speeds.approach(behind), speeds.approach(ahead))
+
+
+def from_chain(chain, arms, roundabouts, chain_no=0):
+    nodes, lonlat, ways = chain_line(chain)
+    xy = to_metres(lonlat)
+    found = geometry.find_bends(xy)
+    s = geometry.along(xy)
+    turn_at = vertex_turn_deg(xy)
+    near_roundabout = s[np.isin(nodes, list(roundabouts))] if roundabouts else np.array([])
+    out = []
+    for i, b in enumerate(found):
+        span = (s >= b.start_m) & (s <= b.end_m)
+        junction_turn = turn_at[span & (np.array([arms[n] for n in nodes]) >= 3)]
+        if len(junction_turn) and junction_turn.max() >= abs(b.turn_deg) / 2:
+            continue
+        if np.any((near_roundabout >= b.start_m - NEAR_ROUNDABOUT_M) & (near_roundabout <= b.end_m + NEAR_ROUNDABOUT_M)):
+            continue
+        first = b.nodes[0]
+        way = ways[first]
+        radius = max(round(b.radius), 1)
+        v_safe = speeds.safe(radius)
+        out.append({
+            "id": f"w{way.id}-n{nodes[first]}",
+            "lon": float(np.interp(b.apex_m, s, lonlat[:, 0])),
+            "lat": float(np.interp(b.apex_m, s, lonlat[:, 1])),
+            "road": way.road,
+            "cls": way.cls,
+            "radius_m": radius,
+            "length_m": round(b.end_m - b.start_m),
+            "turn_deg": round(abs(b.turn_deg)),
+            "v_safe": v_safe,
+            "v_advisory": speeds.advisory(radius),
+            "v_typical": speeds.typical(radius),
+            "v_approach": _approach(found, i, way.oneway),
+            "posted": way.posted,
+            "extrapolated": speeds.extrapolated(radius),
+            "conf": score.confidence(len(b.nodes), b.max_gap_m, b.radius, b.rms_m),
+            "_oneway": way.oneway,
+            "_chain": chain_no,
+            "_line": shapely.LineString(lonlat[span]) if span.sum() >= 2 else shapely.Point(lonlat[b.nodes[0]]),
+        })
+    return out
+
+
+def drop_duplicates(bends):
+    """Keep the tighter of two one-way bends drawn side by side (dual carriageway halves)."""
+    oneway = [b for b in bends if b["_oneway"]]
+    tree = shapely.STRtree([b["_line"] for b in oneway])
+    gone = set()
+    deg = DUPLICATE_M / M_PER_DEG
+    for i, b in enumerate(oneway):
+        if i in gone:
+            continue
+        for j in tree.query(shapely.Point(b["lon"], b["lat"]).buffer(deg)):
+            o = oneway[j]
+            if o["_chain"] != b["_chain"] and j not in gone and o["_line"].distance(b["_line"]) < deg:
+                gone.add(j if (o["radius_m"], o["id"]) > (b["radius_m"], b["id"]) else i)
+                if i in gone:
+                    break
+    drop = {id(oneway[i]) for i in gone}
+    return [b for b in bends if id(b) not in drop]
