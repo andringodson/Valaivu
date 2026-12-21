@@ -1,0 +1,44 @@
+from collections import Counter
+
+import numpy as np
+
+import bends
+from network import Way
+from synthetic import arc
+
+M = 1 / 111_320
+
+
+def chain(xy, first_id=1, oneway=False, way_id=1):
+    lonlat = [(77 + x * M, 11 + y * M) for x, y in xy]
+    return [(Way(way_id, list(range(first_id, first_id + len(xy))), lonlat, "primary", "SH1", None, oneway), False)]
+
+
+def test_a_plain_curve_becomes_one_record_with_speeds():
+    [b] = bends.from_chain(chain(arc(50, 5)), Counter(), set())
+    assert b["radius_m"] == 50 and b["v_safe"] == 37 and b["v_advisory"] == 35
+    assert b["id"].startswith("w1-n") and b["extrapolated"] and b["conf"] == "A"
+
+
+def test_a_right_angle_turn_at_a_junction_is_not_a_bend():
+    xy = np.array([[0, 0], [100, 0], [105, 0], [105, 5], [105, 100]], float)
+    arms = Counter({3: 4})  # node at (105, 0) is a crossroads
+    assert bends.from_chain(chain(xy), arms, set()) == []
+
+
+def test_a_curve_into_a_roundabout_is_not_a_bend():
+    xy = arc(30, 5, tangent=20)
+    assert bends.from_chain(chain(xy), Counter(), {len(xy)}) == []
+
+
+def test_dual_carriageway_halves_give_one_bend():
+    a = bends.from_chain(chain(arc(60, 5), oneway=True), Counter(), set(), chain_no=0)
+    b = bends.from_chain(chain(arc(70, 5)[::-1] + [0, -10], 1000, True, 2), Counter(), set(), chain_no=1)
+    kept = bends.drop_duplicates(a + b)
+    assert len(kept) == 1 and kept[0]["radius_m"] < 65
+
+
+def test_the_two_bends_of_a_one_way_s_bend_both_stay():
+    xy = np.r_[arc(40, 5, tangent=60), arc(40, 5, tangent=60)[1:] * [1, -1] @ [[0, -1], [1, 0]] + [0, 0]]
+    found = bends.from_chain(chain(xy, oneway=True), Counter(), set())
+    assert len(bends.drop_duplicates(found)) == len(found)
