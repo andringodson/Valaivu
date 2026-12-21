@@ -1,0 +1,53 @@
+{
+  "skills": {
+    "caveman": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "b51af74aacdadbc3c2d6bb79f05db58dc521854b87f7ffabd48faf286a81ed31",
+      "installMode": "copy",
+      "skillPath": "skills/caveman/SKILL.md",
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "caveman-commit": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "2c1472fb59eedd3cfba0b6512dc470a00287343ade421db55c21a6fb52afbe86",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-commit/SKILL.md",
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "e2e-testing": {
+      "commit": "16726de9670960963ea7e8fac0253f3d23c89a5d",
+      "computedHash": "1f4884ffd8b0bc8c20a7765c6f9357283f70fdc4e0c3c4a07b8104f1d6249d3e",
+      "installMode": "copy",
+      "skillPath": "skills/e2e-testing/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "security-review": {
+      "commit": "16726de9670960963ea7e8fac0253f3d23c89a5d",
+      "computedHash": "5a283b1b0370ec45a9d4e68be4cbc5a94a60130cdb036e66527350a4e4189fca",
+      "installMode": "copy",
+      "skillPath": "skills/security-review/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "tdd-workflow": {
+      "commit": "16726de9670960963ea7e8fac0253f3d23c89a5d",
+      "computedHash": "b5cde94f6a19940d9c49da2f2118c625706a9f39fe822c992455a40e2453d1ea",
+      "installMode": "copy",
+      "skillPath": "skills/tdd-workflow/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "verification-loop": {
+      "commit": "16726de9670960963ea7e8fac0253f3d23c89a5d",
+      "computedHash": "65198a623b6154f0d836dabb2c96483d8a3f45b4fe324e14f683b1db1fd5f882",
+      "installMode": "copy",
+      "skillPath": "skills/verification-loop/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
