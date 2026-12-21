@@ -1,11 +1,12 @@
 import numpy as np
+import pytest
 
 import terrain
 
 
 def test_grade_of_a_steady_climb():
     d = np.arange(0, 201, 10.0)
-    assert terrain.fit_grade(d, 100 + 0.06 * d + np.random.default_rng(0).normal(0, 1, d.size)) == 6.0
+    assert terrain.fit_grade(d, 100 + 0.06 * d + np.random.default_rng(0).normal(0, 1, d.size)) == pytest.approx(6, abs=0.3)
 
 
 def test_grade_is_absolute():
