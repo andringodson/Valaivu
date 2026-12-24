@@ -35,6 +35,7 @@ function Bends({ file }: { file: BendFile }) {
   const shown = useDeferredValue(filters)
   const onMap = useMemo(() => file.bends.filter((b) => matches(b, shown)), [file, shown])
   const districts = useMemo(() => [...new Set(file.bends.map((b) => b.district))].filter((d) => d != null).sort(), [file])
+  const top = useMemo(() => file.bends.reduce((m, b) => Math.max(m, b.score), 1), [file])
   const selected = useMemo(() => file.bends.find((b) => b.id === id), [file, id])
 
   const value = (field: string) => (filters.find((f) => 'field' in f && f.field === field)?.value as string | undefined) ?? ''
@@ -46,7 +47,7 @@ function Bends({ file }: { file: BendFile }) {
 
   return (
     <div className="console">
-      <BendMap bends={onMap} selected={selected} onSelect={(next) => navigate({ pathname: `/bend/${next}`, search })} />
+      <BendMap bends={onMap} top={top} selected={selected} onSelect={(next) => navigate({ pathname: `/bend/${next}`, search })} />
       <div className="panel">
         {id && selected && <BendDetail key={id} bend={selected} total={file.count} back={`/${search}`} />}
         {id && !selected && (

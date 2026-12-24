@@ -17,9 +17,9 @@ const toGeoJson = (bends: Bend[]): FeatureCollection => ({
   })),
 })
 
-type Props = { bends: Bend[]; selected?: Bend; onSelect: (id: string) => void }
+type Props = { bends: Bend[]; top: number; selected?: Bend; onSelect: (id: string) => void }
 
-export function BendMap({ bends, selected, onSelect }: Props) {
+export function BendMap({ bends, top, selected, onSelect }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<Map>()
   const [failed, setFailed] = useState(false)
@@ -48,8 +48,9 @@ export function BendMap({ bends, selected, onSelect }: Props) {
         id: 'bends', type: 'circle', source: 'bends',
         layout: { 'circle-sort-key': ['get', 'score'] },
         paint: {
-          'circle-color': ['interpolate', ['linear'], ['get', 'score'], ...(dark ? [0, '#6b3a1e', 50, '#d9742f', 100, '#ffd9a8'] : [0, '#f0b98a', 50, '#d2601f', 100, '#6e1f06'])] as never,
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['+', 1, ['/', ['get', 'score'], 40]], 14, ['+', 5, ['/', ['get', 'score'], 12]]],
+          // Spread the colours over the scores this release actually has
+          'circle-color': ['interpolate', ['linear'], ['get', 'score'], ...(dark ? [0, '#6b3a1e', top / 2, '#d9742f', top, '#ffd9a8'] : [0, '#f0b98a', top / 2, '#d2601f', top, '#6e1f06'])] as never,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['+', 0.8, ['/', ['get', 'score'], 60]], 14, ['+', 5, ['/', ['get', 'score'], 12]]],
           'circle-stroke-color': dark ? '#12181a' : '#ffffff',
           'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 8, 0, 12, 1.5],
         },
@@ -61,6 +62,8 @@ export function BendMap({ bends, selected, onSelect }: Props) {
       })
       m.on('mouseenter', 'bends', () => { m.getCanvas().style.cursor = 'pointer' })
       m.on('mouseleave', 'bends', () => { m.getCanvas().style.cursor = '' })
+      // Credits stay one tap away instead of covering the map on a phone
+      m.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')
       setMap(m)
     })
     m.on('click', (e) => {
@@ -77,6 +80,7 @@ export function BendMap({ bends, selected, onSelect }: Props) {
     if (!map) return
     map.getSource<GeoJSONSource>('bends')!.setData(toGeoJson(bends))
     if (!bends.length) return
+    map.resize() // the panel beside it may have changed the map's size since it loaded
     const bounds = new LngLatBounds()
     for (const b of bends) bounds.extend([b.lon, b.lat])
     map.fitBounds(bounds, { padding: 40, maxZoom: 13, duration: 0 })
