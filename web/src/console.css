@@ -1,10 +1,10 @@
-.console { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) clamp(27rem, 42vw, 40rem); min-height: 0; height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top)); }
+.console { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr) clamp(27rem, 42vw, 40rem); grid-template-rows: minmax(0, 1fr); min-height: 0; height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top)); }
 .map-wrap { position: relative; min-height: 0; background: var(--sunk); }
 /* beats .maplibregl-map { position: relative } */
 .map-wrap > .map { position: absolute; inset: 0; }
 .map-note { padding: var(--gap); background: var(--sunk); }
 .legend {
-  position: absolute; left: 0.75rem; bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;
+  position: absolute; left: 0.75rem; top: 0.75rem; display: flex; align-items: center; gap: 0.5rem;
   padding: 0.25rem 0.6rem; background: var(--surface); border-radius: var(--radius); pointer-events: none;
 }
 .legend i { width: 5rem; height: 0.5rem; border-radius: 2px; background: linear-gradient(90deg, light-dark(#f0b98a, #6b3a1e), light-dark(#d2601f, #d9742f), light-dark(#6e1f06, #ffd9a8)); }
