@@ -1,8 +1,8 @@
 import { Refine } from '@refinedev/core'
 import routerProvider from '@refinedev/react-router'
-import { lazy, StrictMode, Suspense } from 'react'
+import { lazy, StrictMode, Suspense, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Link, NavLink, Outlet, Route, Routes } from 'react-router'
+import { BrowserRouter, Link, NavLink, Outlet, Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { dataProvider, loadBends } from './data'
 import './styles.css'
 import './console.css'
@@ -18,7 +18,17 @@ const Plan = lazy(() => import('./pages/Plan'))
 const Ride = lazy(() => import('./pages/Ride'))
 const Method = lazy(() => import('./pages/Method'))
 
+const TITLES: Record<string, string> = { start: 'Fix the bend before the deaths are counted', plan: 'Plan a budget', ride: 'Bend warnings for riders', method: 'How bends are ranked' }
+
 function Layout() {
+  const { pathname } = useLocation()
+  const how = useNavigationType()
+  useEffect(() => {
+    document.title = `Valaivu: ${TITLES[pathname.split('/')[1]] ?? 'which bend to fix first'}`
+    if (how === 'POP') return // Back returns to where the reader was
+    window.scrollTo(0, 0)
+    document.querySelector('.panel')?.scrollTo(0, 0)
+  }, [pathname, how])
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
@@ -27,7 +37,7 @@ function Layout() {
         <nav className="nav" aria-label="Main">
           <NavLink to="/start">Intro</NavLink>
           <NavLink to="/" end>Bends</NavLink>
-          <NavLink to="/plan">Budget</NavLink>
+          <NavLink to="/plan?budget=5000000">Budget</NavLink>
           <NavLink to="/ride">Ride</NavLink>
           <NavLink to="/method">Method</NavLink>
         </nav>
