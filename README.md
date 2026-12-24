@@ -10,7 +10,7 @@
 
 **Theme:** Safer Speeds on Rural Roads and Highways.
 
-Curved roads had 56,797 accidents and 20,703 deaths in India in 2024. Tamil Nadu had the most of any state: 9,333 accidents and 2,438 deaths ([MoRTH, *Road Accidents in India 2024*](https://data.opencity.in/dataset/33d29ab0-f9e8-4fc7-b404-c93c1ed8e1b8/resource/30af828c-3513-4c74-a919-8daa708f077d/download/road-accidents-in-india-2024.pdf), Table 3.5 and Annexure 22). On many bends people drive faster than the bend was designed for, and few bends carry an advisory speed or chevrons. Places are mainly found after deaths are counted: a national black spot needs 5 serious crashes or 10 deaths in three years. There is no statewide list of bends ranked by how dangerous their shape is.
+Curved roads had 56,797 accidents and 20,703 deaths in India in 2024. Tamil Nadu had the most of any state: 9,333 accidents and 2,438 deaths ([MoRTH, *Road Accidents in India 2024*](https://data.opencity.in/dataset/33d29ab0-f9e8-4fc7-b404-c93c1ed8e1b8/resource/30af828c-3513-4c74-a919-8daa708f077d/download/road-accidents-in-india-2024.pdf), Table 3.5 and Annexure 22). On many bends people drive faster than the bend was designed for, and we found no public record of which bends carry an advisory speed or chevrons. Places are mainly found after deaths are counted: a national black spot needs 5 serious crashes or 10 deaths in three years. We found no public statewide list of bends ranked by how dangerous their shape is.
 
 ## 2. Solution overview
 
