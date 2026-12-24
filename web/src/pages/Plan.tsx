@@ -164,7 +164,7 @@ function Planner({ file }: { file: BendFile }) {
           {(Object.keys(COSTS) as CostKey[]).map((k) => (
             <label className="field" key={k}>
               <span>{COSTS[k].label} <span className="unit">{COSTS[k].unit}</span></span>
-              <input inputMode="decimal" value={params.get(k) ?? COSTS[k].value} onChange={(e) => set(k, e.target.value.replace(/[^\d.]/g, ''))} />
+              <input inputMode="decimal" value={params.get(k) ?? COSTS[k].value} onChange={(e) => set(k, e.target.value.replace(/[^\d.]/g, '').replace(/(\..*)\./g, '$1'))} />
               <span className="small">{COSTS[k].source ?? <span className="tag">Assumption</span>}</span>
             </label>
           ))}
