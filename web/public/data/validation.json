@@ -1268,9 +1268,9 @@
   "method": "Bends drawn at random within radius bands (seed 2027). Public GPS trackpoints within half the bend length of the apex, algebraic circle fit with points over 8 m off removed, kept when the points cover at least 60% of the turn. Error is |published / GPS - 1|. GPS traces are recorded independently of the drawn road line, though some mappers drew roads from them.",
   "bends_tried": {
    "12-29 m": 40,
-   "30-59 m": 61,
-   "60-119 m": 55,
-   "120-360 m": 34
+   "30-59 m": 53,
+   "60-119 m": 48,
+   "120-360 m": 60
   },
   "bends_measured": 60,
   "band": {
@@ -1281,35 +1281,78 @@
    },
    "30-59 m": {
     "n": 15,
-    "median_error_pct": 19.7,
+    "median_error_pct": 19.6,
     "within_25pct": 0.73
    },
    "60-119 m": {
     "n": 15,
-    "median_error_pct": 28.0,
-    "within_25pct": 0.47
+    "median_error_pct": 23.1,
+    "within_25pct": 0.53
    },
    "120-360 m": {
     "n": 15,
-    "median_error_pct": 139.3,
+    "median_error_pct": 128.4,
     "within_25pct": 0.27
    }
   },
   "confidence": {
    "A": {
-    "n": 9,
-    "median_error_pct": 38.5,
-    "within_25pct": 0.33
+    "n": 12,
+    "median_error_pct": 34.3,
+    "within_25pct": 0.42
    },
    "B": {
-    "n": 23,
-    "median_error_pct": 22.5,
-    "within_25pct": 0.61
+    "n": 21,
+    "median_error_pct": 19.6,
+    "within_25pct": 0.67
    },
    "C": {
-    "n": 28,
-    "median_error_pct": 40.5,
-    "within_25pct": 0.32
+    "n": 27,
+    "median_error_pct": 51.7,
+    "within_25pct": 0.3
+   }
+  },
+  "clean_fits": {
+   "rule": "GPS points fit their circle within 3 m RMS. Chosen after seeing the first results.",
+   "n": 23,
+   "band": {
+    "12-29 m": {
+     "n": 4,
+     "median_error_pct": 40.7,
+     "within_25pct": 0.25
+    },
+    "30-59 m": {
+     "n": 6,
+     "median_error_pct": 20.5,
+     "within_25pct": 0.67
+    },
+    "60-119 m": {
+     "n": 8,
+     "median_error_pct": 20.2,
+     "within_25pct": 0.62
+    },
+    "120-360 m": {
+     "n": 5,
+     "median_error_pct": 63.3,
+     "within_25pct": 0.4
+    }
+   },
+   "confidence": {
+    "A": {
+     "n": 5,
+     "median_error_pct": 15.4,
+     "within_25pct": 0.6
+    },
+    "B": {
+     "n": 11,
+     "median_error_pct": 19.7,
+     "within_25pct": 0.55
+    },
+    "C": {
+     "n": 7,
+     "median_error_pct": 29.7,
+     "within_25pct": 0.43
+    }
    }
   },
   "bends": [
@@ -1449,6 +1492,15 @@
     "error_pct": 23.0
    },
    {
+    "id": "w239615686-n5077728585",
+    "conf": "C",
+    "radius_m": 41,
+    "gps_radius_m": 52.1,
+    "gps_rms_m": 0.2,
+    "gps_points": 10,
+    "error_pct": 21.3
+   },
+   {
     "id": "w622366313-n1664483348",
     "conf": "A",
     "radius_m": 57,
@@ -1467,13 +1519,31 @@
     "error_pct": 32.1
    },
    {
-    "id": "w97681576-n3319885281",
-    "conf": "C",
+    "id": "w22837034-n796248838",
+    "conf": "A",
     "radius_m": 30,
-    "gps_radius_m": 24.8,
-    "gps_rms_m": 0.8,
+    "gps_radius_m": 43.4,
+    "gps_rms_m": 1.2,
     "gps_points": 9,
-    "error_pct": 20.8
+    "error_pct": 30.9
+   },
+   {
+    "id": "w23145628-n596993645",
+    "conf": "B",
+    "radius_m": 53,
+    "gps_radius_m": 61.2,
+    "gps_rms_m": 3.2,
+    "gps_points": 48,
+    "error_pct": 13.4
+   },
+   {
+    "id": "w790285608-n7396646606",
+    "conf": "A",
+    "radius_m": 46,
+    "gps_radius_m": 54.4,
+    "gps_rms_m": 1.5,
+    "gps_points": 11,
+    "error_pct": 15.4
    },
    {
     "id": "w750514897-n352930005",
@@ -1485,13 +1555,13 @@
     "error_pct": 28.8
    },
    {
-    "id": "w99214870-n4107859123",
+    "id": "w25700083-n9835054702",
     "conf": "A",
-    "radius_m": 37,
-    "gps_radius_m": 60.2,
-    "gps_rms_m": 2.4,
-    "gps_points": 87,
-    "error_pct": 38.5
+    "radius_m": 35,
+    "gps_radius_m": 45.2,
+    "gps_rms_m": 4.3,
+    "gps_points": 345,
+    "error_pct": 22.6
    },
    {
     "id": "w790285608-n7388321433",
@@ -1501,15 +1571,6 @@
     "gps_rms_m": 15.2,
     "gps_points": 16,
     "error_pct": 13.4
-   },
-   {
-    "id": "w1367646716-n7424365513",
-    "conf": "B",
-    "radius_m": 40,
-    "gps_radius_m": 51.6,
-    "gps_rms_m": 1.6,
-    "gps_points": 10,
-    "error_pct": 22.5
    },
    {
     "id": "w966140963-n9841040472",
@@ -1530,13 +1591,13 @@
     "error_pct": 5.8
    },
    {
-    "id": "w1576124639-n14354664940",
-    "conf": "A",
-    "radius_m": 36,
-    "gps_radius_m": 44.7,
-    "gps_rms_m": 9.5,
-    "gps_points": 158,
-    "error_pct": 19.5
+    "id": "w165149504-n287535409",
+    "conf": "C",
+    "radius_m": 44,
+    "gps_radius_m": 47.9,
+    "gps_rms_m": 7.4,
+    "gps_points": 18,
+    "error_pct": 8.1
    },
    {
     "id": "w25697655-n2490670374",
@@ -1566,22 +1627,13 @@
     "error_pct": 19.6
    },
    {
-    "id": "w1578212824-n14370129415",
-    "conf": "C",
-    "radius_m": 41,
-    "gps_radius_m": 38.5,
-    "gps_rms_m": 5.4,
-    "gps_points": 190,
-    "error_pct": 6.5
-   },
-   {
-    "id": "w25697653-n1166263033",
+    "id": "w1390404956-n12870698393",
     "conf": "B",
-    "radius_m": 41,
-    "gps_radius_m": 52.7,
-    "gps_rms_m": 17.4,
-    "gps_points": 1820,
-    "error_pct": 22.2
+    "radius_m": 71,
+    "gps_radius_m": 76.4,
+    "gps_rms_m": 4.2,
+    "gps_points": 33,
+    "error_pct": 7.1
    },
    {
     "id": "w339288857-n3464765933",
@@ -1593,49 +1645,40 @@
     "error_pct": 21.2
    },
    {
-    "id": "w1578212824-n8957958214",
+    "id": "w831242200-n7755754346",
     "conf": "B",
-    "radius_m": 73,
-    "gps_radius_m": 64.9,
-    "gps_rms_m": 3.4,
-    "gps_points": 189,
-    "error_pct": 12.6
+    "radius_m": 80,
+    "gps_radius_m": 50.8,
+    "gps_rms_m": 0.3,
+    "gps_points": 12,
+    "error_pct": 57.5
    },
    {
-    "id": "w1292995650-n1433753209",
-    "conf": "B",
-    "radius_m": 92,
-    "gps_radius_m": 135.4,
-    "gps_rms_m": 0.7,
-    "gps_points": 8,
-    "error_pct": 32.0
+    "id": "w23145628-n597119417",
+    "conf": "C",
+    "radius_m": 84,
+    "gps_radius_m": 78.4,
+    "gps_rms_m": 5.1,
+    "gps_points": 82,
+    "error_pct": 7.1
    },
    {
-    "id": "w22837448-n1375128969",
+    "id": "w28519138-n2228066094",
     "conf": "B",
-    "radius_m": 89,
-    "gps_radius_m": 84.9,
-    "gps_rms_m": 0.6,
-    "gps_points": 13,
-    "error_pct": 4.9
+    "radius_m": 98,
+    "gps_radius_m": 182.3,
+    "gps_rms_m": 2.3,
+    "gps_points": 35,
+    "error_pct": 46.2
    },
    {
-    "id": "w638968730-n6316820543",
+    "id": "w27615129-n303227910",
     "conf": "A",
-    "radius_m": 105,
-    "gps_radius_m": 67.8,
-    "gps_rms_m": 3.6,
-    "gps_points": 40,
-    "error_pct": 54.8
-   },
-   {
-    "id": "w52245635-n7388326696",
-    "conf": "B",
-    "radius_m": 87,
-    "gps_radius_m": 113.7,
-    "gps_rms_m": 1.7,
-    "gps_points": 149,
-    "error_pct": 23.5
+    "radius_m": 76,
+    "gps_radius_m": 61.8,
+    "gps_rms_m": 3.2,
+    "gps_points": 90,
+    "error_pct": 23.1
    },
    {
     "id": "w246261603-n3778362864",
@@ -1656,40 +1699,49 @@
     "error_pct": 37.8
    },
    {
-    "id": "w822397999-n287790767",
-    "conf": "B",
-    "radius_m": 97,
-    "gps_radius_m": 146.5,
-    "gps_rms_m": 2.8,
-    "gps_points": 12,
-    "error_pct": 33.8
-   },
-   {
-    "id": "w640431527-n649308322",
+    "id": "w641829973-n2271289060",
     "conf": "C",
     "radius_m": 114,
-    "gps_radius_m": 78.1,
-    "gps_rms_m": 8.2,
-    "gps_points": 609,
-    "error_pct": 45.9
+    "gps_radius_m": 119.0,
+    "gps_rms_m": 0.6,
+    "gps_points": 119,
+    "error_pct": 4.2
    },
    {
-    "id": "w649108884-n6092455820",
-    "conf": "C",
-    "radius_m": 89,
-    "gps_radius_m": 116.1,
-    "gps_rms_m": 1.7,
-    "gps_points": 10,
-    "error_pct": 23.3
+    "id": "w581433065-n5563270874",
+    "conf": "A",
+    "radius_m": 107,
+    "gps_radius_m": 47.8,
+    "gps_rms_m": 6.3,
+    "gps_points": 66,
+    "error_pct": 123.9
    },
    {
-    "id": "w131294136-n1481610481",
+    "id": "w31541187-n352951854",
+    "conf": "A",
+    "radius_m": 67,
+    "gps_radius_m": 38.9,
+    "gps_rms_m": 16.2,
+    "gps_points": 16,
+    "error_pct": 72.4
+   },
+   {
+    "id": "w980669914-n353217799",
     "conf": "B",
-    "radius_m": 106,
-    "gps_radius_m": 35.4,
-    "gps_rms_m": 7.0,
-    "gps_points": 23,
-    "error_pct": 199.0
+    "radius_m": 75,
+    "gps_radius_m": 71.4,
+    "gps_rms_m": 2.1,
+    "gps_points": 47,
+    "error_pct": 5.0
+   },
+   {
+    "id": "w164735143-n910344115",
+    "conf": "A",
+    "radius_m": 114,
+    "gps_radius_m": 42.0,
+    "gps_rms_m": 3.1,
+    "gps_points": 255,
+    "error_pct": 171.1
    },
    {
     "id": "w95388114-n1994281068",
@@ -1701,31 +1753,22 @@
     "error_pct": 19.3
    },
    {
-    "id": "w178756220-n13888143692",
-    "conf": "C",
-    "radius_m": 74,
-    "gps_radius_m": 102.8,
-    "gps_rms_m": 13.7,
-    "gps_points": 86,
-    "error_pct": 28.0
+    "id": "w30778570-n409628195",
+    "conf": "B",
+    "radius_m": 72,
+    "gps_radius_m": 96.9,
+    "gps_rms_m": 1.0,
+    "gps_points": 11,
+    "error_pct": 25.7
    },
    {
-    "id": "w1578212824-n14370148794",
+    "id": "w1137792800-n1947292943",
     "conf": "C",
-    "radius_m": 107,
-    "gps_radius_m": 72.1,
-    "gps_rms_m": 9.9,
-    "gps_points": 284,
-    "error_pct": 48.5
-   },
-   {
-    "id": "w192557459-n5468227792",
-    "conf": "A",
-    "radius_m": 344,
-    "gps_radius_m": 362.8,
-    "gps_rms_m": 1.4,
-    "gps_points": 13,
-    "error_pct": 5.2
+    "radius_m": 248,
+    "gps_radius_m": 46.7,
+    "gps_rms_m": 13.5,
+    "gps_points": 22,
+    "error_pct": 430.8
    },
    {
     "id": "w239585633-n2473513468",
@@ -1737,22 +1780,13 @@
     "error_pct": 63.3
    },
    {
-    "id": "w195257951-n12964778388",
-    "conf": "A",
-    "radius_m": 196,
-    "gps_radius_m": 115.2,
-    "gps_rms_m": 5.2,
-    "gps_points": 362,
-    "error_pct": 70.2
-   },
-   {
-    "id": "w1523513431-n974950323",
-    "conf": "A",
-    "radius_m": 140,
-    "gps_radius_m": 37.2,
-    "gps_rms_m": 13.5,
-    "gps_points": 23,
-    "error_pct": 276.5
+    "id": "w622562241-n1919210793",
+    "conf": "C",
+    "radius_m": 153,
+    "gps_radius_m": 58.2,
+    "gps_rms_m": 4.7,
+    "gps_points": 33,
+    "error_pct": 163.0
    },
    {
     "id": "w842246921-n7285575064",
@@ -1773,15 +1807,6 @@
     "error_pct": 215.0
    },
    {
-    "id": "w1149834135-n2482072913",
-    "conf": "B",
-    "radius_m": 135,
-    "gps_radius_m": 25.6,
-    "gps_rms_m": 10.0,
-    "gps_points": 310,
-    "error_pct": 427.8
-   },
-   {
     "id": "w759936324-n321407528",
     "conf": "A",
     "radius_m": 160,
@@ -1791,22 +1816,22 @@
     "error_pct": 5.5
    },
    {
-    "id": "w31541744-n14369688890",
-    "conf": "B",
-    "radius_m": 186,
-    "gps_radius_m": 77.7,
-    "gps_rms_m": 19.5,
-    "gps_points": 502,
-    "error_pct": 139.3
+    "id": "w278159633-n2825824654",
+    "conf": "A",
+    "radius_m": 183,
+    "gps_radius_m": 180.9,
+    "gps_rms_m": 2.2,
+    "gps_points": 29,
+    "error_pct": 1.2
    },
    {
-    "id": "w52245635-n7396993387",
-    "conf": "C",
-    "radius_m": 148,
-    "gps_radius_m": 126.2,
-    "gps_rms_m": 5.0,
-    "gps_points": 22,
-    "error_pct": 17.2
+    "id": "w30340405-n4107755299",
+    "conf": "B",
+    "radius_m": 156,
+    "gps_radius_m": 129.4,
+    "gps_rms_m": 3.9,
+    "gps_points": 302,
+    "error_pct": 20.6
    },
    {
     "id": "w309687454-n7935980676",
@@ -1818,22 +1843,13 @@
     "error_pct": 68.9
    },
    {
-    "id": "w1360087027-n313298928",
+    "id": "w1357693042-n12564696699",
     "conf": "C",
-    "radius_m": 135,
-    "gps_radius_m": 34.3,
-    "gps_rms_m": 16.3,
-    "gps_points": 865,
-    "error_pct": 293.3
-   },
-   {
-    "id": "w239025786-n2534622190",
-    "conf": "C",
-    "radius_m": 344,
-    "gps_radius_m": 44.8,
-    "gps_rms_m": 13.8,
-    "gps_points": 319,
-    "error_pct": 668.0
+    "radius_m": 149,
+    "gps_radius_m": 65.2,
+    "gps_rms_m": 7.0,
+    "gps_points": 31,
+    "error_pct": 128.4
    },
    {
     "id": "w1192638248-n11072327084",
@@ -1845,14 +1861,156 @@
     "error_pct": 476.2
    },
    {
-    "id": "w59294071-n3899024972",
+    "id": "w759936324-n278922170",
+    "conf": "A",
+    "radius_m": 126,
+    "gps_radius_m": 49.1,
+    "gps_rms_m": 1.2,
+    "gps_points": 10,
+    "error_pct": 156.4
+   },
+   {
+    "id": "w1390424527-n2205113897",
+    "conf": "B",
+    "radius_m": 192,
+    "gps_radius_m": 185.3,
+    "gps_rms_m": 4.3,
+    "gps_points": 42,
+    "error_pct": 3.6
+   },
+   {
+    "id": "w1393440844-n12898576470",
     "conf": "C",
-    "radius_m": 208,
-    "gps_radius_m": 185.5,
-    "gps_rms_m": 2.5,
-    "gps_points": 897,
-    "error_pct": 12.1
+    "radius_m": 217,
+    "gps_radius_m": 83.1,
+    "gps_rms_m": 2.2,
+    "gps_points": 82,
+    "error_pct": 161.3
+   },
+   {
+    "id": "w758433036-n8339382777",
+    "conf": "C",
+    "radius_m": 212,
+    "gps_radius_m": 116.2,
+    "gps_rms_m": 3.8,
+    "gps_points": 23,
+    "error_pct": 82.4
    }
   ]
+ },
+ "crash_test": {
+  "protocol": "docs/validation-protocol.md, test 3",
+  "crashes_listed": 188,
+  "crashes_scored": 15,
+  "random_points": 20000,
+  "permutations": 10000,
+  "seed": 2027,
+  "statewide": {
+   "n": 15,
+   "median_percentile": 72.8,
+   "top_20_share": 0.4,
+   "mean_percentile": 65.0,
+   "p_value": 0.0139
+  },
+  "same_district": {
+   "n": 15,
+   "median_percentile": 25.0,
+   "top_20_share": 0.2,
+   "mean_percentile": 44.6,
+   "p_value": 0.7634
+  },
+  "crashes": [
+   {
+    "id": "C051",
+    "district": "Coimbatore",
+    "uncertainty_m": 1500.0,
+    "value": 39.23
+   },
+   {
+    "id": "C052",
+    "district": "Coimbatore",
+    "uncertainty_m": 1000.0,
+    "value": 0.0
+   },
+   {
+    "id": "C053",
+    "district": "Coimbatore",
+    "uncertainty_m": 1000.0,
+    "value": 0.0
+   },
+   {
+    "id": "C054",
+    "district": "Nilgiris",
+    "uncertainty_m": 800.0,
+    "value": 40.17
+   },
+   {
+    "id": "C055",
+    "district": "Nilgiris",
+    "uncertainty_m": 800.0,
+    "value": 40.17
+   },
+   {
+    "id": "C056",
+    "district": "Nilgiris",
+    "uncertainty_m": 800.0,
+    "value": 40.17
+   },
+   {
+    "id": "C058",
+    "district": "Nilgiris",
+    "uncertainty_m": 1500.0,
+    "value": 42.89
+   },
+   {
+    "id": "C105",
+    "district": "Tenkasi",
+    "uncertainty_m": 1500.0,
+    "value": 65.76
+   },
+   {
+    "id": "C108",
+    "district": "Erode",
+    "uncertainty_m": 1000.0,
+    "value": 9.48
+   },
+   {
+    "id": "C111",
+    "district": "Chennai",
+    "uncertainty_m": 800.0,
+    "value": 26.03
+   },
+   {
+    "id": "C128",
+    "district": "Kanniyakumari",
+    "uncertainty_m": 1500.0,
+    "value": 74.7
+   },
+   {
+    "id": "C132",
+    "district": "Salem",
+    "uncertainty_m": 800.0,
+    "value": 0.0
+   },
+   {
+    "id": "C139",
+    "district": "Ariyalur",
+    "uncertainty_m": 1500.0,
+    "value": 0.0
+   },
+   {
+    "id": "C162",
+    "district": "Chennai",
+    "uncertainty_m": 1500.0,
+    "value": 65.49
+   },
+   {
+    "id": "C165",
+    "district": "Kanniyakumari",
+    "uncertainty_m": 1500.0,
+    "value": 0.0
+   }
+  ],
+  "pass": false
  }
 }
