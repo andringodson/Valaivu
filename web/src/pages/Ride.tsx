@@ -110,19 +110,9 @@ export default function Ride() {
       </header>
       <p className="flag"><b>This is an aid, not a guarantee.</b> Watch the road and the signs. Mount the phone before you set off and never handle it while riding.</p>
 
-      <section className="ride-step">
-        <h2>Warning language</h2>
-        <div className="toggle" role="radiogroup" aria-label="Warning language">
-          {(['en', 'ta'] as const).map((l) => (
-            <label key={l}><input type="radio" name="lang" checked={lang === l} onChange={() => setLang(l)} /><span lang={l}>{l === 'en' ? 'English' : 'தமிழ்'}</span></label>
-          ))}
-        </div>
-        <button onClick={() => speak(lang, 40)}>Play a test warning</button>
-      </section>
-
+      {saved.length > 0 && (
       <section className="ride-step">
         <h2>Saved districts</h2>
-        {saved.length === 0 && <p className="muted">None yet. Save the district you will ride in while you have a signal.</p>}
         <ul className="saved">
           {saved.map((d) => (
             <li key={d}>
@@ -136,11 +126,29 @@ export default function Ride() {
           ))}
         </ul>
       </section>
+      )}
 
+      <div className="ride-cols">
+      <section className="ride-step">
+        <h2>Warning language</h2>
+        <div className="toggle" role="radiogroup" aria-label="Warning language">
+          {(['en', 'ta'] as const).map((l) => (
+            <label key={l}><input type="radio" name="lang" checked={lang === l} onChange={() => setLang(l)} /><span lang={l}>{l === 'en' ? 'English' : 'தமிழ்'}</span></label>
+          ))}
+        </div>
+        <div className="sample">
+          <p className="big-plate num" aria-hidden="true">40</p>
+          <div>
+            <p lang={lang}>{TEXT[lang](40)}</p>
+            <button onClick={() => speak(lang, 40)}>Play a test warning</button>
+          </div>
+        </div>
+      </section>
       <section className="ride-step">
         <h2>Save a district for offline use</h2>
+        <p>Do this while you have a signal. After that, warnings work without one.</p>
         {districts == null ? (
-          <button onClick={listDistricts}>Choose a district</button>
+          <button className="primary" onClick={listDistricts}>Choose a district</button>
         ) : districts.length === 0 ? (
           <p>Bend data is being prepared. Districts appear here once it is published.</p>
         ) : (
@@ -156,6 +164,7 @@ export default function Ride() {
         )}
         <p role="status" className="muted">{busy}</p>
       </section>
+      </div>
     </div>
   )
 }
