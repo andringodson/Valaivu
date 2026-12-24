@@ -31,21 +31,10 @@ function chime() {
   }
 }
 
-/** The phone's own Tamil voice sounds better than the eSpeak clips; most Android phones have one offline. */
-const tamilVoice = () => speechSynthesis?.getVoices().find((v) => v.lang.replace('_', '-').startsWith('ta') && v.localService)
-
 const speak = (lang: Lang, advisory: number) => {
   chime()
-  const voice = lang === 'ta' ? tamilVoice() : undefined
   setTimeout(() => {
-    if (voice) {
-      const say = new SpeechSynthesisUtterance(TEXT.ta(advisory).replace('கி.மீ.', 'கிலோமீட்டர்'))
-      say.voice = voice
-      say.lang = voice.lang
-      speechSynthesis.speak(say)
-    } else if (advisory % 5 === 0 && advisory >= 10 && advisory <= 120) {
-      void new Audio(`/voice/${lang}-${advisory}.mp3`).play().catch(() => {})
-    }
+    if (advisory % 5 === 0 && advisory >= 10 && advisory <= 120) void new Audio(`/voice/${lang}-${advisory}.mp3`).play().catch(() => {})
   }, 500)
 }
 
