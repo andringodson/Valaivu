@@ -28,4 +28,4 @@ News reports favour deadly crashes on famous ghat roads. Traffic volume is not c
 
 ## Changes
 
-None.
+1. **24 December 2026, test 2, before it was run.** The independent source is public GPS traces uploaded to OpenStreetMap, not satellite tracing. We found no imagery we could use and redistribute for this in the time we had. Bends are drawn at random within the radius bands 12 to 29, 30 to 59, 60 to 119 and 120 to 360 m, up to 15 measured per band, trying at most 80 per band. Phone GPS is off by several metres, so small radii will look worse than they are, and some roads were drawn from these traces, so the two sources are not fully independent.
