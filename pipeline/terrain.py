@@ -35,17 +35,14 @@ def fit_grade(dist, elev):
 
 
 def _heights(lonlat):
-    """Bilinear surface height at each point; NaN where there is no tile (sea)."""
+    """Bilinear surface height at each point. Every tile that holds a road exists, so a failed read stops the run."""
     out = np.full(len(lonlat), np.nan)
     tiles = np.floor(lonlat).astype(int)
     for lon, lat in np.unique(tiles, axis=0):
         here = np.flatnonzero((tiles[:, 0] == lon) & (tiles[:, 1] == lat))
-        try:
-            with rasterio.open(tile_url(lat, lon)) as src:
-                z = src.read(1).astype(float)
-                col, row = ~src.transform * lonlat[here].T
-        except rasterio.errors.RasterioIOError:
-            continue
+        with rasterio.open(tile_url(lat, lon)) as src:
+            z = src.read(1).astype(float)
+            col, row = ~src.transform * lonlat[here].T
         col, row = np.clip(col - 0.5, 0, z.shape[1] - 1.001), np.clip(row - 0.5, 0, z.shape[0] - 1.001)
         c, r = col.astype(int), row.astype(int)
         fc, fr = col - c, row - r
