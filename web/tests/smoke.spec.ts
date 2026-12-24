@@ -96,3 +96,21 @@ test('the intro tells the story from the data and leads to the tool', async ({ p
   await page.getByRole('link', { name: 'Open the bend map' }).click()
   await expect(page.getByRole('heading', { name: 'Which bend to check first' })).toBeVisible()
 })
+
+test('the intro sliders answer', async ({ page }) => {
+  await page.goto('/start')
+  const speed = page.getByLabel('Take this bend at')
+  await expect(page.getByText('Too fast.')).toBeAttached()
+  await speed.fill('30')
+  await expect(page.getByText('Within the design limit of 33 km/h.')).toBeVisible()
+  await page.getByLabel('You have').fill('500000')
+  await expect(page.getByRole('link', { name: 'See the work list and prices' })).toHaveAttribute('href', '/plan?budget=500000')
+})
+
+test('steps through the ranking', async ({ page }) => {
+  await page.goto('/bend/w1-n1')
+  await expect(page.getByRole('button', { name: 'Previous bend' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Next bend' }).click()
+  await expect(page).toHaveURL(/\/bend\/w2-n2/)
+  await expect(page.getByText('2 of 60', { exact: true })).toBeVisible()
+})
