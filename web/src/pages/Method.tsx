@@ -107,7 +107,7 @@ export default function Method() {
           <li>Crash effect: US Federal Highway Administration, <a href="https://www.fhwa.dot.gov/publications/research/safety/09046/">FHWA-HRT-09-046</a>, Safety Evaluation of Improved Curve Delineation.</li>
           <li>Chevron spacing: US Manual on Uniform Traffic Control Devices, typical spacing by curve radius.</li>
           <li>Base map: <a href="https://openfreemap.org">OpenFreeMap</a>, built on OpenMapTiles and OpenStreetMap.</li>
-          <li>Voice: English warnings made with Kokoro-82M (Apache-2.0); Tamil warnings made with eSpeak NG (GPL-3.0). Both run before publishing, so no speech service is used while riding.</li>
+          <li>Voice: English warnings made with Kokoro-82M (Apache-2.0); Tamil warnings made with svara-TTS (Apache-2.0) and each checked by a Tamil speech recogniser from IIT Madras. Both run before publishing, so no speech service is used while riding.</li>
           <li>Type: Anek Tamil by Ek Type, SIL Open Font Licence.</li>
         </ul>
         <p className="muted">Built by Team Error404 for the Road Safety Hackathon 2027, IIT Madras.</p>

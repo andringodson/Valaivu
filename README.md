@@ -74,7 +74,8 @@ A full data rebuild: Actions, `data`, Run workflow. It downloads the Geofabrik s
 | Tottadi and Mehar 2024 | Typical speed model | CC BY |
 | TN Highways Schedule of Rates 2024-25 | Treatment costs (HW-W0074, HW-W0077, HW-W0089) | Government of Tamil Nadu |
 | `evidence/crashes.csv` | Reported bend crashes, for validation only | Links to news reports |
-| Kokoro-82M (English), eSpeak NG (Tamil) | Spoken warnings | Apache-2.0, GPL-3.0 |
+| Kokoro-82M (English), svara-TTS v1 (Tamil) | Spoken warnings | Apache-2.0 |
+| whisper-tamil-small (IIT Madras SPRING Lab) | Check of the Tamil warnings | Apache-2.0 |
 
 ## 6. Results
 
@@ -83,6 +84,8 @@ A full data rebuild: Actions, `data`, Run workflow. It downloads the Geofabrik s
 **Test 1, radius on artificial curves** (`validation.json`, `radius_synthetic`): with 1 m of node noise, which matches Tamil Nadu roads, the median error is mostly under 12% for 30 to 200 m. It fails below about 30 m (34% at 15 m) and with dense, noisy nodes.
 
 **Test 2, radius against public GPS traces** (`radius_real`): 60 bends drawn at random across four radius bands. The median error was 20% for 30 to 59 m and 23% for 60 to 119 m, but 44% for hairpins and 128% for 120 to 360 m. An earlier run of the same test gave 20%, 28%, 44% and 139%; the file holds the later run. The worst cases came with loose GPS fits and with bends too shallow for phone GPS to measure. An exploratory summary of clean fits, chosen after seeing the results, is in the file. This test is weak, and we say so.
+
+**Tamil warnings** ([`validation/tamil_voice.json`](validation/tamil_voice.json)): a Tamil speech recogniser that never saw the text heard the right speed in all 23 svara-TTS clips, 22 of them on the first try. It heard the right speed in 13 of the 23 eSpeak NG clips they replaced. This is a machine check; a fluent speaker has not reviewed them yet.
 
 **Test 3, do reported crash bends rank higher than chance? It did not pass.** The rules ([`docs/validation-protocol.md`](docs/validation-protocol.md)) were committed before any bend was ranked, and the crash list (`evidence/crashes.csv`, 188 crashes) was collected by someone who had not seen any ranking. Only 15 crashes could be placed within 2 km, because hairpin crashes are reported by hairpin number, which can't be placed on a map.
 
