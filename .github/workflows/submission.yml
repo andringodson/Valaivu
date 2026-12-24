@@ -1,0 +1,70 @@
+name: submission
+
+# Puts the four submission files on the `demo` release, built entirely in the cloud.
+# The new video is uploaded as valaivu-demo-new.mp4, so it never replaces the reviewed one by itself.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [docs]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils
+      - name: Check page limits, then upload the documents and the project ZIP
+        run: |
+          test "$(pdfinfo docs/submission/pdf/idea.pdf | awk '/^Pages/{print $2}')" -le 2
+          test "$(pdfinfo docs/submission/pdf/deck.pdf | awk '/^Pages/{print $2}')" -le 10
+          cp docs/submission/pdf/idea.pdf Error404-Valaivu-idea.pdf
+          cp docs/submission/pdf/deck.pdf Error404-Valaivu-deck.pdf
+          git archive --format=zip --prefix=Valaivu/ -o Error404-Valaivu-project.zip HEAD
+          gh release upload demo Error404-Valaivu-*.pdf Error404-Valaivu-project.zip --clobber
+
+  video:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-noto-core fonts-open-sans
+      - run: pip install numpy kokoro-onnx soundfile
+      - name: Narrate with Kokoro-82M
+        run: |
+          base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          curl -fsSL --retry 3 -o /tmp/kokoro.onnx $base/kokoro-v1.0.onnx
+          curl -fsSL --retry 3 -o /tmp/voices.bin $base/voices-v1.0.bin
+          python video/tts.py /tmp/kokoro.onnx /tmp/voices.bin video/out/voice
+      - name: Build the site
+        working-directory: web
+        run: npm ci && npx playwright install --with-deps chromium && npm run build
+      - name: Record it working
+        run: |
+          (cd web && exec npx vite preview --host 127.0.0.1 --port 4330) &
+          curl -sf --retry 30 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:4330/
+          SITE=http://127.0.0.1:4330 node video/record.mjs "$PWD/web/package.json"
+          node video/cards.mjs "$PWD/web/package.json"
+      - name: Compose and upload
+        env: { CAPTION_FONT: Open Sans SemiBold }
+        run: |
+          python video/compose.py
+          cd video/out && mv valaivu-demo.mp4 valaivu-demo-new.mp4
+          ffmpeg -loglevel error -y -i valaivu-demo-new.mp4 -vf "fps=1/8,scale=640:-1,tile=3x5" -frames:v 1 sheet.png
+          gh release upload demo valaivu-demo-new.mp4 --clobber
+      - uses: actions/upload-artifact@v4
+        with: { name: video-sheet, path: video/out/sheet.png }
