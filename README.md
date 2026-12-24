@@ -2,7 +2,7 @@
 
 **Which bend should Tamil Nadu fix first?** Valaivu measures every bend on the state's trunk, primary and secondary roads from open map data, finds where vehicles arrive faster than the bend allows, and tells a highway engineer which bends to treat for a given budget.
 
-**[Live site](https://valaivu.vercel.app)** · **[Demo video, 1 min 51 s](https://github.com/andringodson/Valaivu/releases/download/demo/valaivu-demo.mp4)** · **[Pitch deck](docs/submission/pdf/deck.pdf)** · **[Idea document](docs/submission/pdf/idea.pdf)**
+**[Live site](https://valaivu.vercel.app)** · **[Intro](https://valaivu.vercel.app/start)** · **[Demo video, 1 min 51 s](https://github.com/andringodson/Valaivu/releases/download/demo/valaivu-demo.mp4)** · **[Pitch deck](docs/submission/pdf/deck.pdf)** · **[Idea document](docs/submission/pdf/idea.pdf)**
 
 Team Error404 · Road Safety Hackathon 2027, IIT Madras
 
