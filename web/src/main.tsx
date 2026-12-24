@@ -3,11 +3,14 @@ import routerProvider from '@refinedev/react-router'
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Outlet, Route, Routes } from 'react-router'
-import { dataProvider } from './data'
+import { dataProvider, loadBends } from './data'
 import './styles.css'
 import './console.css'
 import './plan.css'
 import './ride.css'
+
+// Ask for the data now, not after the page's own code has arrived
+if (/^\/($|bend\/|start|plan)/.test(location.pathname)) loadBends().catch(() => {}) // the page reports a failure itself
 
 const Console = lazy(() => import('./pages/Console'))
 const Start = lazy(() => import('./pages/Start'))
