@@ -44,6 +44,9 @@ export function BendDetail({ bend: b, total, back }: { bend: Bend; total: number
           ))}
         </dl>
         <p className="advice">Suggested advisory speed <b className="plate num">{b.v_advisory}</b></p>
+        {b.v_advisory >= Math.min(b.posted ?? Infinity, b.v_approach) && (
+          <p className="muted">This is not below the {b.posted != null && b.posted <= b.v_approach ? 'posted limit' : 'approach speed'}, so an advisory plate adds little here.</p>
+        )}
         {b.extrapolated && (
           <p className="flag"><b>Outside the speed model’s tested range.</b> The model was fitted on bends of {radius_min_m} to {radius_max_m} m radius, so treat the typical speed here as a rough guide.</p>
         )}
@@ -54,7 +57,7 @@ export function BendDetail({ bend: b, total, back }: { bend: Bend; total: number
         <p>Score {b.score} out of 100, from three parts of the road’s shape:</p>
         <ul className="parts">
           <li>Typical speed is {gap(b.v_typical - b.v_safe)} the safe speed.</li>
-          <li>Traffic must shed {Math.max(0, drop)} km/h between the approach and the bend.</li>
+          <li>{drop > 0 ? `Traffic must shed ${drop} km/h between the approach and the bend.` : 'Traffic is not expected to arrive faster than the safe speed.'}</li>
           <li>{b.grade_pct == null ? 'Slope is not known, so it adds nothing.' : `Slope through the bend is ${b.grade_pct}%.`}</li>
         </ul>
         <p className="muted small">The score does not use crash records or traffic counts.</p>
