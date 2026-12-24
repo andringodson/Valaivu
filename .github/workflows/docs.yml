@@ -1,0 +1,34 @@
+name: docs
+
+on:
+  push:
+    paths: ["docs/submission/*.html", "docs/submission/*.css", ".github/workflows/docs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: docs
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install fonts with Tamil
+        run: sudo apt-get update -q && sudo apt-get install -yq fonts-noto-core
+      - name: Print each document to PDF
+        run: |
+          mkdir -p docs/submission/pdf
+          for f in docs/submission/*.html; do
+            google-chrome --headless=new --no-pdf-header-footer --print-to-pdf="docs/submission/pdf/$(basename "$f" .html).pdf" "file://$PWD/$f"
+          done
+          ls -l docs/submission/pdf
+      - name: Commit the PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/submission/pdf
+          git diff --cached --quiet && exit 0
+          git commit -m "Rebuild submission PDFs"
+          git pull --rebase && git push
