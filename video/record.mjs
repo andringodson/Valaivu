@@ -47,7 +47,7 @@ await scene('console', (p) => p.goto(SITE).then(() => settle(p, 8000)), async (p
 
 // 3. The top bend: why it ranks first.
 await scene('bend', (p) => p.goto(SITE).then(() => settle(p, 8000)), async (p) => {
-  await p.getByRole('row').nth(1).click(); await p.waitForTimeout(9000)
+  await p.getByRole('row').nth(1).getByRole('link').click(); await p.waitForURL('**/bend/**'); await p.waitForTimeout(9000)
   await slowScroll(p, 'aside, .detail, main', 420)
 })
 
