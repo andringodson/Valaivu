@@ -102,7 +102,9 @@ export default function Ride() {
   const start = async (district: string, sim: boolean) => {
     chime()
     const res = await caches.match(key(district))
-    if (res) setRide({ district, bends: await res.json(), sim })
+    if (res) return setRide({ district, bends: await res.json(), sim })
+    setBusy(`${district} is no longer saved on this phone. Save it again.`)
+    setSaved(await savedDistricts())
   }
   const remove = async (district: string) => {
     await (await caches.open(CACHE)).delete(key(district))
