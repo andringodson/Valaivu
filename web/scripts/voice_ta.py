@@ -5,7 +5,7 @@
 
 The checker never sees the text. A clip is kept when the sentence closest to what it heard is the right one,
 and the clip is at most 4 s (SPEAK_S in src/alerts.ts). The old clips are scored the same way for comparison.
-Runs in .github/workflows/voice.yml:  python web/scripts/voice_ta.py OUT_DIR
+Runs in .github/workflows/voice.yml:  python web/scripts/voice_ta.py OUT_DIR PART PARTS
 """
 import json
 import re
@@ -55,7 +55,7 @@ def trim(x, level=0.01, pad=0.05):
     return x[max(0, loud[0] - p): loud[-1] + p] if len(loud) else x[:0]
 
 
-def main(out):
+def main(out, part, parts):
     import librosa
     import onnxruntime as ort
     import soundfile as sf
@@ -74,8 +74,9 @@ def main(out):
         return text, *closest(text)
 
     report = {'old': {}, 'new': {}}
+    speeds = list(SPEEDS)[int(part)::int(parts)]
     old = Path(__file__).resolve().parent.parent / 'public' / 'voice'
-    for v in SPEEDS:
+    for v in speeds:
         audio, rate = librosa.load(old / f'ta-{v}.mp3', sr=None)
         text, speed, wrong = hear(audio, rate)
         report['old'][v] = {'heard': text, 'speed': speed, 'letters_wrong': round(wrong, 2), 'ok': speed == v}
@@ -97,10 +98,10 @@ def main(out):
         f = np.array(codes[:len(codes) // 7 * 7], dtype=np.int64).reshape(-1, 7)
         if not len(f):
             return np.zeros(0, np.float32)
-        parts = (f[:, 0], f[:, [1, 4]], f[:, [2, 3, 5, 6]])
-        return trim(snac.run(None, {i.name: p.reshape(1, -1) for i, p in zip(snac.get_inputs(), parts)})[0].reshape(-1))
+        layers = (f[:, 0], f[:, [1, 4]], f[:, [2, 3, 5, 6]])
+        return trim(snac.run(None, {i.name: p.reshape(1, -1) for i, p in zip(snac.get_inputs(), layers)})[0].reshape(-1))
 
-    for v in SPEEDS:
+    for v in speeds:
         best = None
         for seed in range(1, TRIES + 1):
             audio = say(TEXT.format(NUMBERS[v]), 'Tamil (Female)', seed)
@@ -120,9 +121,9 @@ def main(out):
             sf.write(wav, best[1] / np.abs(best[1]).max() * 0.9, RATE)
             subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-ac', '1', '-b:a', '40k', wav.with_suffix('.mp3')], check=True)
             wav.unlink()
-    (out / 'check.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), 'utf8')
+    (out / f'check-{part}.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), 'utf8')
     for k, r in report.items():
-        print(k, sum(x['ok'] for x in r.values()), 'of', len(NUMBERS), 'heard as the right speed')
+        print(k, sum(x['ok'] for x in r.values()), 'of', len(speeds), 'heard as the right speed')
 
 
 def test():
@@ -136,4 +137,4 @@ def test():
 if __name__ == '__main__':
     test()
     if len(sys.argv) > 1:
-        main(sys.argv[1])
+        main(*sys.argv[1:4])
