@@ -1,0 +1,29 @@
+name: voice
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/scripts/voice_ta.py", ".github/workflows/voice.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tamil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy && python web/scripts/voice_ta.py
+      - run: sudo apt-get install -y -qq ffmpeg
+      - run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install "transformers<5" librosa soundfile onnxruntime huggingface_hub
+          pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+      - run: python web/scripts/voice_ta.py voice-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: tamil-clips, path: voice-out }
