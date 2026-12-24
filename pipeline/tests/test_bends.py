@@ -58,3 +58,25 @@ def test_a_turn_spread_over_several_junction_nodes_is_not_a_bend():
     xy = np.array([[0, 0], [100, 0], [104, 1], [107, 3], [109, 6], [110, 10], [110, 100]], float)
     arms = Counter({3: 3, 4: 3, 5: 3, 6: 3})
     assert bends.from_chain(chain(xy), arms, set()) == []
+
+
+def test_a_corner_turned_within_a_few_metres_over_two_nodes_is_not_a_bend():
+    xy = np.array([[0, 0], [40, 0], [80, 0], [99, 0], [100, 1], [100, 3], [100, 40], [100, 80]], float)
+    assert bends.from_chain(chain(xy), Counter(), set()) == []
+
+
+def test_a_hairpin_drawn_with_a_sharp_tip_is_kept_at_the_floor_radius_and_graded_c():
+    xy = np.array([[0, 0], [40, 0], [80, 0], [100, 0], [104, 2], [104, 6], [100, 8], [80, 8], [40, 8], [0, 8]],
+                  float)
+    [b] = bends.from_chain(chain(xy), Counter(), set())
+    assert b["radius_m"] == bends.RADIUS_FLOOR_M and b["conf"] == "C" and b["turn_deg"] > 150
+
+
+def test_a_one_way_carriageway_turning_back_on_itself_is_not_a_bend():
+    xy = np.r_[arc(10, 3, turn_deg=180, tangent=100)]
+    assert bends.from_chain(chain(xy, oneway=True), Counter(), set()) == []
+
+
+def test_records_serialise_to_json():
+    import json
+    json.dumps(bends.from_chain(chain(arc(50, 5)), Counter(), set())[0] | {"_line": None, "_profile": None})

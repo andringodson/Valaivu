@@ -34,3 +34,8 @@ def test_grade_is_null_without_enough_ground_samples():
 def test_tile_names_follow_the_bucket_layout():
     assert terrain.tile_url(11, 77).endswith(
         "Copernicus_DSM_COG_10_N11_00_E077_00_DEM/Copernicus_DSM_COG_10_N11_00_E077_00_DEM.tif")
+
+
+def test_grade_is_a_plain_float_so_sums_of_it_serialise():
+    d = np.arange(0, 201, 10.0)
+    assert type(terrain.fit_grade(d, 0.05 * d)) is float
