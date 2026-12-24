@@ -9,7 +9,15 @@
 }
 .legend i { width: 5rem; height: 0.5rem; border-radius: 2px; background: linear-gradient(90deg, light-dark(#f0b98a, #6b3a1e), light-dark(#d2601f, #d9742f), light-dark(#6e1f06, #ffd9a8)); }
 .panel { overflow-y: auto; overscroll-behavior: contain; padding: var(--gap); display: grid; gap: var(--gap); align-content: start; border-left: 1px solid var(--line); container-type: inline-size; }
-.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 0.75rem; }
+.mast { margin: calc(-1 * var(--gap)) calc(-1 * var(--gap)) 0; padding: var(--gap); display: grid; gap: 0.6rem; background: var(--sign); color: var(--on-sign); }
+.mast h1 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1; font-weight: 750; font-stretch: 85%; }
+.mast dl { display: flex; flex-wrap: wrap; gap: 0.75rem var(--gap-l); }
+.mast dl > div { display: flex; flex-direction: column-reverse; flex: 1 1 8rem; justify-content: flex-end; }
+.mast dt { font-size: 0.875rem; line-height: 1.25; }
+.mast dd { font-size: 2rem; line-height: 1.1; font-weight: 700; }
+.mast a { justify-self: start; padding-block: 0.25rem; color: inherit; font-weight: 600; }
+.mast :focus-visible { outline-color: var(--on-sign); }
+.filters { align-items: end; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr)); gap: 0.75rem; }
 
 .bends { width: 100%; border-collapse: collapse; }
 .bends th { padding: 0; text-align: right; font-size: 0.875rem; font-stretch: 90%; border-bottom: 2px solid var(--ink); }
@@ -20,6 +28,12 @@
 .bends td.col-road > div { display: grid; min-width: 0; }
 .bends td.col-road a { padding-block: 0.15rem; color: var(--ink); font-weight: 600; text-decoration-color: var(--line); }
 .bends td.col-rank { color: var(--muted); }
+/* The whole row opens the bend */
+.bends tbody tr { position: relative; }
+.bends td.col-road a::after { content: ''; position: absolute; inset: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .bends tbody tr:hover { background: var(--surface); }
+}
 .bends td.col-score { font-weight: 650; }
 .bend-shape { flex: none; color: var(--muted); }
 @container (max-width: 32rem) {

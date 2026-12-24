@@ -1,5 +1,5 @@
 import { useTable, type CrudFilter } from '@refinedev/core'
-import { useDeferredValue, useMemo } from 'react'
+import { useDeferredValue, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { matches, type Bend, type BendFile } from '../data'
 import { BendDetail } from '../parts/BendDetail'
@@ -18,6 +18,8 @@ const COLUMNS = [
   ['conf', 'Grade'],
   ['score', 'Score'],
 ] as const
+
+const FAST = 25 // km/h over the safe speed; the same gap at which the planner adds rumble strips
 
 export default function Console() {
   return <WithBends>{(file) => <Bends file={file} />}</WithBends>
@@ -38,6 +40,10 @@ function Bends({ file }: { file: BendFile }) {
   const top = useMemo(() => file.bends.reduce((m, b) => Math.max(m, b.score), 1), [file])
   const selected = useMemo(() => file.bends.find((b) => b.id === id), [file, id])
 
+  const [pointed, setPointed] = useState<Bend>()
+  const fast = useMemo(() => onMap.filter((b) => b.v_approach - b.v_safe >= FAST).length, [onMap])
+  const mapped = useMemo(() => onMap.filter((b) => b.conf === 'A').length, [onMap])
+
   const value = (field: string) => (filters.find((f) => 'field' in f && f.field === field)?.value as string | undefined) ?? ''
   const filter = (field: string, v: string, operator: 'eq' | 'contains' = 'eq') => {
     setFilters([{ field, operator, value: v || undefined } as CrudFilter])
@@ -47,7 +53,7 @@ function Bends({ file }: { file: BendFile }) {
 
   return (
     <div className="console">
-      <BendMap bends={onMap} top={top} selected={selected} onSelect={(next) => navigate({ pathname: `/bend/${next}`, search })} />
+      <BendMap bends={onMap} top={top} selected={selected} pointed={id ? undefined : pointed} onSelect={(next) => navigate({ pathname: `/bend/${next}`, search })} />
       <div className="panel">
         {id && selected && <BendDetail key={id} bend={selected} total={file.count} back={`/${search}`} />}
         {id && !selected && (
@@ -59,11 +65,16 @@ function Bends({ file }: { file: BendFile }) {
         )}
         {!id && (
           <>
-            <header>
+            <header className="mast">
               <h1>Which bend to check first</h1>
-              <p className="muted" role="status">
+              <p role="status">
                 {onMap.length === file.count ? count(file.count, 'bend') : `${number.format(onMap.length)} of ${count(file.count, 'bend')}`} on Tamil Nadu’s trunk, primary and secondary roads, from OpenStreetMap as of {day(file.osm_timestamp)}
               </p>
+              <dl className="num">
+                <div><dt>arrive {FAST}+ km/h over the safe speed (modelled)</dt><dd>{number.format(fast)}</dd></div>
+                <div><dt>mapped well enough to trust (grade A)</dt><dd>{number.format(mapped)}</dd></div>
+              </dl>
+              <Link to="/start">New here? See how it works</Link>
             </header>
             <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
               <label className="field">Road
@@ -89,6 +100,7 @@ function Bends({ file }: { file: BendFile }) {
                   <option value="C">C, needs a site check</option>
                 </select>
               </label>
+              {filters.some((f) => f.value) && <button type="button" onClick={() => { setFilters([], 'replace'); setCurrentPage(1) }}>Clear filters</button>}
             </form>
             {result.total === 0 ? (
               <div className="notice">
@@ -112,7 +124,7 @@ function Bends({ file }: { file: BendFile }) {
                   </thead>
                   <tbody>
                     {result.data.map((b) => (
-                      <tr key={b.id}>
+                      <tr key={b.id} onMouseEnter={() => setPointed(b)} onMouseLeave={() => setPointed(undefined)}>
                         <td className="col-rank">{number.format(b.rank)}</td>
                         <td className="col-road">
                           <BendShape turn={b.turn_deg} />
