@@ -1,7 +1,7 @@
-import { GeoJSONSource, LngLatBounds, Map, NavigationControl, setWorkerUrl } from 'maplibre-gl'
+import { GeoJSONSource, LngLatBounds, Map, NavigationControl, Popup, setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import 'maplibre-gl/dist/maplibre-gl.css'
-import type { FeatureCollection } from 'geojson'
+import type { FeatureCollection, Point } from 'geojson'
 import { useEffect, useRef, useState } from 'react'
 import type { Bend } from '../data'
 
@@ -15,7 +15,7 @@ const STATE: [[number, number], [number, number]] = [[76.2, 8.0], [80.4, 13.6]]
 const toGeoJson = (bends: Bend[]): FeatureCollection => ({
   type: 'FeatureCollection',
   features: bends.map((b) => ({
-    type: 'Feature', geometry: { type: 'Point', coordinates: [b.lon, b.lat] }, properties: { id: b.id, score: b.score },
+    type: 'Feature', geometry: { type: 'Point', coordinates: [b.lon, b.lat] }, properties: { id: b.id, score: b.score, label: `${b.road ?? 'Unnamed road'}: arrives ${b.v_approach}, advise ${b.v_advisory} km/h` },
   })),
 })
 
@@ -25,12 +25,14 @@ type Props = {
   selected?: Bend
   /** Ringed without moving the map, while its row is pointed at. */
   pointed?: Bend
+  /** A picked set, shown bright while the rest fade. */
+  chosen?: Bend[]
   onSelect?: (id: string) => void
   /** A picture that follows the page: no dragging or zooming, and it returns to the whole state when nothing is selected. */
   still?: boolean
 }
 
-export function BendMap({ bends, top, selected, pointed, onSelect, still = false }: Props) {
+export function BendMap({ bends, top, selected, pointed, chosen, onSelect, still = false }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<Map>()
   const [failed, setFailed] = useState(false)
@@ -72,8 +74,20 @@ export function BendMap({ bends, top, selected, pointed, onSelect, still = false
         id: 'selected', type: 'circle', source: 'selected',
         paint: { 'circle-radius': 16, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-width': 4, 'circle-stroke-color': dark ? '#6fcabd' : '#0b5c56' },
       })
-      if (!still) m.on('mouseenter', 'bends', () => { m.getCanvas().style.cursor = 'pointer' })
-      m.on('mouseleave', 'bends', () => { m.getCanvas().style.cursor = '' })
+      m.addSource('chosen', { type: 'geojson', data: toGeoJson([]) })
+      m.addLayer({
+        id: 'chosen', type: 'circle', source: 'chosen',
+        paint: { 'circle-radius': 6, 'circle-color': '#f5c518', 'circle-stroke-width': 2, 'circle-stroke-color': '#17211f' },
+      })
+      if (!still) {
+        const tip = new Popup({ closeButton: false, closeOnClick: false, offset: 10 })
+        m.on('mousemove', 'bends', (e) => {
+          m.getCanvas().style.cursor = 'pointer'
+          const dot = e.features![0]
+          tip.setLngLat((dot.geometry as Point).coordinates as [number, number]).setText(dot.properties.label).addTo(m)
+        })
+        m.on('mouseleave', 'bends', () => { m.getCanvas().style.cursor = ''; tip.remove() })
+      }
       // Credits stay one tap away instead of covering the map on a phone
       m.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')
       setMap(m)
@@ -100,7 +114,7 @@ export function BendMap({ bends, top, selected, pointed, onSelect, still = false
 
   useEffect(() => {
     if (!map) return
-    if (selected) map.easeTo({ center: [selected.lon, selected.lat], zoom: Math.max(map.getZoom(), still ? 15 : 14), duration: still ? 2000 : 600 })
+    if (selected) map.flyTo({ center: [selected.lon, selected.lat], zoom: Math.max(map.getZoom(), still ? 15 : 14), duration: still ? 2000 : 1200 })
     else if (still) map.fitBounds(STATE, { padding: 20, duration: 1200 })
   }, [map, selected, still])
 
@@ -108,6 +122,12 @@ export function BendMap({ bends, top, selected, pointed, onSelect, still = false
     const ringed = pointed ?? selected
     map?.getSource<GeoJSONSource>('selected')!.setData(toGeoJson(ringed ? [ringed] : []))
   }, [map, selected, pointed])
+
+  useEffect(() => {
+    if (!map) return
+    map.getSource<GeoJSONSource>('chosen')!.setData(toGeoJson(chosen ?? []))
+    map.setPaintProperty('bends', 'circle-opacity', chosen ? 0.25 : 1)
+  }, [map, chosen])
 
   if (failed) return <p className="map-note">This browser cannot draw the map. The list has every bend.</p>
   return (
