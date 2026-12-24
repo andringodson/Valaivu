@@ -1,0 +1,8 @@
+Tamil Nadu had 9,333 accidents on curved roads in 2024, more than any other state. 2,438 people died.
+
+We built Valaivu (வளைவு, "bend"): it measures 10,708 bends on the state's major roads from open map data, ranks where vehicles arrive faster than the bend allows, and turns a budget into a list of bends to sign first.
+
+It is a screening tool. Our pre-set crash test did not pass, and we publish that result with the rest.
+
+https://valaivu.vercel.app
+Team Error404, Road Safety Hackathon 2027, IIT Madras
