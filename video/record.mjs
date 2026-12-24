@@ -1,7 +1,7 @@
 // Records each scene of the demo video from the live site with Playwright.
-// node video/record.mjs PLAYWRIGHT_PACKAGE_JSON   -> video/out/rec/<scene>.webm and marks.json (seconds to trim from each start)
+// node video/record.mjs PLAYWRIGHT_PACKAGE_JSON [scene,scene]   -> video/out/rec/<scene>.webm and marks.json (seconds to trim from each start)
 import { createRequire } from 'module'
-import { mkdirSync, writeFileSync, readFileSync, renameSync } from 'fs'
+import { mkdirSync, writeFileSync, readFileSync, renameSync, existsSync } from 'fs'
 
 const { chromium } = createRequire(process.argv[2])('@playwright/test')
 const OUT = new URL('./out/rec/', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
@@ -10,9 +10,11 @@ const dur = JSON.parse(readFileSync(new URL('./out/voice/durations.json', import
 const size = { width: 1920, height: 1080 }
 mkdirSync(OUT, { recursive: true })
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] })
-const marks = {}
+const only = process.argv[3]?.split(',')
+const marks = existsSync(`${OUT}marks.json`) ? JSON.parse(readFileSync(`${OUT}marks.json`)) : {}
 
 async function scene(id, prepare, act, extra = 2) {
+  if (only && !only.includes(id)) return
   const ctx = await browser.newContext({ viewport: size, recordVideo: { dir: OUT, size }, colorScheme: 'light' })
   const page = await ctx.newPage()
   const t0 = Date.now()
@@ -58,7 +60,7 @@ await scene('plan', (p) => p.goto(`${SITE}/plan`).then(() => settle(p, 3000)), a
 })
 
 // 5. The rider page: a simulated drive, cut round the first warning.
-{
+if (!only || only.includes('ride')) {
   const ctx = await browser.newContext({ viewport: size, recordVideo: { dir: OUT, size }, colorScheme: 'light' })
   const p = await ctx.newPage()
   const t0 = Date.now()
