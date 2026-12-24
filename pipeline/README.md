@@ -30,7 +30,7 @@ cd pipeline && python validate_radius.py
 
 - 10,708 bends: A 2,263, B 4,579, C 3,866; trunk 1,007, primary 3,234, secondary 6,467. `bends.json` is 3.3 MB, 0.5 MB gzipped, so no cut-off was needed.
 - 6,008 (56%) have radii outside the speed model's 98 to 672 m range and are flagged `extrapolated`; `v_typical` there is an extrapolation of the published curve. `summary.json` reports this count.
-- 10,529 have a grade. 4,778 distinct scores; the largest tie is 126 bends.
+- 10,529 have a grade. 4,777 distinct scores; the largest tie is 125 bends, all with scores under 1 (gentle bends that need almost no slowing).
 - Bends of 20 m or less: 593, of which the top districts are Nilgiris 134, Namakkal 107, Dindigul 93, Theni 48, Coimbatore 46, Salem 40. Kolli Hills alone has 129 bends of 30 m or less; Thanjavur, Thiruvarur, Ramanathapuram and Virudhunagar together have 46.
 - A look at 20 random bends found 17 plausible and 3 doubtful (coarse V shapes, all graded C).
 
