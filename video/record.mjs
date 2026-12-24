@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync, readFileSync, renameSync, existsSync } from '
 
 const { chromium } = createRequire(process.argv[2])('@playwright/test')
 const OUT = new URL('./out/rec/', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')
-const SITE = 'https://valaivu.vercel.app'
+const SITE = process.env.SITE ?? 'https://valaivu.vercel.app'
 const dur = JSON.parse(readFileSync(new URL('./out/voice/durations.json', import.meta.url)))
 const size = { width: 1920, height: 1080 }
 mkdirSync(OUT, { recursive: true })
@@ -81,9 +81,9 @@ if (!only || only.includes('ride')) {
 
 // 6. The method page: tests, passes and failures.
 await scene('method', (p) => p.goto(`${SITE}/method`).then(() => settle(p, 3000)), async (p) => {
-  const v = p.getByRole('heading', { name: /validation/i }).first()
-  await v.scrollIntoViewIfNeeded().catch(() => {}); await p.waitForTimeout(1500)
-  for (let i = 0; i < 8; i++) { await p.mouse.wheel(0, 90); await p.waitForTimeout(250) }
+  await p.waitForTimeout(1500)
+  const y = await p.getByRole('heading', { name: 'Validation' }).evaluate((el) => el.getBoundingClientRect().top - 120)
+  for (let i = 0; i < 40; i++) { await p.mouse.wheel(0, y / 40); await p.waitForTimeout(30) }
 }, 5)
 
 writeFileSync(`${OUT}marks.json`, JSON.stringify(marks, null, 1))
