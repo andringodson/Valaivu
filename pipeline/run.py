@@ -73,13 +73,14 @@ def main(pbf, osm_timestamp):
     rows = build(extract.read(pbf))
     check(rows)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    totals = summary(rows)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "bends.json").write_text(json.dumps(
         {"generated_at": now, "osm_timestamp": osm_timestamp, "count": len(rows), "bends": rows},
         separators=(",", ":")))
     (OUT / "summary.json").write_text(json.dumps(
-        {"generated_at": now, "osm_timestamp": osm_timestamp} | summary(rows), indent=1))
-    print(json.dumps(summary(rows)["state"]))
+        {"generated_at": now, "osm_timestamp": osm_timestamp} | totals, indent=1))
+    print(json.dumps(totals["state"]))
 
 
 if __name__ == "__main__":
