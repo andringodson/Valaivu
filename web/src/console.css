@@ -25,9 +25,13 @@
 @container (max-width: 32rem) {
   .bends .col-radius_m, .bends .col-score { display: none; }
 }
+@container (max-width: 24rem) {
+  .bends td .bend-shape { display: none; }
+  .bends td, .bends th button { padding-inline: 0.2rem; }
+}
 .pager { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
 
-span.road { display: inline-flex; align-items: baseline; gap: 0.45rem; overflow-wrap: anywhere; }
+span.road { display: inline-flex; align-items: baseline; gap: 0.45rem; overflow-wrap: anywhere; min-width: 0; }
 /* Kilometre stone: round top, coloured cap by road class */
 .stone { flex: none; align-self: center; width: 0.8em; height: 1em; border: 1.5px solid var(--ink); border-radius: 0.4em 0.4em 1px 1px; background: linear-gradient(var(--cap) 48%, #fff 48%); }
 .stone.trunk { --cap: #f5c518; }
