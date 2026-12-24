@@ -10,6 +10,8 @@ setWorkerUrl(workerUrl)
 
 const TILES = 'https://tiles.openfreemap.org/styles/'
 
+const STATE: [[number, number], [number, number]] = [[76.2, 8.0], [80.4, 13.6]]
+
 const toGeoJson = (bends: Bend[]): FeatureCollection => ({
   type: 'FeatureCollection',
   features: bends.map((b) => ({
@@ -17,9 +19,18 @@ const toGeoJson = (bends: Bend[]): FeatureCollection => ({
   })),
 })
 
-type Props = { bends: Bend[]; top: number; selected?: Bend; onSelect: (id: string) => void }
+type Props = {
+  bends: Bend[]
+  top: number
+  selected?: Bend
+  /** Ringed without moving the map, while its row is pointed at. */
+  pointed?: Bend
+  onSelect?: (id: string) => void
+  /** A picture that follows the page: no dragging or zooming, and it returns to the whole state when nothing is selected. */
+  still?: boolean
+}
 
-export function BendMap({ bends, top, selected, onSelect }: Props) {
+export function BendMap({ bends, top, selected, pointed, onSelect, still = false }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<Map>()
   const [failed, setFailed] = useState(false)
@@ -33,15 +44,16 @@ export function BendMap({ bends, top, selected, onSelect }: Props) {
       m = new Map({
         container: box.current!,
         style: TILES + (dark ? 'dark' : 'positron'),
-        bounds: [[76.2, 8.0], [80.4, 13.6]],
-        cooperativeGestures: matchMedia('(pointer: coarse)').matches,
+        bounds: STATE,
+        interactive: !still,
+        cooperativeGestures: !still &&  matchMedia('(pointer: coarse)').matches,
         attributionControl: { compact: true },
       })
     } catch {
       setFailed(true) // no WebGL: the table still works
       return
     }
-    m.addControl(new NavigationControl({ showCompass: false }))
+    if (!still) m.addControl(new NavigationControl({ showCompass: false }))
     m.on('load', () => {
       m.addSource('bends', { type: 'geojson', data: toGeoJson([]) })
       m.addLayer({
@@ -60,7 +72,7 @@ export function BendMap({ bends, top, selected, onSelect }: Props) {
         id: 'selected', type: 'circle', source: 'selected',
         paint: { 'circle-radius': 16, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-width': 4, 'circle-stroke-color': dark ? '#6fcabd' : '#0b5c56' },
       })
-      m.on('mouseenter', 'bends', () => { m.getCanvas().style.cursor = 'pointer' })
+      if (!still) m.on('mouseenter', 'bends', () => { m.getCanvas().style.cursor = 'pointer' })
       m.on('mouseleave', 'bends', () => { m.getCanvas().style.cursor = '' })
       // Credits stay one tap away instead of covering the map on a phone
       m.getContainer().querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show')
@@ -71,10 +83,10 @@ export function BendMap({ bends, top, selected, onSelect }: Props) {
       const { x, y } = e.point // a finger is wider than a dot
       const hits = m.queryRenderedFeatures([[x - 8, y - 8], [x + 8, y + 8]], { layers: ['bends'] })
       const top = hits.sort((a, b) => b.properties.score - a.properties.score)[0]
-      if (top) select.current(top.properties.id)
+      if (top) select.current?.(top.properties.id)
     })
     return () => m.remove()
-  }, [])
+  }, [still])
 
   useEffect(() => {
     if (!map) return
@@ -88,14 +100,19 @@ export function BendMap({ bends, top, selected, onSelect }: Props) {
 
   useEffect(() => {
     if (!map) return
-    map.getSource<GeoJSONSource>('selected')!.setData(toGeoJson(selected ? [selected] : []))
-    if (selected) map.easeTo({ center: [selected.lon, selected.lat], zoom: Math.max(map.getZoom(), 14), duration: 600 })
-  }, [map, selected])
+    if (selected) map.easeTo({ center: [selected.lon, selected.lat], zoom: Math.max(map.getZoom(), still ? 15 : 14), duration: still ? 2000 : 600 })
+    else if (still) map.fitBounds(STATE, { padding: 20, duration: 1200 })
+  }, [map, selected, still])
+
+  useEffect(() => {
+    const ringed = pointed ?? selected
+    map?.getSource<GeoJSONSource>('selected')!.setData(toGeoJson(ringed ? [ringed] : []))
+  }, [map, selected, pointed])
 
   if (failed) return <p className="map-note">This browser cannot draw the map. The list has every bend.</p>
   return (
     <div className="map-wrap">
-      <div ref={box} className="map" role="region" aria-label="Map of bends. The list holds the same bends." />
+      <div ref={box} className="map" role="region" aria-label={still ? 'Map of bends that follows the text' : 'Map of bends. The list holds the same bends.'} />
       <div className="legend small"><span>Lower score</span><i /><span>Higher</span></div>
     </div>
   )

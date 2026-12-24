@@ -8,9 +8,11 @@ export const count = (n: number, word: string) => `${number.format(n)} ${word}${
 export const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })
 export const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 
+export const useBends = () => useQuery({ queryKey: ['bends'], queryFn: loadBends, staleTime: Infinity, retry: 1 })
+
 /** Renders children only when the published bend data is loaded; otherwise says plainly what is going on. */
 export function WithBends({ children }: { children: (file: BendFile) => ReactNode }) {
-  const { data, isPending, error, refetch } = useQuery({ queryKey: ['bends'], queryFn: loadBends, staleTime: Infinity, retry: 1 })
+  const { data, isPending, error, refetch } = useBends()
   if (isPending) return <p className="page" role="status">Loading bends…</p>
   if (error)
     return (
