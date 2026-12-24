@@ -84,7 +84,14 @@ A full data rebuild: Actions, `data`, Run workflow. It downloads the Geofabrik s
 
 **Test 2, radius against public GPS traces** (`radius_real`): 60 bends drawn at random across four radius bands. The median error was 20% for 30 to 59 m and 28% for 60 to 119 m, but 44% for hairpins and 139% for 120 to 360 m. The worst cases came with loose GPS fits and with bends too shallow for phone GPS to measure. An exploratory summary of clean fits, chosen after seeing the results, is in the file. This test is weak, and we say so.
 
-**Test 3, do reported crash bends rank higher than chance?** Pending: see [`docs/validation-protocol.md`](docs/validation-protocol.md). The rules were committed before any bend was ranked, and the result is published whether it passes or fails.
+**Test 3, do reported crash bends rank higher than chance? It did not pass.** The rules ([`docs/validation-protocol.md`](docs/validation-protocol.md)) were committed before any bend was ranked, and the crash list (`evidence/crashes.csv`, 188 crashes) was collected by someone who had not seen any ranking. Only 15 crashes could be placed within 2 km, because hairpin crashes are reported by hairpin number, which can't be placed on a map.
+
+| Compared with 20,000 random road points | Median percentile | In top 20% | p |
+|---|---|---|---|
+| Anywhere in the state | 72.8 | 40% | 0.014 |
+| **In the same district (pass rule)** | **25.0** | **20%** | **0.76** |
+
+Crash sites score higher than random statewide, but that reflects where the sharp bends are (hill districts). Within a district, we have no evidence that the score predicts crashes. As the protocol said in advance, Valaivu is presented as a **screening tool for road geometry**, not a crash predictor. A real test needs iRAD crash coordinates.
 
 **Where it fails:**
 - Hairpins drawn with a sharp tip are reported at the 12 m floor.
