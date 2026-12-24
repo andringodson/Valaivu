@@ -44,6 +44,10 @@ function Bends({ file }: { file: BendFile }) {
   const fast = useMemo(() => onMap.filter((b) => b.v_approach - b.v_safe >= FAST).length, [onMap])
   const mapped = useMemo(() => onMap.filter((b) => b.conf === 'A').length, [onMap])
 
+  const ranked = useMemo(() => [...onMap].sort((a, b) => a.rank - b.rank), [onMap])
+  const place = ranked.findIndex((b) => b.id === id)
+  const step = (by: number) => navigate({ pathname: `/bend/${ranked[place + by].id}`, search })
+
   const value = (field: string) => (filters.find((f) => 'field' in f && f.field === field)?.value as string | undefined) ?? ''
   const filter = (field: string, v: string, operator: 'eq' | 'contains' = 'eq') => {
     setFilters([{ field, operator, value: v || undefined } as CrudFilter])
@@ -55,6 +59,13 @@ function Bends({ file }: { file: BendFile }) {
     <div className="console">
       <BendMap bends={onMap} top={top} selected={selected} pointed={id ? undefined : pointed} onSelect={(next) => navigate({ pathname: `/bend/${next}`, search })} />
       <div className="panel">
+        {place >= 0 && (
+          <nav className="pager stepper" aria-label="Bends in rank order">
+            <button disabled={place === 0} onClick={() => step(-1)}>Previous bend</button>
+            <span className="num">{number.format(place + 1)} of {number.format(ranked.length)}</span>
+            <button disabled={place === ranked.length - 1} onClick={() => step(1)}>Next bend</button>
+          </nav>
+        )}
         {id && selected && <BendDetail key={id} bend={selected} total={file.count} back={`/${search}`} />}
         {id && !selected && (
           <div className="notice" role="alert">

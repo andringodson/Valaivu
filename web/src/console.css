@@ -78,3 +78,6 @@ span.road { display: inline-flex; align-items: baseline; gap: 0.45rem; overflow-
   .panel { overflow: visible; border: 0; }
 }
 .parts { padding-left: 1.25rem; display: grid; gap: 0.25rem; }
+
+.stepper { position: sticky; top: calc(-1 * var(--gap)); z-index: 2; margin: calc(-1 * var(--gap)) calc(-1 * var(--gap)) 0; padding: 0.6rem var(--gap); background: var(--bg); border-bottom: 1px solid var(--line); }
+.maplibregl-popup-content { padding: 0.4rem 0.7rem; color: #17211f; font: 550 0.875rem/1.4 'Anek Tamil Variable', system-ui, sans-serif; border-radius: var(--radius); pointer-events: none; }
