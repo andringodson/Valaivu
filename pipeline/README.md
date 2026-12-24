@@ -1,6 +1,6 @@
 # Pipeline
 
-Finds bends on Tamil Nadu's trunk, primary and secondary roads, estimates their radius and speeds, and ranks them. Output: `web/public/data/bends.json` and `summary.json` (see `docs/data-contract.md`), plus the `radius_synthetic` key of `validation.json`.
+Finds bends on Tamil Nadu's trunk, primary and secondary roads, estimates their radius and speeds, and ranks them. Output: `web/public/data/bends.json` and `summary.json` (see `docs/data-contract.md`), `road_points.json`, plus the `radius_synthetic` key of `validation.json`.
 
 The full run happens in GitHub Actions (`.github/workflows/data.yml`, weekly and on demand). Locally, only the tests and small samples:
 
@@ -21,6 +21,10 @@ cd pipeline && python validate_radius.py
 7. **Slope** (`terrain.py`). Copernicus GLO-30 heights are sampled every 10 m over 200 m of road around the apex and a straight line is fitted. GLO-30 is a surface model (trees, buildings, cuttings), so `grade_pct` is null when the slope's standard error exceeds 1.5% or the grade exceeds 15%. A tile that cannot be read stops the run, and the run fails if more than half the bends have no grade.
 8. **Confidence** (`score.py`). A: at least 5 nodes in the fitted part, no gap over 20° of arc, circle RMS within 1 m. B: 4 nodes, 45°, 2.5 m. Otherwise C, which needs a site check.
 9. **Score** (`score.py`, weights in one place). `100 × (0.3 × excess/15 + 0.5 × slowdown/60 + 0.2 × grade/7)`, each part clipped to 0..1. Excess is typical minus safe speed; slowdown is approach minus safe speed; grade is in percent; an unknown grade adds nothing. Parts use unrounded speeds so bends with equal rounded speeds still separate. **The weights and scales are a judgement.** They were set before any crash data was compared and were not tuned against it; the pipeline never reads `evidence/`.
+
+## Road points
+
+`road_points.json` holds 20,000 points drawn uniformly by length along the same trunk, primary and secondary ways searched for bends, inside the state, with a fixed seed (1) so a run on the same OSM data gives the same points. Each is `{lat, lon, cls, district}` to 5 decimals. They are the random baseline for validation test 3 and carry no score.
 
 ## Results (run of 24 December 2026, OSM data of 20 December 2026)
 
