@@ -7,7 +7,7 @@ import { BendMap } from '../parts/BendMap'
 import { BendShape } from '../parts/BendShape'
 import { Confidence } from '../parts/Confidence'
 import { CLASS_NAME, Road } from '../parts/Road'
-import { number, WithBends } from '../ui'
+import { count, number, WithBends } from '../ui'
 
 const COLUMNS = [
   ['rank', 'Rank'],
@@ -62,7 +62,7 @@ function Bends({ file }: { file: BendFile }) {
             <header>
               <h1>Which bend to check first</h1>
               <p className="muted" role="status">
-                {onMap.length === file.count ? `${number.format(file.count)} bends` : `${number.format(onMap.length)} of ${number.format(file.count)} bends`} on Tamil Nadu’s trunk, primary and secondary roads
+                {onMap.length === file.count ? count(file.count, 'bend') : `${number.format(onMap.length)} of ${count(file.count, 'bend')}`} on Tamil Nadu’s trunk, primary and secondary roads
               </p>
             </header>
             <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>

@@ -94,7 +94,7 @@ function Planner({ file }: { file: BendFile }) {
 
       <section className="result" aria-live="polite">
         <div className="totals num">
-          <div><b>{number.format(plan.chosen.length)}</b> bends</div>
+          <div><b>{number.format(plan.chosen.length)}</b> {plan.chosen.length === 1 ? 'bend' : 'bends'}</div>
           <div><b>{rupees.format(spent)}</b> spent</div>
           <div><b>{rupees.format(Math.max(0, budget - spent))}</b> left</div>
         </div>
@@ -149,7 +149,7 @@ function Planner({ file }: { file: BendFile }) {
           <input inputMode="numeric" value={crashes} onChange={(e) => set('crashes', e.target.value.replace(/\D/g, ''))} />
         </label>
         {crashes !== '' && (
-          <p>If the US result held here, about <b className="num">{avoided.toFixed(1)}</b> of those {number.format(Number(crashes))} crashes a year would not happen.</p>
+          <p>If the US result held here, about <b className="num">{avoided.toFixed(1)}</b> of {crashes === '1' ? 'that 1 crash' : `those ${number.format(Number(crashes))} crashes`} a year would not happen.</p>
         )}
       </section>
 

@@ -3,6 +3,8 @@ import type { ReactNode } from 'react'
 import { loadBends, type BendFile } from './data'
 
 export const number = new Intl.NumberFormat('en-IN')
+/** '1 bend', '2 bends', '1,204 bends' */
+export const count = (n: number, word: string) => `${number.format(n)} ${word}${n === 1 ? '' : 's'}`
 export const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })
 export const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
 
