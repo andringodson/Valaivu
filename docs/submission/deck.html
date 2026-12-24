@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valaivu: pitch deck, Team Error404</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+
+<section class="slide title">
+  <p class="kicker">Road Safety Hackathon 2027 · Safer Speeds on Rural Roads and Highways</p>
+  <h1>Valaivu <span lang="ta">வளைவு</span></h1>
+  <p class="big">Fix the bend before the deaths are counted.</p>
+  <p>A statewide, budget-aware list of the bends where vehicles arrive faster than the bend allows, built from open data for Tamil Nadu.</p>
+  <p class="meta">Team Error404 · <a href="https://valaivu.vercel.app">valaivu.vercel.app</a> · <a href="https://github.com/andringodson/Valaivu">github.com/andringodson/Valaivu</a></p>
+</section>
+
+<section class="slide">
+  <p class="kicker">1 · Novelty</p>
+  <h2>What is new, and why it matters</h2>
+  <div class="grid3">
+    <div><h3>Before, not after</h3><p>A black spot needs 5 serious crashes or 10 deaths in three years. Valaivu ranks bends by their shape and speed gap, so they can be treated first.</p></div>
+    <div><h3>The whole state, free</h3><p>10,708 bends on all of Tamil Nadu's trunk, primary and secondary roads, from OpenStreetMap and Copernicus, rebuilt weekly in the cloud.</p></div>
+    <div><h3>An answer in rupees</h3><p>Enter a budget and get the bends and treatments that cover the most risk, priced at the state's own Schedule of Rates.</p></div>
+  </div>
+  <p class="note">Existing work: IIT Guwahati and IIT Bombay's smart speed warning gives drivers geometry-based warnings, built on NH-40. Valaivu does a different job: it tells an agency where to act first, across a whole state.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">The problem</p>
+  <h2>Tamil Nadu leads India in crashes on curved roads</h2>
+  <div class="stats">
+    <div><b>9,333</b><span>curved-road accidents in Tamil Nadu, 2024, the most of any state</span></div>
+    <div><b>2,438</b><span>deaths on curved roads in Tamil Nadu, 2024</span></div>
+    <div><b>20,703</b><span>deaths on curved roads in India, 2024, 11.7% of all road deaths</span></div>
+    <div><b>19%</b><span>of 35,306 major road segments in the state have a speed limit in OpenStreetMap; 16 points are tagged as hazards</span></div>
+  </div>
+  <p class="src">MoRTH, Road Accidents in India 2024, Table 3.5 and Annexure 22. Police record the road feature; it does not mean the curve caused the crash.</p>
+</section>
+
+<section class="slide split">
+  <div>
+    <p class="kicker">2 · The solution</p>
+    <h2>Three speeds per bend</h2>
+    <ol>
+      <li><b>Safe:</b> IRC:73, V² = 127 (e + f) R, rounded down to an advisory speed. A machine-checked proof shows it never rounds up.</li>
+      <li><b>Typical:</b> V85 model fitted on Indian two-lane highways.</li>
+      <li><b>Arrival:</b> speed profile from the road before the bend.</li>
+    </ol>
+    <p>The score combines how much faster vehicles arrive than the bend allows, how sharply they must slow, and the slope. Grades A, B and C say how far to trust the map, and C bends go to a site check first.</p>
+    <p><b>Users:</b> highway engineers plan. Riders get an offline voice warning in English or Tamil.</p>
+  </div>
+  <figure><img src="img/bend.png" alt="Bend detail: arrival 70, typical 39, safe 28, advisory 25 km/h, with the reasons for its rank"></figure>
+</section>
+
+<section class="slide split">
+  <div>
+    <p class="kicker">3 · Current stage</p>
+    <h2>A working proof of concept, live</h2>
+    <ul>
+      <li>Live at <b>valaivu.vercel.app</b>: console, budget planner, rider page and method page.</li>
+      <li>The data rebuilds weekly in GitHub Actions. Hosting is free, with no login and no database.</li>
+      <li>Python, TypeScript and browser tests run on every change.</li>
+      <li>The advisory speed rule is proved in AnTT (Anthropic's Rattle), and CI checks that a false claim is rejected.</li>
+      <li>Three validation tests, with rules committed before any bend was ranked.</li>
+    </ul>
+  </div>
+  <figure><img src="img/plan.png" alt="Budget planner: 55 bends for ₹50 lakh"></figure>
+</section>
+
+<section class="slide">
+  <p class="kicker">4 · Road safety impact</p>
+  <h2>Target: fewer injury and fatal crashes on treated bends</h2>
+  <div class="grid2">
+    <div>
+      <h3>What the evidence says</h3>
+      <p>On 228 treated curves on rural two-lane US roads, better curve signs cut injury and fatal crashes by <b>18.0%</b> and crashes in the dark by <b>27.5%</b> (FHWA-HRT-09-045, Empirical Bayes). That is US evidence, so Valaivu shows it as a scenario, never a promise.</p>
+      <h3>How we measure it</h3>
+      <p>In a district pilot, compare treated bends with untreated bends of similar score, three years before and after. Lead measures: share of top bends signed in six months, and speed change at treated bends.</p>
+    </div>
+    <div>
+      <h3>Our own tests</h3>
+      <p class="pending">Crash test: to be added. Do the 188 reported bend crashes we collected land on high-scoring bends more often than random points on the same roads? The result is published whether it passes or fails.</p>
+      <p>Radius on artificial curves: median error mostly under 12% from 30 to 200 m at real node noise. Against GPS traces: 20 to 28% for 30 to 119 m, weak for hairpins and wide bends.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">5 · Feasibility and adoption</p>
+  <h2>Cheap to run, cheap to act on</h2>
+  <div class="grid3">
+    <div><h3>Who deploys it</h3><p>TN Highways Department road safety wing and the Special Task Force on Road Safety for state and district roads; NHAI project units for national highways.</p></div>
+    <div><h3>Cost</h3><p>Running it costs nothing. Treating a bend costs about <b>₹1.07 lakh</b> at the median, for 14 chevrons and 2 warning signs with speed plates, using TN Schedule of Rates 2024-25 with GST. <b>₹50 lakh treats 55 bends</b>.</p></div>
+    <div><h3>Pilot</h3><p>One hill district and one plains district. Engineers check the top 50 bends on site, sign the confirmed ones, then track speeds and crashes.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">6 · Scalability</p>
+  <h2>Beyond one road, district or state</h2>
+  <ul class="wide">
+    <li><b>Any Indian state:</b> the pipeline takes any Geofabrik extract. Only the state boundary and the Schedule of Rates change.</li>
+    <li><b>Better with better data:</b> it can use iRAD crash locations, measured speeds or survey-vehicle geometry when an agency has them, and each improves the score directly.</li>
+    <li><b>Feedback loop:</b> site checks and treatments go back into OpenStreetMap as tagged signs and speed limits, so the open map gets better for everyone.</li>
+    <li><b>Affordable where it is needed:</b> it runs in a browser, works offline on a phone, and costs nothing to host.</li>
+  </ul>
+</section>
+
+<section class="slide">
+  <p class="kicker">7 · Team</p>
+  <h2>Team Error404</h2>
+  <p class="pending">Members and their skills to be added.</p>
+  <p>Built with open tools: OpenStreetMap, Copernicus, MapLibre, Refine, AnTT from Rattle, and Kokoro and eSpeak NG voices. AI coding agents helped write the code; every figure is sourced or measured in the repository.</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">8 · Roadmap</p>
+  <h2>Next steps and support needed</h2>
+  <div class="grid2">
+    <div>
+      <h3>Next</h3>
+      <ol>
+        <li>Site-check the top 50 bends in two districts with engineers.</li>
+        <li>Calibrate the score against iRAD crash locations.</li>
+        <li>Add measured speeds and night visibility.</li>
+        <li>Have a fluent speaker check the Tamil voice, and add Kannada and Malayalam for border ghats.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Support needed</h3>
+      <ul>
+        <li>Access to iRAD crash coordinates for Tamil Nadu.</li>
+        <li>A partner in TN Highways or the Special Task Force on Road Safety for the pilot.</li>
+        <li>Guidance from IIT Madras CoERS on the speed model and the evaluation design.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
