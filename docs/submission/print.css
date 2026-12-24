@@ -8,7 +8,8 @@ h1 { font-size: 22pt; margin: 2pt 0 4pt; letter-spacing: -.01em; }
 h1 span { color: var(--accent); font-weight: 600; }
 .lede { font-size: 11pt; margin: 0 0 4pt; }
 .meta { font-size: 8.5pt; color: var(--muted); margin: 0; }
-section { break-inside: avoid; margin: 0 0 8pt; }
+section { margin: 0 0 8pt; }
+h2 { break-after: avoid; }
 h2 { font-size: 11pt; margin: 0 0 3pt; display: flex; gap: 6pt; align-items: baseline; }
 h2 span { color: var(--accent); font-variant-numeric: tabular-nums; }
 p, ul, ol { margin: 0 0 4pt; }
