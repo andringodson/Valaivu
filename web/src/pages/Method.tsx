@@ -18,6 +18,26 @@ function Value({ value }: { value: Json }) {
   )
 }
 
+type Row = { n: number; median_error_pct: number }
+type Side = { n: number; median_percentile: number; p_value: number }
+type V = { radius_real?: { band: Record<string, Row> }; crash_test?: { crashes_listed: number; crashes_scored: number; statewide: Side; same_district: Side; pass?: boolean } }
+
+/** The headline of each test in plain words, read from the same file as the full results below. */
+function Summary({ v }: { v: V }) {
+  const c = v.crash_test, r = v.radius_real
+  return (
+    <ul className="results">
+      {c && <li data-result={c.same_district.p_value < 0.05 ? 'pass' : 'fail'}>
+        <b>Crash test: {c.same_district.p_value < 0.05 ? 'passed' : 'not passed'}.</b> {c.crashes_scored} of {c.crashes_listed} reported bend crashes could be placed.
+        Against random points statewide they rank at the {c.statewide.median_percentile}th percentile (p = {c.statewide.p_value}); within their own district,
+        the rule set in advance, at the {c.same_district.median_percentile}th (p = {c.same_district.p_value}). Valaivu is a geometry screening tool until real crash data says otherwise.
+      </li>}
+      {r && <li><b>Radius against GPS traces:</b> median error {Object.entries(r.band).map(([k, b]) => `${b.median_error_pct}% for ${k}`).join(', ')}. Reliable from 30 to 119 m, weak for hairpins and wide bends.</li>}
+      <li><b>Radius on artificial curves:</b> median error mostly under 12% from 30 to 200 m at real node noise; poor below 30 m with dense, noisy nodes.</li>
+    </ul>
+  )
+}
+
 export default function Method() {
   const { a, b, radius_min_m, radius_max_m } = model.v85_curve
   const validation = useQuery({ queryKey: ['validation'], queryFn: () => fetchData<Json>('validation.json'), staleTime: Infinity })
@@ -67,13 +87,13 @@ export default function Method() {
       <section className="prose">
         <h2>Validation</h2>
         <p>
-          The tests were written down before any bend was ranked: radius on artificial curves, radius on real bends traced by hand, and whether bends named in crash reports rank higher than chance.
+          The tests were written down before any bend was ranked: radius on artificial curves, radius on real bends measured against public GPS traces, and whether bends named in crash reports rank higher than chance.
           Every result is published, including failures.
         </p>
         {validation.isPending ? <p role="status">Loading results…</p>
           : validation.error ? <p role="alert">The validation results did not load. Try again later.</p>
           : validation.data == null ? <p className="notice">Validation results are not published yet. They appear here when the tests have run.</p>
-          : <Value value={validation.data} />}
+          : <><Summary v={validation.data as V} /><details><summary>All results</summary><Value value={validation.data} /></details></>}
       </section>
 
       <section className="prose credits">

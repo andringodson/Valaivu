@@ -120,3 +120,7 @@ main { display: contents; }
 .tree > div { display: flex; flex-wrap: wrap; gap: 0 0.5rem; }
 .tree dt { color: var(--muted); }
 .tree dt::after { content: ':'; }
+.results { display: grid; gap: 0.75rem; padding: 0; list-style: none; }
+.results li { padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: var(--radius); }
+.results li[data-result="fail"] { border-left-color: var(--alarm); }
+details > summary { cursor: pointer; margin-block: 1rem 0.5rem; }
