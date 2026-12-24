@@ -21,14 +21,14 @@ APPROACH_LOOKBACK_M = 1000  # beyond this a driver is back at the free speed
 
 
 def chain_line(chain):
-    """Node ids, lon/lat and the way each node is credited to, in driving order."""
+    """Node ids, lon/lat and the (way, reversed) each node is credited to, in chain order."""
     nodes, lonlat, ways = [], [], []
     for way, reverse in chain:
         n, p = (way.nodes[::-1], way.lonlat[::-1]) if reverse else (way.nodes, way.lonlat)
         skip = 1 if nodes and nodes[-1] == n[0] else 0
         nodes += n[skip:]
         lonlat += p[skip:]
-        ways += [way] * (len(n) - skip)
+        ways += [(way, reverse)] * (len(n) - skip)
     return np.array(nodes), np.array(lonlat), ways
 
 
@@ -44,13 +44,14 @@ def vertex_turn_deg(xy):
     return np.r_[0, np.degrees(np.abs((np.diff(h) + np.pi) % (2 * np.pi) - np.pi)), 0]
 
 
-def _approach(found, i, oneway, free):
-    """Worst direction: the faster of the arrivals from either end (only forwards on one-way roads)."""
+def _approach(found, i, oneway, reverse, free):
+    """Worst direction: the faster of the arrivals from either end (only the driving direction on one-way roads)."""
     me = found[i]
     behind = [(b.radius, me.start_m - b.end_m) for b in found[:i] if me.start_m - b.end_m < APPROACH_LOOKBACK_M]
     ahead = [(b.radius, b.start_m - me.end_m) for b in found[i + 1:] if b.start_m - me.end_m < APPROACH_LOOKBACK_M]
-    forward = speeds.approach(behind, free)
-    return forward if oneway else max(forward, speeds.approach(ahead, free))
+    if oneway:
+        return speeds.approach(ahead if reverse else behind, free)
+    return max(speeds.approach(behind, free), speeds.approach(ahead, free))
 
 
 def _profile(s, lonlat, apex_m):
@@ -76,7 +77,7 @@ def from_chain(chain, arms, roundabouts, chain_no=0):
     for i, b in enumerate(found):
         span = (s >= b.start_m) & (s <= b.end_m)
         first = b.nodes[0]
-        way = ways[first]
+        way, reverse = ways[first]
         turn = abs(b.turn_deg)
         if way.oneway and turn >= TURNAROUND_DEG:
             continue
@@ -91,7 +92,7 @@ def from_chain(chain, arms, roundabouts, chain_no=0):
         floored = sharp or b.radius < RADIUS_FLOOR_M
         v_safe = speeds.safe(radius)
         exact_r = max(b.radius, RADIUS_FLOOR_M)
-        v_approach = _approach(found, i, way.oneway, speeds.free_speed(way.oneway, way.posted))
+        v_approach = _approach(found, i, way.oneway, reverse, speeds.free_speed(way.oneway, way.posted))
         out.append({
             "id": f"w{way.id}-n{nodes[first]}",
             "lon": float(np.interp(b.apex_m, s, lonlat[:, 0])),
