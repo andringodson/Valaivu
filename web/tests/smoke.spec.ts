@@ -35,7 +35,7 @@ test('pages and sorts', async ({ page }) => {
 })
 
 test('never scrolls sideways', async ({ page }) => {
-  for (const path of ['/', '/start', '/bend/w1-n1', '/method']) {
+  for (const path of ['/', '/start', '/bend/w1-n1', '/plan', '/ride', '/method']) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0)
@@ -95,6 +95,15 @@ test('the intro tells the story from the data and leads to the tool', async ({ p
   await expect(page.getByText('Our crash test did not pass')).toBeAttached()
   await page.getByRole('link', { name: 'Open the bend map' }).click()
   await expect(page.getByRole('heading', { name: 'Which bend to check first' })).toBeVisible()
+  await expect(page).toHaveTitle('Valaivu: which bend to fix first')
+})
+
+test('a new page opens at its top', async ({ page }) => {
+  await page.goto('/start')
+  await page.getByRole('link', { name: 'Plan a budget' }).click()
+  await expect(page).toHaveTitle('Valaivu: Plan a budget')
+  await expect(page.getByLabel('Budget in rupees')).toHaveValue('5000000')
+  expect(await page.evaluate(() => scrollY)).toBe(0)
 })
 
 test('the intro sliders answer', async ({ page }) => {
