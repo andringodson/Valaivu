@@ -1,0 +1,333 @@
+{
+ "method": "Each clip was transcribed by whisper-tamil-small without seeing the text; ok means the sentence closest to the transcript has the right speed, and new clips last 4 s or less. New clips were retried until they passed; old clips could not be. Made by web/scripts/voice_ta.py.",
+ "voices": {
+  "old": "eSpeak NG",
+  "new": "svara-TTS v1"
+ },
+ "old": {
+  "10": {
+   "heard": "முன்னால் வரைவு வேகம் பத்து கிலோ மீட்டர்",
+   "speed": 10,
+   "letters_wrong": 0.03,
+   "ok": true
+  },
+  "15": {
+   "heard": "முன்னால் வரவு வேகம் பதினைந்து கிலோ மீட்டர்",
+   "speed": 15,
+   "letters_wrong": 0.05,
+   "ok": true
+  },
+  "20": {
+   "heard": "முன்னால் வரவு வேகம் இருப்பது கிலோ மீட்டர்",
+   "speed": null,
+   "letters_wrong": 0.11,
+   "ok": false
+  },
+  "25": {
+   "heard": "முன்னால் வரவு வேகம் இருபத்தி ஐந்து கிலோ மீட்டர்",
+   "speed": 25,
+   "letters_wrong": 0.1,
+   "ok": true
+  },
+  "30": {
+   "heard": "முன்னால் வரைவு வேகம் படுகிலோ மீட்டர்",
+   "speed": null,
+   "letters_wrong": 0.12,
+   "ok": false
+  },
+  "35": {
+   "heard": "முன்னால் வரைவு வேகம் முப்பத்து ஐந்து கிலோமீட்டர்",
+   "speed": 35,
+   "letters_wrong": 0.07,
+   "ok": true
+  },
+  "40": {
+   "heard": "முன்னால் வரைவு வேகம் ஆற்பது கிலோ மீட்டர்",
+   "speed": null,
+   "letters_wrong": 0.08,
+   "ok": false
+  },
+  "45": {
+   "heard": "முன்னால் வரைவு வேகம் ஆர்ப்பத்தின் கிலோ மீட்டர்",
+   "speed": 35,
+   "letters_wrong": 0.19,
+   "ok": false
+  },
+  "50": {
+   "heard": "முன்னால் வரவு வேகம் ஐம்பது கிலோ மீட்டர்",
+   "speed": 50,
+   "letters_wrong": 0.06,
+   "ok": true
+  },
+  "55": {
+   "heard": "முன்னால் வரைவு வேகம் ஐம்பத்தி ஐந்து கிலோ மீட்டர்",
+   "speed": 55,
+   "letters_wrong": 0.07,
+   "ok": true
+  },
+  "60": {
+   "heard": "முன்னால் வரவு வேகமாக கிலோ மீட்டர்",
+   "speed": 100,
+   "letters_wrong": 0.21,
+   "ok": false
+  },
+  "65": {
+   "heard": "முன்னால் வரைவு வேகம் அறுபத்து ஐந்து கிலோ மீட்டர்",
+   "speed": 65,
+   "letters_wrong": 0.07,
+   "ok": true
+  },
+  "70": {
+   "heard": "முன்னால் வரவு வேகம் இருபது கிலோ மீட்டர்",
+   "speed": 20,
+   "letters_wrong": 0.06,
+   "ok": false
+  },
+  "75": {
+   "heard": "முன்னால் வரைவு வேகம் இருபத்து ஐந்து கிலோ மீட்டர்",
+   "speed": 25,
+   "letters_wrong": 0.07,
+   "ok": false
+  },
+  "80": {
+   "heard": "முன்னால் வரவு வேகம் என்பது கிலோ மீட்டர்",
+   "speed": 80,
+   "letters_wrong": 0.09,
+   "ok": true
+  },
+  "85": {
+   "heard": "முன்னால் வரை வு வேகம் என்பது ஐந்து கிலோ மீட்டர்",
+   "speed": 85,
+   "letters_wrong": 0.12,
+   "ok": true
+  },
+  "90": {
+   "heard": "முன்னால் வரவு வேகம் தொண்ணூறு கிலோ மீட்டர்",
+   "speed": 90,
+   "letters_wrong": 0.05,
+   "ok": true
+  },
+  "95": {
+   "heard": "முன்னால் வரைவு வேகம் பொங்கல் ஐந்து கிலோ மீட்டர்",
+   "speed": null,
+   "letters_wrong": 0.21,
+   "ok": false
+  },
+  "100": {
+   "heard": "முன்னால் வரைவு வேகமூர் கிலோ மீட்டர்",
+   "speed": 100,
+   "letters_wrong": 0.15,
+   "ok": true
+  },
+  "105": {
+   "heard": "முன்னால் வரை வு வேகமூட்ட ஐந்து கிலோ மீட்டர்",
+   "speed": null,
+   "letters_wrong": 0.18,
+   "ok": false
+  },
+  "110": {
+   "heard": "முன்னால் வரைவு வேகம் ஊற்றிப் பத்து கிலோ மீட்டர்",
+   "speed": 110,
+   "letters_wrong": 0.1,
+   "ok": true
+  },
+  "115": {
+   "heard": "முன்னால் வரைவு வேகம் ஊற்றுப்பதி ஐந்து கிலோ மீட்டர்",
+   "speed": 115,
+   "letters_wrong": 0.11,
+   "ok": true
+  },
+  "120": {
+   "heard": "முன்னால் வரைவு வேகம் ஊற்றி கிலோ மீட்டர்",
+   "speed": null,
+   "letters_wrong": 0.15,
+   "ok": false
+  }
+ },
+ "new": {
+  "10": {
+   "heard": "முன்னாள் வளைவு வேகம் பத்து கிலோ மீட்டர்",
+   "speed": 10,
+   "letters_wrong": 0.03,
+   "seconds": 2.99,
+   "tries": 1,
+   "ok": true
+  },
+  "15": {
+   "heard": "முன்னாள் வளைவு வேகம் பதினைந்து கிலோ மீட்டர்",
+   "speed": 15,
+   "letters_wrong": 0.03,
+   "seconds": 3.94,
+   "tries": 1,
+   "ok": true
+  },
+  "20": {
+   "heard": "முன்னாள் வளைவு வேகம் இருபது கிலோமீட்டர்",
+   "speed": 20,
+   "letters_wrong": 0.03,
+   "seconds": 3.21,
+   "tries": 1,
+   "ok": true
+  },
+  "25": {
+   "heard": "முன்னாள் வளைவு வேகம் இருபத்து ஐந்து கிலோ மீட்டர்",
+   "speed": 25,
+   "letters_wrong": 0.07,
+   "seconds": 3.58,
+   "tries": 1,
+   "ok": true
+  },
+  "30": {
+   "heard": "முன்னாள் வளைவு வேகம் முப்பது கிலோமீட்டர்",
+   "speed": 30,
+   "letters_wrong": 0.03,
+   "seconds": 3.38,
+   "tries": 1,
+   "ok": true
+  },
+  "35": {
+   "heard": "முன்னாள் வளைவு வேகம் முப்பத்தைந்து கிலோமீட்டர்",
+   "speed": 35,
+   "letters_wrong": 0.02,
+   "seconds": 3.32,
+   "tries": 1,
+   "ok": true
+  },
+  "40": {
+   "heard": "முன்னாள் வளைவு வேகம் நாற்பது கிலோ மீட்டர்",
+   "speed": 40,
+   "letters_wrong": 0.03,
+   "seconds": 3.68,
+   "tries": 1,
+   "ok": true
+  },
+  "45": {
+   "heard": "முன்னாள் வளைவு வேகம் நாற்பத்தைந்து கிலோ மீட்டர்",
+   "speed": 45,
+   "letters_wrong": 0.02,
+   "seconds": 3.48,
+   "tries": 1,
+   "ok": true
+  },
+  "50": {
+   "heard": "முன்னாள் வளைவு வேகம் ஐம்பது கிலோ மீட்டர்",
+   "speed": 50,
+   "letters_wrong": 0.03,
+   "seconds": 3.39,
+   "tries": 1,
+   "ok": true
+  },
+  "55": {
+   "heard": "முன்னாள் வளைவு வேகம் ஐம்பத்தைந்து கிலோ மீட்டர்",
+   "speed": 55,
+   "letters_wrong": 0.02,
+   "seconds": 3.5,
+   "tries": 1,
+   "ok": true
+  },
+  "60": {
+   "heard": "முன்னாள் வளைவு வேகம் அறுபது கிலோ மீட்டர்",
+   "speed": 60,
+   "letters_wrong": 0.03,
+   "seconds": 3.48,
+   "tries": 1,
+   "ok": true
+  },
+  "65": {
+   "heard": "முன்னாள் வளைவு வேகம் அறுபத்து ஐந்து கிலோமீட்டர்",
+   "speed": 65,
+   "letters_wrong": 0.07,
+   "seconds": 3.77,
+   "tries": 1,
+   "ok": true
+  },
+  "70": {
+   "heard": "முன்னாள் வளைவு வேகம் எழுபது கிலோமீட்டர்",
+   "speed": 70,
+   "letters_wrong": 0.03,
+   "seconds": 3.26,
+   "tries": 1,
+   "ok": true
+  },
+  "75": {
+   "heard": "முன்னாள் வளைவு வேகம் எழுபத்தி ஐந்து கிலோமீட்டர்",
+   "speed": 75,
+   "letters_wrong": 0.07,
+   "seconds": 3.3,
+   "tries": 1,
+   "ok": true
+  },
+  "80": {
+   "heard": "முன்னாள் வளைவு வேகம் என்பது கிலோமீட்டர்",
+   "speed": 80,
+   "letters_wrong": 0.06,
+   "seconds": 3.31,
+   "tries": 1,
+   "ok": true
+  },
+  "85": {
+   "heard": "முன்னாள் வளைவு வேதம் என்பத்தைந்து கிலோ மீட்டர்",
+   "speed": 85,
+   "letters_wrong": 0.07,
+   "seconds": 3.56,
+   "tries": 2,
+   "ok": true
+  },
+  "90": {
+   "heard": "முன்னாள் வளைவு வேகம் தொண்ணூறு கிலோ மீட்டர்",
+   "speed": 90,
+   "letters_wrong": 0.03,
+   "seconds": 3.3,
+   "tries": 1,
+   "ok": true
+  },
+  "95": {
+   "heard": "முன்னாள் வளைவு வேகம் தொண்ணூற்றிஐந்து கிலோ மீட்டர்",
+   "speed": 95,
+   "letters_wrong": 0.07,
+   "seconds": 3.27,
+   "tries": 1,
+   "ok": true
+  },
+  "100": {
+   "heard": "முன்னாள் வளைவு வேகம் நூறு கிலோ மீட்டர்",
+   "speed": 100,
+   "letters_wrong": 0.03,
+   "seconds": 3.93,
+   "tries": 1,
+   "ok": true
+  },
+  "105": {
+   "heard": "முன்னாள் வளைவு வேகம் நூற்றி ஐந்து கிலோ மீட்டர்",
+   "speed": 105,
+   "letters_wrong": 0.08,
+   "seconds": 3.39,
+   "tries": 1,
+   "ok": true
+  },
+  "110": {
+   "heard": "முன்னாள் வளைவு வேகம் நூற்றுப்பட்ட கிலோ மீட்டர்",
+   "speed": 110,
+   "letters_wrong": 0.1,
+   "seconds": 3.33,
+   "tries": 1,
+   "ok": true
+  },
+  "115": {
+   "heard": "முன்னாள் வளைவு வேகம் நூற்று பதினைந்து கிலோ மீட்டர்",
+   "speed": 115,
+   "letters_wrong": 0.07,
+   "seconds": 3.58,
+   "tries": 1,
+   "ok": true
+  },
+  "120": {
+   "heard": "முன்னாள் வளைவு வேகம் நூற்றி இருபது கிலோமீட்டர்",
+   "speed": 120,
+   "letters_wrong": 0.05,
+   "seconds": 3.16,
+   "tries": 1,
+   "ok": true
+  }
+ }
+}
