@@ -25,3 +25,8 @@ def test_confidence_grades():
     assert score.confidence(nodes=4, max_gap_m=30, radius=60, rms_m=1.0) == "B"
     assert score.confidence(nodes=3, max_gap_m=40, radius=30, rms_m=0.5) == "C"
     assert score.confidence(nodes=8, max_gap_m=10, radius=60, rms_m=4.0) == "C"
+
+
+def test_score_is_a_plain_float_even_from_numpy_inputs():
+    import numpy as np
+    assert type(score.risk(np.float64(3), np.float64(10), None)) is float
