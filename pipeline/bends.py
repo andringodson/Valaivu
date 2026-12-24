@@ -7,7 +7,7 @@ import score
 import speeds
 import terrain
 
-M_PER_DEG = 111_320
+from network import M_PER_DEG
 NEAR_ROUNDABOUT_M = 40
 DUPLICATE_M = 40  # dual carriageway halves are closer than this
 KINK_SHARE = 0.5  # a bend with more than this share of its turn within KINK_M is a drawn corner, not a curve
