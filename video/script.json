@@ -1,0 +1,40 @@
+{
+  "voice": "af_heart",
+  "scenes": [
+    {
+      "id": "problem",
+      "say": "In twenty twenty-four, Tamil Nadu had more crashes on curved roads than any other state in India. Nine thousand three hundred crashes. Two thousand four hundred deaths. Today, a dangerous bend is usually found after the deaths are counted.",
+      "caption": "In 2024, Tamil Nadu had more crashes on curved roads than any other state: 9,333 crashes and 2,438 deaths. Today a dangerous bend is usually found after the deaths are counted."
+    },
+    {
+      "id": "console",
+      "say": "Valaivu measures every bend on the state's major roads from open map data. Ten thousand seven hundred bends. For each one, it compares how fast traffic arrives, how fast it usually takes the bend, and the safe speed from the Indian design standard.",
+      "caption": "Valaivu measures every bend on the state's major roads from open map data: 10,708 bends. For each, it compares arrival speed, typical speed and the safe speed from IRC:73."
+    },
+    {
+      "id": "bend",
+      "say": "Here is the highest-ranked bend, in the Kolli Hills. Traffic arrives at seventy. The bend is safe at twenty-eight. Valaivu suggests an advisory speed of twenty-five, a rounding we have formally proved never goes above the safe limit, and it explains why the bend ranks first.",
+      "caption": "Rank 1, Kolli Hills: arrives at 70 km/h, safe at 28. Suggested advisory: 25 km/h, a rounding formally proved never to exceed the safe limit."
+    },
+    {
+      "id": "plan",
+      "say": "An engineer enters a budget. For fifty lakh rupees, Valaivu picks the bends that cover the most risk, with chevrons, warning signs and rumble strips, priced at Tamil Nadu's own schedule of rates, ready to export.",
+      "caption": "Enter a budget: for ₹50 lakh, Valaivu picks the bends that cover the most risk, priced at Tamil Nadu's Schedule of Rates 2024-25, ready to export."
+    },
+    {
+      "id": "ride",
+      "say": "Riders get a second use: an offline phone page that warns before a ranked bend, in English or Tamil. This is a simulated drive on a real road.",
+      "caption": "For riders: an offline phone page warns before a ranked bend, in English or Tamil. Shown here: a simulated drive on a real road."
+    },
+    {
+      "id": "method",
+      "say": "Every test is published, including where it fails.",
+      "caption": "Every test is published, including where it fails."
+    },
+    {
+      "id": "end",
+      "say": "Next, we want to check the top fifty bends with highway engineers in two districts, and treat them before the next crash. Valaivu. Fix the bend before the deaths are counted.",
+      "caption": "Next: check the top 50 bends with highway engineers in two districts, and treat them before the next crash."
+    }
+  ]
+}
