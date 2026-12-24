@@ -35,7 +35,7 @@ test('pages and sorts', async ({ page }) => {
 })
 
 test('never scrolls sideways', async ({ page }) => {
-  for (const path of ['/', '/bend/w1-n1', '/method']) {
+  for (const path of ['/', '/start', '/bend/w1-n1', '/method']) {
     await page.goto(path)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0)
@@ -78,4 +78,21 @@ test('rider saves a district and runs a labelled simulation', async ({ page }) =
   await expect(page.getByText(/Bend in \d/)).toBeVisible({ timeout: 10_000 })
   await page.getByRole('button', { name: 'Stop' }).click()
   await expect(page.getByRole('heading', { name: 'Saved districts' })).toBeVisible()
+})
+
+test('opens a bend from anywhere on its row', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('row').nth(1).locator('.col-v_approach').click({ force: true }) // the row's link lies over the cell on purpose
+  await expect(page).toHaveURL(/\/bend\/w1-n1/)
+})
+
+test('the intro tells the story from the data and leads to the tool', async ({ page }) => {
+  await page.goto('/start')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByText('one of 60 bends')).toBeAttached()
+  await page.getByRole('heading', { name: 'SAMPLE 1, Sample East: ranked first' }).scrollIntoViewIfNeeded()
+  await expect(page.getByRole('img', { name: 'advisory speed of 30 km/h' })).toBeAttached()
+  await expect(page.getByText('Our crash test did not pass')).toBeAttached()
+  await page.getByRole('link', { name: 'Open the bend map' }).click()
+  await expect(page.getByRole('heading', { name: 'Which bend to check first' })).toBeVisible()
 })
