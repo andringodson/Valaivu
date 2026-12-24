@@ -31,7 +31,7 @@ def fit_grade(dist, elev):
     grade = abs(slope) * 100
     if stderr * 100 > MAX_STDERR_PCT or grade > MAX_GRADE_PCT:
         return None
-    return round(grade, 1)
+    return round(float(grade), 1)
 
 
 def _heights(lonlat):
