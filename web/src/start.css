@@ -31,6 +31,21 @@
 .doors a { display: block; min-height: 2.75rem; font-size: 1.5rem; font-weight: 700; color: inherit; }
 .doors :focus-visible { outline-color: var(--on-sign); }
 
+input[type='range'] { padding: 0; border: 0; background: none; accent-color: var(--accent); cursor: grab; touch-action: pan-y; }
+.steps label { font-size: 1.25rem; }
+.steps label b { font-size: 2rem; }
+.steps > section > input { max-width: 34rem; }
+.ride-bend { width: 100%; max-width: 34rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: center; gap: var(--gap); }
+.ride-bend svg { width: 100%; max-height: 18rem; }
+.ride-bend path { fill: none; stroke-linejoin: round; }
+.ride-bend .tar { stroke: #39464a; }
+.ride-bend .line { stroke: #f1f4f3; }
+.ride-bend circle { fill: var(--sign); stroke: #17211f; }
+.ride-bend.over circle { fill: #e5482a; }
+.ride-bend output { display: block; min-height: 4.5rem; font-weight: 600; color: var(--accent); }
+.ride-bend.over output { color: var(--alarm); }
+.over input { accent-color: var(--alarm); }
+
 @media (max-width: 60rem) {
   .story { display: block; }
   .hero { min-height: calc(72svh - var(--nav-h)); }

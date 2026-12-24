@@ -1,14 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import type { BendFile } from '../data'
 import { BendMap } from '../parts/BendMap'
 import { BendShape } from '../parts/BendShape'
+import { RideTheBend } from '../parts/RideTheBend'
 import { defaultCosts, pickBest, treat } from '../plan'
 import { count, number, rupees, useBends } from '../ui'
 import '../start.css'
 
 const VIDEO = 'https://github.com/andringodson/Valaivu/releases/download/demo/valaivu-demo.mp4'
-const BUDGET = 5_000_000
 
 /** The idea in one scroll: the map stays put and follows the text from the whole state to the bend ranked first. */
 export default function Start() {
@@ -40,15 +40,18 @@ export default function Start() {
 
 function Story({ file }: { file: BendFile }) {
   const steps = useRef<HTMLDivElement>(null)
-  const [close, setClose] = useState(false)
+  const [view, setView] = useState('')
+  const [budget, setBudget] = useState(5_000_000)
+  const spend = useDeferredValue(budget)
   const first = useMemo(() => file.bends.reduce((a, b) => (b.rank < a.rank ? b : a)), [file])
   const fix = treat(first, defaultCosts)
-  const planned = useMemo(() => pickBest(file.bends.filter((b) => b.conf !== 'C').map((b) => treat(b, defaultCosts)), BUDGET).chosen.length, [file])
+  const pool = useMemo(() => file.bends.filter((b) => b.conf !== 'C').map((b) => treat(b, defaultCosts)), [file])
+  const chosen = useMemo(() => pickBest(pool, spend).chosen.map((t) => t.bend), [pool, spend])
 
   useEffect(() => {
     // A step is current while it crosses a line in the lower half of the screen, where text sits on phone and desktop alike
     const seen = new IntersectionObserver(
-      (entries) => { for (const e of entries) if (e.isIntersecting) setClose('close' in (e.target as HTMLElement).dataset) },
+      (entries) => { for (const e of entries) if (e.isIntersecting) setView((e.target as HTMLElement).dataset.view ?? '') },
       { rootMargin: '-65% 0px -34% 0px' },
     )
     for (const el of steps.current!.children) seen.observe(el)
@@ -58,7 +61,7 @@ function Story({ file }: { file: BendFile }) {
   const speeds = [['Arrives at', first.v_approach, 'arrive'], ['Typical on the bend', first.v_typical, ''], ['Safe on the bend', first.v_safe, 'safe']] as const
   return (
     <>
-      <BendMap still bends={file.bends} top={first.score} selected={close ? first : undefined} />
+      <BendMap still bends={file.bends} top={first.score} selected={view === 'close' ? first : undefined} chosen={view === 'plan' ? chosen : undefined} />
       <div className="steps" ref={steps}>
         <section>
           <h2>No state has more crashes on curved roads</h2>
@@ -73,21 +76,35 @@ function Story({ file }: { file: BendFile }) {
           <h2>So we measured the road instead</h2>
           <p>Each dot is one of {count(file.count, 'bend')}, found in open map data. Darker means a bigger gap between how fast vehicles arrive and how fast the bend can be taken.</p>
         </section>
-        <section data-close>
+        <section data-view="close">
           <h2>{first.road ?? 'An unnamed road'}{first.district && `, ${first.district}`}: ranked first</h2>
           <dl className="gap num">
             {speeds.map(([label, v, kind]) => (
               <div key={label} className={kind}><dt>{label}</dt><dd><i style={{ width: `${(v / first.v_approach) * 100}%` }} /><b>{v}</b> km/h</dd></div>
             ))}
           </dl>
-          <p>A {number.format(first.radius_m)} m radius that turns {first.turn_deg}°. Speeds are modelled from the road’s shape, not measured on site.</p>
         </section>
-        <section data-close>
+        <section data-view="close">
+          <h2>Take it yourself</h2>
+          <RideTheBend bend={first} />
+          <p>A {number.format(first.radius_m)} m radius that turns {first.turn_deg}°. The road is drawn to scale and the vehicle moves at the speed you set. Speeds are modelled, not measured on site.</p>
+        </section>
+        <section data-view="close">
           <div className="sign" role="img" aria-label={`Curve sign with an advisory speed of ${first.v_advisory} km/h`}>
             <BendShape turn={first.turn_deg} size={120} /><b className="num">{first.v_advisory}</b>
           </div>
           <h2>The fix is a few signs</h2>
-          <p>{first.v_advisory} km/h is the safe speed rounded down, never up, by a rule we proved by machine. Chevrons, warning signs{fix.rumble && ' and rumble strips'} here would cost about {rupees.format(fix.cost)} with tax. {rupees.format(BUDGET)} treats {count(planned, 'bend')}.</p>
+          <p>{first.v_advisory} km/h is the safe speed rounded down, never up, by a rule we proved by machine. Chevrons, warning signs{fix.rumble && ' and rumble strips'} here would cost about {rupees.format(fix.cost)} with tax.</p>
+        </section>
+        <section data-view="plan">
+          <h2>Now spend a budget</h2>
+          <label htmlFor="spend">You have <b className="num">{rupees.format(budget)}</b></label>
+          <input id="spend" type="range" min={500_000} max={20_000_000} step={500_000} value={budget} onChange={(e) => setBudget(+e.target.value)} />
+          <dl className="big num">
+            <div><dt>bends to treat, yellow on the map</dt><dd>{number.format(chosen.length)}</dd></div>
+            <div><dt>districts</dt><dd>{new Set(chosen.map((b) => b.district)).size}</dd></div>
+          </dl>
+          <p><Link to={`/plan?budget=${budget}`}>See the work list and prices</Link></p>
         </section>
         <section>
           <h2>What it cannot say yet</h2>
