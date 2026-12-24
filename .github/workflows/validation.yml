@@ -15,4 +15,30 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pytest && cd validation && pytest -q
+      - run: pip install pytest numpy && cd validation && pytest -q
+
+  run:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy
+      - name: Test 2, radius against GPS traces
+        run: python validation/radius_gps.py
+      - name: Test 3, crash bends against random road points
+        run: |
+          if [ -f web/public/data/road_points.json ] && [ -f evidence/crashes.csv ]; then python validation/crash_test.py
+          else echo "road_points.json or crashes.csv missing: test 3 skipped"; fi
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/validation.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update validation results"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && break; sleep 5; done
