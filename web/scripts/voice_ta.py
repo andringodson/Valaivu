@@ -61,12 +61,13 @@ def main(out, part, parts):
     import soundfile as sf
     from huggingface_hub import hf_hub_download
     from llama_cpp import Llama
-    from transformers import pipeline
+    from transformers import GenerationConfig, WhisperForConditionalGeneration, pipeline
 
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    asr = pipeline('automatic-speech-recognition', 'vasista22/whisper-tamil-small')
-    asr.model.config.forced_decoder_ids = None
-    asr.model.generation_config = type(asr.model.generation_config).from_pretrained('openai/whisper-small')
+    name = 'vasista22/whisper-tamil-small'
+    model = WhisperForConditionalGeneration.from_pretrained(name)
+    model.generation_config = GenerationConfig.from_pretrained('openai/whisper-small')  # its own is too old for `language`
+    asr = pipeline('automatic-speech-recognition', model, tokenizer=name, feature_extractor=name)
 
     def hear(audio, rate):
         audio = librosa.resample(audio.astype(np.float32), orig_sr=rate, target_sr=16000)
