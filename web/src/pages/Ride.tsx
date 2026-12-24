@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createAlerter, type Fix, type Status } from '../alerts'
 import { loadBends, type Bend } from '../data'
 import { demoRoute, simulate } from '../sim'
@@ -173,7 +173,7 @@ function Riding({ district, bends, sim, lang, onStop }: { district: string; bend
   const [status, setStatus] = useState<Status>({ state: 'waiting', kmh: null, next: null, warn: null })
   const [error, setError] = useState('')
   const [last, setLast] = useState<Bend | null>(null)
-  const route = useRef(sim ? demoRoute(bends) : null)
+  const [route] = useState(() => (sim ? demoRoute(bends) : null))
 
   useEffect(() => {
     const alerter = createAlerter(bends)
@@ -189,7 +189,7 @@ function Riding({ district, bends, sim, lang, onStop }: { district: string; bend
     void navigator.wakeLock?.request('screen').then((l) => (lock = l), () => {})
     let stop: () => void
     if (sim) {
-      const fixes = simulate(route.current?.path ?? [])
+      const fixes = simulate(route?.path ?? [])
       const timer = setInterval(() => {
         const next = fixes.next()
         if (next.done) clearInterval(timer)
@@ -210,7 +210,7 @@ function Riding({ district, bends, sim, lang, onStop }: { district: string; bend
   const next = status.next
   return (
     <div className="riding" data-alert={last && next?.bend.id === last.id ? '' : undefined}>
-      {sim && <p className="sim-banner">Simulation: {route.current ? `a drive along ${route.current.road}, straight from bend to bend` : 'this district has no road with two or more bends'}. Not your location.</p>}
+      {sim && <p className="sim-banner">Simulation: {route ? `a drive along ${route.road}, straight from bend to bend` : 'this district has no road with two or more bends'}. Not your location.</p>}
       <p className="muted">{district}, {number.format(bends.length)} bends</p>
       <div className="gauge" aria-live="off">
         <span className="num">{status.kmh == null ? '–' : Math.round(status.kmh)}</span> km/h
