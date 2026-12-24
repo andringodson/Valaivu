@@ -40,7 +40,8 @@ function Planner({ file }: { file: BendFile }) {
   }, [file, inputs])
   const spent = plan.chosen.reduce((s, t) => s + t.cost, 0)
   const chosenIds = new Set(plan.chosen.map((t) => t.bend.id))
-  const missed = plan.pool.filter((t) => !chosenIds.has(t.bend.id)).sort((a, b) => a.bend.rank - b.bend.rank).slice(0, 5)
+  const lowest = Math.max(0, ...plan.chosen.map((t) => t.bend.rank))
+  const missed = plan.pool.filter((t) => !chosenIds.has(t.bend.id) && t.bend.rank < lowest).sort((a, b) => a.bend.rank - b.bend.rank).slice(0, 5)
   const avoided = Number(crashes) * FHWA_REDUCTION
 
   const download = () => {
