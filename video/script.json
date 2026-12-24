@@ -28,8 +28,8 @@
     },
     {
       "id": "method",
-      "say": "Every test is published, including where it fails.",
-      "caption": "Every test is published, including where it fails."
+      "say": "Every test is published, including where it fails. Our crash test, set before we ranked a single bend, did not pass: within a district, reported crash sites scored no higher than random points. So today, Valaivu is a screening tool for road geometry, and real crash data is the next test.",
+      "caption": "Every test is published. Our pre-set crash test did not pass: within a district, crash sites scored no higher than random points. Valaivu is a geometry screening tool; real crash data is the next test."
     },
     {
       "id": "end",
