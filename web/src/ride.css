@@ -21,3 +21,6 @@
 .big-plate { display: grid; place-items: center; width: 8.5rem; height: 8.5rem; border: 0.9rem solid #c8102e; border-radius: 50%; background: #fff; color: #111; font-size: 3.25rem; font-weight: 700; }
 .riding[data-alert] .next { padding: var(--gap); background: var(--sign); color: var(--on-sign); border-radius: var(--radius); }
 .stop { width: min(100%, 20rem); min-height: 3.5rem; font-size: 1.25rem; }
+/* While riding, nothing else on screen to tap by mistake */
+body:has(.riding) .nav { display: none; }
+body:has(.riding) #root { padding-bottom: 0; }
