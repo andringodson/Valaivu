@@ -23,6 +23,14 @@ No axioms are used. CI checks the proof with `antt`, then checks it again with A
 [This run](https://github.com/andringodson/Valaivu/actions/runs/50842312574) accepted all five
 (logs expire after 90 days; run the workflow again for a new one).
 
+### The checker is not just accepting everything
+
+The last step adds two claims to a copy of the proof, in its own cache. `value_100` says that a 100 m bend
+gets 50 km/h, which is right: 100 x 50 x 50 = 250,000 fits within 127 x 22 x 100 = 279,400. `wrong_100`
+says 55 km/h, where 302,500 does not fit. The step passes only if AnTT admits the first and rejects
+the second. In [this run](https://github.com/andringodson/Valaivu/actions/runs/51644549346) it rejected
+`wrong_100` with a type mismatch, so the 5 theorems above were not accepted by default.
+
 ## What is not proved
 
 This is a proof about a model of the rule, not about the deployed code.
