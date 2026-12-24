@@ -4,7 +4,7 @@
   Checker: whisper-tamil-small (Apache-2.0, IIT Madras SPRING Lab), the default model of the Mozhi app
 
 The checker never sees the text. A clip is kept when the sentence closest to what it heard is the right one,
-and the clip is at most 4 s (SPEAK_S in src/alerts.ts). The old clips are scored the same way for comparison.
+and the clip is at most 4 s (SPEAK_S in src/alerts.ts). The clips already on the site are scored the same way, as "old".
 Runs in .github/workflows/voice.yml:  python web/scripts/voice_ta.py OUT_DIR PART PARTS
 """
 import json

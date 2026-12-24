@@ -1,9 +1,6 @@
 name: voice
 
 on:
-  push:
-    branches: [main]
-    paths: ["web/scripts/voice_ta.py", ".github/workflows/voice.yml"]
   workflow_dispatch:
 
 permissions:
