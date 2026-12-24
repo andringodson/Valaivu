@@ -30,7 +30,7 @@ export default function Start() {
         <h2>Try it yourself</h2>
         <ul>
           <li><Link to="/">Find a bend</Link><p>Every bend, ranked, on a map. Filter by road or district.</p></li>
-          <li><Link to="/plan">Plan a budget</Link><p>Enter rupees, get a priced work list to download.</p></li>
+          <li><Link to="/plan?budget=5000000">Plan a budget</Link><p>Enter rupees, get a priced work list to download.</p></li>
           <li><Link to="/ride">Ride with warnings</Link><p>Spoken alerts in Tamil or English, even with no signal.</p></li>
         </ul>
       </section>

@@ -10,7 +10,7 @@
 .legend i { width: 5rem; height: 0.5rem; border-radius: 2px; background: linear-gradient(90deg, light-dark(#f0b98a, #6b3a1e), light-dark(#d2601f, #d9742f), light-dark(#6e1f06, #ffd9a8)); }
 .panel { overflow-y: auto; overscroll-behavior: contain; padding: var(--gap); display: grid; gap: var(--gap); align-content: start; border-left: 1px solid var(--line); container-type: inline-size; }
 .mast { margin: calc(-1 * var(--gap)) calc(-1 * var(--gap)) 0; padding: var(--gap); display: grid; gap: 0.6rem; background: var(--sign); color: var(--on-sign); }
-.mast h1 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1; font-weight: 750; font-stretch: 85%; }
+.mast h1 { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem); }
 .mast dl { display: flex; flex-wrap: wrap; gap: 0.75rem var(--gap-l); }
 .mast dl > div { display: flex; flex-direction: column-reverse; flex: 1 1 8rem; justify-content: flex-end; }
 .mast dt { font-size: 0.875rem; line-height: 1.25; }
@@ -65,6 +65,10 @@ span.road { display: inline-flex; align-items: baseline; gap: 0.45rem; overflow-
 .speeds dd { display: flex; align-items: center; gap: 0.5rem; padding-right: 3rem; }
 .speeds i { height: 0.6rem; background: var(--accent); border-radius: 0 4px 4px 0; }
 .speeds b { width: 0; }
+/* Same colours as the intro: too fast, typical, safe */
+.speeds > :nth-child(1) i { background: var(--alarm); }
+.speeds > :nth-child(2) i, .speeds > :nth-child(4) i { background: var(--muted); }
+.detail > a { margin-bottom: calc(-0.6 * var(--gap-l)); }
 .advice { display: flex; align-items: center; gap: 0.75rem; }
 .advice .plate { font-size: 1.5rem; padding: 0.1rem 0.7rem; }
 .flag { padding-left: 0.9rem; border-left: 4px solid var(--sign); }
