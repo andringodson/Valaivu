@@ -89,7 +89,11 @@ def run(bends, fetch=fetch_osm):
     return {'method': 'Bends drawn at random within radius bands (seed 2027). Public GPS trackpoints within half the bend length of the apex, '
                       'algebraic circle fit with points over 8 m off removed, kept when the points cover at least 60% of the turn. '
                       'Error is |published / GPS - 1|. GPS traces are recorded independently of the drawn road line, though some mappers drew roads from them.',
-            'bends_tried': tried, 'bends_measured': len(rows), **summarise(rows), 'bends': rows}
+            'bends_tried': tried, 'bends_measured': len(rows), **summarise(rows),
+            # Added after the first run was seen, so it is exploratory, not a pre-set test.
+            'clean_fits': {'rule': 'GPS points fit their circle within 3 m RMS. Chosen after seeing the first results.',
+                           'n': sum(r['gps_rms_m'] <= 3 for r in rows), **summarise([r for r in rows if r['gps_rms_m'] <= 3])},
+            'bends': rows}
 
 
 def main():
