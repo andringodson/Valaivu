@@ -71,8 +71,8 @@ function Planner({ file }: { file: BendFile }) {
       <header className="prose">
         <h1>What to fix with your budget</h1>
         <p className="muted">
-          Enter the money you have. Valaivu picks the set of bends whose combined risk score is highest within that amount,
-          each with chevron signs, two curve warning signs with advisory speed plates and, where traffic arrives much faster than is safe, rumble strips. Bends are from OpenStreetMap as of {day(file.osm_timestamp)}.
+          Enter the money you have. Valaivu picks the bends that add up to the highest risk score for that amount.
+          Each gets chevrons, two warning signs with speed plates and, where traffic arrives much too fast, rumble strips. Data: OpenStreetMap, {day(file.osm_timestamp)}.
         </p>
       </header>
       {madeFor && madeFor !== file.generated_at && (
@@ -84,6 +84,11 @@ function Planner({ file }: { file: BendFile }) {
           <input inputMode="numeric" value={budget || ''} placeholder="for example 5000000" onChange={(e) => set('budget', e.target.value.replace(/\D/g, ''))} />
           <span className="num">{budget ? rupees.format(budget) : ' '}</span>
         </label>
+        <div className="quick no-print" role="group" aria-label="Quick budgets">
+          {([['₹10 lakh', 1e6], ['₹50 lakh', 5e6], ['₹1 crore', 1e7], ['₹5 crore', 5e7]] as const).map(([label, v]) => (
+            <button key={v} aria-pressed={budget === v} onClick={() => set('budget', String(v))}>{label}</button>
+          ))}
+        </div>
         <label className="field">District
           <select value={district} onChange={(e) => set('district', e.target.value)}>
             <option value="">All of Tamil Nadu</option>
