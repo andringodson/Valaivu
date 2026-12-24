@@ -10,6 +10,7 @@ import './plan.css'
 import './ride.css'
 
 const Console = lazy(() => import('./pages/Console'))
+const Start = lazy(() => import('./pages/Start'))
 const Plan = lazy(() => import('./pages/Plan'))
 const Ride = lazy(() => import('./pages/Ride'))
 const Method = lazy(() => import('./pages/Method'))
@@ -21,6 +22,7 @@ function Layout() {
       <header className="top">
         <Link className="brand" to="/">Valaivu <span lang="ta">வளைவு</span></Link>
         <nav className="nav" aria-label="Main">
+          <NavLink to="/start">Intro</NavLink>
           <NavLink to="/" end>Bends</NavLink>
           <NavLink to="/plan">Budget</NavLink>
           <NavLink to="/ride">Ride</NavLink>
@@ -49,6 +51,7 @@ createRoot(document.getElementById('root')!).render(
               <Route index element={null} />
               <Route path="bend/:id" element={null} />
             </Route>
+            <Route path="start" element={<Start />} />
             <Route path="plan" element={<Plan />} />
             <Route path="ride" element={<Ride />} />
             <Route path="method" element={<Method />} />

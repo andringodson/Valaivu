@@ -1,0 +1,39 @@
+.start { flex: 1; }
+.start h1 { font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.25rem); line-height: 1; font-weight: 750; font-stretch: 85%; letter-spacing: -0.015em; }
+.start h2 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem); line-height: 1.08; font-weight: 700; font-stretch: 90%; }
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); grid-template-rows: auto 1fr; }
+.hero, .steps > section { min-height: calc(100svh - var(--nav-h)); padding: var(--gap-l) clamp(1rem, 5vw, 5rem); display: grid; align-content: center; justify-items: start; gap: var(--gap); }
+.hero { background: var(--sign); color: var(--on-sign); }
+.hero p, .steps p { max-width: 34rem; font-size: 1.125rem; }
+.steps p.small { font-size: 0.875rem; }
+.hero :focus-visible { outline-color: var(--on-sign); }
+.hero .button { border-color: var(--on-sign); min-height: 3rem; }
+.hero .dark { background: var(--on-sign); color: #fff; }
+.hero .clear { background: transparent; color: var(--on-sign); }
+.story > .map-wrap { grid-area: 1 / 2 / span 2; position: sticky; top: 0; height: 100svh; }
+.wait { padding: var(--gap-l); }
+
+.big { display: flex; flex-wrap: wrap; gap: var(--gap) var(--gap-l); }
+.big > div { display: flex; flex-direction: column-reverse; }
+.big dd { font-size: clamp(3.25rem, 2rem + 4vw, 5.5rem); line-height: 1; font-weight: 750; font-stretch: 85%; }
+.gap { width: 100%; max-width: 34rem; display: grid; gap: 1rem; }
+.gap i { display: block; height: 1.5rem; background: var(--muted); border-radius: 0 4px 4px 0; }
+.gap .arrive i { background: var(--alarm); }
+.gap .safe i { background: var(--accent); }
+.gap b { font-size: 1.75rem; line-height: 1.3; }
+.sign { display: flex; align-items: center; gap: 1.25rem; padding: 0.75rem 1.75rem 0.75rem 1rem; background: var(--sign); color: var(--on-sign); border: 4px solid var(--on-sign); outline: 4px solid var(--sign); border-radius: 14px; }
+.sign .bend-shape { color: inherit; }
+.sign b { font-size: 6rem; line-height: 1; font-weight: 750; }
+
+.doors { padding: var(--gap-l) clamp(1rem, 5vw, 5rem); background: var(--sign); color: var(--on-sign); display: grid; gap: var(--gap-l); }
+.doors ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--gap-l); padding: 0; list-style: none; }
+.doors li { border-top: 3px solid var(--on-sign); padding-top: 0.75rem; }
+.doors a { display: block; min-height: 2.75rem; font-size: 1.5rem; font-weight: 700; color: inherit; }
+.doors :focus-visible { outline-color: var(--on-sign); }
+
+@media (max-width: 60rem) {
+  .story { display: block; }
+  .hero { min-height: calc(72svh - var(--nav-h)); }
+  .story > .map-wrap { height: 42svh; z-index: 1; border-bottom: 1px solid var(--line); }
+  .steps > section { min-height: 62svh; }
+}
