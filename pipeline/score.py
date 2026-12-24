@@ -17,7 +17,7 @@ SCALE = {
 def risk(excess, slowdown, grade):
     """0 to 100. An unknown grade adds nothing."""
     parts = {"excess": excess, "slowdown": slowdown, "grade": grade or 0}
-    return round(100 * sum(WEIGHTS[k] * min(max(parts[k], 0) / SCALE[k], 1) for k in WEIGHTS), 2)
+    return round(float(100 * sum(WEIGHTS[k] * min(max(parts[k], 0) / SCALE[k], 1) for k in WEIGHTS)), 2)
 
 
 def confidence(nodes, max_gap_m, radius, rms_m):
