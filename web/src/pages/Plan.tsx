@@ -72,7 +72,7 @@ function Planner({ file }: { file: BendFile }) {
         <h1>What to fix with your budget</h1>
         <p className="muted">
           Enter the money you have. Valaivu picks the set of bends whose combined risk score is highest within that amount,
-          each with chevron signs, two curve warning signs with advisory speed plates and, where traffic arrives much faster than is safe, rumble strips.
+          each with chevron signs, two curve warning signs with advisory speed plates and, where traffic arrives much faster than is safe, rumble strips. Bends are from OpenStreetMap as of {day(file.osm_timestamp)}.
         </p>
       </header>
       {madeFor && madeFor !== file.generated_at && (
