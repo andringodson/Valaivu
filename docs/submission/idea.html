@@ -45,7 +45,7 @@
     <li><strong>Before crashes, not after.</strong> Black spot lists need deaths first. Valaivu ranks bends by their shape and speed gap, so treatment can come first.</li>
     <li><strong>A whole state, at no data cost.</strong> Road inventory surveys cover a few hundred kilometres at a time. Valaivu covers all of Tamil Nadu's major roads from open data, rebuilt every week in the cloud.</li>
     <li><strong>A budget answer, not a map of dots.</strong> It says which bends to treat for ₹X lakh, using the state's own rates.</li>
-    <li><strong>Honest about its limits.</strong> It has confidence grades, an "outside the tested range" label, a crash test whose rules were fixed before any bend was ranked, and a machine-checked proof of the speed rounding.</li>
+    <li><strong>Honest about its limits.</strong> It has confidence grades, an "outside the tested range" label, a crash test whose rules were fixed before any bend was ranked and whose failure we publish, and a machine-checked proof of the speed rounding.</li>
     <li><strong>Different from existing work.</strong> IIT Guwahati and IIT Bombay have built a geometry-based speed warning for drivers from field data on NH-40. Valaivu does a different job: it gives an agency a statewide list of where to act first.</li>
   </ul>
 </section>
@@ -54,7 +54,7 @@
   <h2><span>6</span> Road safety impact</h2>
   <p><strong>Target:</strong> fewer injury and fatal crashes on treated bends. A US study of 228 treated curves on two-lane rural roads found 18.0% fewer injury and fatal crashes and 27.5% fewer crashes in the dark after better curve signs (FHWA-HRT-09-045, Empirical Bayes before-after). This is American evidence, so the planner shows it as a scenario, never as a promise.</p>
   <p><strong>How we measure it:</strong> in a district pilot, compare injury and fatal crashes on treated bends with untreated bends of similar score, for three years before and after (Empirical Bayes, as in the US study). Lead measures: share of top-ranked bends signed within six months, and change in measured speeds at treated bends.</p>
-  <p class="pending"><strong>Result of our crash test:</strong> to be added from validation, with the outcome reported whether it passes or fails.</p>
+  <p><strong>Our crash test did not pass.</strong> We collected 188 reported bend crashes without seeing any ranking; 15 could be placed within 2 km. Against random points on the same roads statewide, they sit at the 73rd percentile of score (p = 0.014). Against random points in the same district, the test we fixed in advance, they sit at the 25th percentile (p = 0.76). So Valaivu finds where bends are sharp and fast, mostly in hill districts, but we have not shown that it predicts crashes within a district. With 15 crashes the test is weak, and a real answer needs iRAD crash locations. We present Valaivu as a screening tool for road geometry, as our protocol said we would.</p>
 </section>
 
 <section>
@@ -65,7 +65,7 @@
     <li>Only 19% of Tamil Nadu's 35,306 major-road segments record a speed limit in OpenStreetMap, and 16 points in the state are tagged as hazards (our query, December 2026).</li>
     <li>Recent bend crashes include a tourist van on the Valparai ghat road (April 2026, 9 to 10 deaths reported) and a lorry at hairpin 27 of the Dhimbam ghat (2024, 3 deaths).</li>
   </ul>
-  <p class="pending">Validation: radius accuracy on artificial and real bends, and the blind crash test, to be added from <code>validation.json</code>.</p>
+  <p><strong>Validation</strong> (all in <code>validation.json</code>): on artificial curves with real-world node noise, the radius error is mostly under 12% for 30 to 200 m. Against public GPS traces of 60 random bends, the median error is 20 to 28% for 30 to 119 m, but poor for hairpins and wide bends, where phone GPS cannot resolve the shape.</p>
 </section>
 
 <section>
