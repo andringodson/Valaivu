@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Valaivu: idea submission, Team Error404</title>
+<link rel="stylesheet" href="print.css">
+</head>
+<body>
+<header>
+  <p class="kicker">Road Safety Hackathon 2027 · IIT Madras · Idea submission</p>
+  <h1>Valaivu <span lang="ta">வளைவு</span></h1>
+  <p class="lede">Finds the bends on Tamil Nadu's major roads where vehicles are likely to arrive faster than the bend allows, and tells a highway engineer which ones to treat first for a given budget.</p>
+  <p class="meta">Team Error404 · Live: <a href="https://valaivu.vercel.app">valaivu.vercel.app</a> · Code: <a href="https://github.com/andringodson/Valaivu">github.com/andringodson/Valaivu</a></p>
+</header>
+
+<section>
+  <h2><span>1</span> Theme</h2>
+  <p><strong>Safer Speeds on Rural Roads and Highways.</strong> It deals with speed management, signage and night visibility on bends of trunk, primary and secondary roads outside towns.</p>
+</section>
+
+<section>
+  <h2><span>2</span> Problem definition</h2>
+  <p>On many bends, the speed people actually drive is higher than the speed the bend was designed for. Few of these bends carry an advisory speed or chevron signs. Tamil Nadu finds such places mainly after the deaths are counted, because a black spot only qualifies after 5 serious crashes or 10 deaths in three years. There is no statewide list of bends ranked by how dangerous their shape is, so the low-cost fixes that work (signs, chevrons, markings) can't be aimed before people die.</p>
+</section>
+
+<section>
+  <h2><span>3</span> Road users and place</h2>
+  <p>Riders of two-wheelers, car and bus passengers, and drivers of heavy vehicles on the 35,306 mapped trunk, primary and secondary road segments of Tamil Nadu. Risk is highest on ghat roads and on rural district roads where a long straight ends in a tight bend, at night and in rain, when a bend is seen late. Two-wheelers were involved in 45.4% of Tamil Nadu accidents in 2023.</p>
+</section>
+
+<section>
+  <h2><span>4</span> Proposed solution</h2>
+  <ol>
+    <li><strong>Measure every bend</strong> on the state's major roads from OpenStreetMap: radius, length and change of direction, with slope from Copernicus 30 m elevation data.</li>
+    <li><strong>Compare three speeds.</strong> The safe speed comes from the Indian design rule IRC:73 (V² = 127 (e + f) R), rounded down to an advisory value that is formally proved never to round up. The typical speed through the bend comes from a model fitted on Indian two-lane highways. The arrival speed comes from the road before the bend.</li>
+    <li><strong>Score and rank</strong> each bend by how much faster vehicles arrive than the bend allows, how sharply they must slow, and the slope. Each bend gets a confidence grade (A, B, C), so a poorly mapped bend is sent for a site check, not straight to a work order.</li>
+    <li><strong>Plan within a budget.</strong> An engineer enters an amount in rupees. Valaivu picks the bends and treatments that cover the most risk, priced at Tamil Nadu Schedule of Rates 2024-25 items, and exports a work list in CSV or print.</li>
+    <li><strong>Warn riders</strong>, as a second use: a phone page that works offline gives a spoken warning before a ranked bend, in English and Tamil, with its advisory speed. No location leaves the phone.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span>5</span> Novelty</h2>
+  <ul>
+    <li><strong>Before crashes, not after.</strong> Black spot lists need deaths first. Valaivu ranks bends by their shape and speed gap, so treatment can come first.</li>
+    <li><strong>A whole state, at no data cost.</strong> Road inventory surveys cover a few hundred kilometres at a time. Valaivu covers all of Tamil Nadu's major roads from open data, rebuilt every week in the cloud.</li>
+    <li><strong>A budget answer, not a map of dots.</strong> It says which bends to treat for ₹X lakh, using the state's own rates.</li>
+    <li><strong>Honest about its limits.</strong> It has confidence grades, an "outside the tested range" label, a crash test whose rules were fixed before any bend was ranked, and a machine-checked proof of the speed rounding.</li>
+    <li><strong>Different from existing work.</strong> IIT Guwahati and IIT Bombay have built a geometry-based speed warning for drivers from field data on NH-40. Valaivu does a different job: it gives an agency a statewide list of where to act first.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span>6</span> Road safety impact</h2>
+  <p><strong>Target:</strong> fewer injury and fatal crashes on treated bends. A US study of 228 treated curves on two-lane rural roads found 18.0% fewer injury and fatal crashes and 27.5% fewer crashes in the dark after better curve signs (FHWA-HRT-09-045, Empirical Bayes before-after). This is American evidence, so the planner shows it as a scenario, never as a promise.</p>
+  <p><strong>How we measure it:</strong> in a district pilot, compare injury and fatal crashes on treated bends with untreated bends of similar score, for three years before and after (Empirical Bayes, as in the US study). Lead measures: share of top-ranked bends signed within six months, and change in measured speeds at treated bends.</p>
+  <p class="pending"><strong>Result of our crash test:</strong> to be added from validation, with the outcome reported whether it passes or fails.</p>
+</section>
+
+<section>
+  <h2><span>7</span> Evidence</h2>
+  <ul>
+    <li>Curved roads had 56,797 accidents and 20,703 deaths in India in 2024, 11.7% of road deaths (MoRTH, <em>Road Accidents in India 2024</em>, Table 3.5).</li>
+    <li>Tamil Nadu had the most curved-road accidents of any state: 9,333, with 2,438 deaths, 16.4% of the national count (same report, Annexure 22).</li>
+    <li>Only 19% of Tamil Nadu's 35,306 major-road segments record a speed limit in OpenStreetMap, and 16 points in the state are tagged as hazards (our query, December 2026).</li>
+    <li>Recent bend crashes include a tourist van on the Valparai ghat road (April 2026, 9 to 10 deaths reported) and a lorry at hairpin 27 of the Dhimbam ghat (2024, 3 deaths).</li>
+  </ul>
+  <p class="pending">Validation: radius accuracy on artificial and real bends, and the blind crash test, to be added from <code>validation.json</code>.</p>
+</section>
+
+<section>
+  <h2><span>8</span> Feasibility</h2>
+  <ul>
+    <li><strong>Who deploys it:</strong> Tamil Nadu Highways Department road safety wing and the Special Task Force on Road Safety, for state and district roads. NHAI project units can use it for national highways.</li>
+    <li><strong>Cost to run:</strong> zero. It uses open data and free hosting, and it rebuilds weekly in GitHub Actions. It needs no login, no database and no paid AI.</li>
+    <li><strong>Cost to treat:</strong> chevrons ₹4,316 each and a curve warning sign with speed plate ₹6,900 each (TN Schedule of Rates 2024-25, items HW-W0074 and HW-W0077, before GST). Using the planner's own rule, the median bend needs 14 chevrons (both directions) and 2 warning signs: about ₹1.07 lakh with GST, and ₹0.67 to 1.58 lakh for 8 in 10 bends.</li>
+    <li><strong>Pilot:</strong> one hill district and one plains district. Engineers check the top 50 bends on site, signs go up on confirmed ones, and speeds and crashes are tracked.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Data: © OpenStreetMap contributors (ODbL); Copernicus DEM GLO-30. Speed model: Tottadi and Mehar 2024, doi:10.3389/ffutr.2024.1260051. Design rule: IRC:73-1980, clause 9.4.</p>
+</footer>
+</body>
+</html>
