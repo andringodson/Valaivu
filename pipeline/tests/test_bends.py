@@ -3,6 +3,7 @@ from collections import Counter
 import numpy as np
 
 import bends
+import speeds
 from network import Way
 from synthetic import arc
 
@@ -80,3 +81,15 @@ def test_a_one_way_carriageway_turning_back_on_itself_is_not_a_bend():
 def test_records_serialise_to_json():
     import json
     json.dumps(bends.from_chain(chain(arc(50, 5)), Counter(), set())[0] | {"_line": None, "_profile": None})
+
+
+def test_a_one_way_way_drawn_against_the_chain_is_approached_in_its_own_direction():
+    # In chain order: a tight bend, then 40 m later a wide one. The way itself runs the other way.
+    tight = arc(20, 5, tangent=60)
+    wide = arc(150, 5, tangent=20)[1:] @ [[0, 1], [-1, 0]]
+    xy = np.r_[tight, tight[-1] + wide]
+    drawn = [(77 + x * M, 11 + y * M) for x, y in xy[::-1]]
+    one_way = Way(1, list(range(len(xy), 0, -1)), drawn, "primary", "SH1", None, True)
+    found = bends.from_chain([(one_way, True)], Counter(), set())
+    [wide_bend] = [b for b in found if b["radius_m"] > 100]
+    assert wide_bend["v_approach"] == round(speeds.free_speed(True, None))  # nothing before it in driving order
