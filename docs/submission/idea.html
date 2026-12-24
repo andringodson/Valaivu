@@ -65,7 +65,7 @@
     <li>Only 19% of Tamil Nadu's 35,306 major-road segments record a speed limit in OpenStreetMap, and 16 points in the state are tagged as hazards (our query, December 2026).</li>
     <li>Recent bend crashes include a tourist van on the Valparai ghat road (April 2026, 9 to 10 deaths reported) and a lorry at hairpin 27 of the Dhimbam ghat (2024, 3 deaths).</li>
   </ul>
-  <p><strong>Validation</strong> (all in <code>validation.json</code>): on artificial curves with real-world node noise, the radius error is mostly under 12% for 30 to 200 m. Against public GPS traces of 60 random bends, the median error is 20 to 28% for 30 to 119 m, but poor for hairpins and wide bends, where phone GPS cannot resolve the shape.</p>
+  <p><strong>Validation</strong> (all in <code>validation.json</code>): on artificial curves with real-world node noise, the radius error is mostly under 12% for 30 to 200 m. Against public GPS traces of 60 random bends, the median error is 20 to 28% for 30 to 119 m across two runs, but poor for hairpins and wide bends, where phone GPS cannot resolve the shape.</p>
 </section>
 
 <section>
@@ -73,7 +73,7 @@
   <ul>
     <li><strong>Who deploys it:</strong> Tamil Nadu Highways Department road safety wing and the Special Task Force on Road Safety, for state and district roads. NHAI project units can use it for national highways.</li>
     <li><strong>Cost to run:</strong> zero. It uses open data and free hosting, and it rebuilds weekly in GitHub Actions. It needs no login, no database and no paid AI.</li>
-    <li><strong>Cost to treat:</strong> chevrons ₹4,316 each and a curve warning sign with speed plate ₹6,900 each (TN Schedule of Rates 2024-25, items HW-W0074 and HW-W0077, before GST). Using the planner's own rule, the median bend needs 14 chevrons (both directions) and 2 warning signs: about ₹1.07 lakh with GST, and ₹0.67 to 1.58 lakh for 8 in 10 bends.</li>
+    <li><strong>Cost to treat:</strong> chevrons ₹4,316 each and a curve warning sign with speed plate ₹6,900 each (TN Schedule of Rates 2024-25, items HW-W0074 and HW-W0077, before GST). Using the planner's own rule, every bend gets chevrons in both directions (16 at the median) and 2 warning signs, and 44% also get rumble strips. The median cost is about ₹1.08 lakh with GST, and ₹0.67 to 1.88 lakh for 8 in 10 bends.</li>
     <li><strong>Pilot:</strong> one hill district and one plains district. Engineers check the top 50 bends on site, signs go up on confirmed ones, and speeds and crashes are tracked.</li>
   </ul>
 </section>

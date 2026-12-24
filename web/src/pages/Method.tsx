@@ -32,7 +32,7 @@ function Summary({ v }: { v: V }) {
         Against random points statewide they rank at the {c.statewide.median_percentile}th percentile (p = {c.statewide.p_value}); within their own district,
         the rule set in advance, at the {c.same_district.median_percentile}th (p = {c.same_district.p_value}). Valaivu is a geometry screening tool until real crash data says otherwise.
       </li>}
-      {r && <li><b>Radius against GPS traces:</b> median error {Object.entries(r.band).map(([k, b]) => `${b.median_error_pct}% for ${k}`).join(', ')}. Reliable from 30 to 119 m, weak for hairpins and wide bends.</li>}
+      {r && <li><b>Radius against GPS traces:</b> median error {Object.entries(r.band).map(([k, b]) => `${b.median_error_pct}% for ${k}`).join(', ')}. Best from 30 to 119 m, weak for hairpins and wide bends.</li>}
       <li><b>Radius on artificial curves:</b> median error mostly under 12% from 30 to 200 m at real node noise; poor below 30 m with dense, noisy nodes.</li>
     </ul>
   )
