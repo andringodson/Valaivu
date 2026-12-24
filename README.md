@@ -104,7 +104,6 @@ Crash sites score higher than random statewide, but that reflects where the shar
 
 - Demo video (1 min 51 s): [valaivu-demo.mp4](https://github.com/andringodson/Valaivu/releases/download/demo/valaivu-demo.mp4). Screen recordings of the site, narrated by the open Kokoro-82M voice. Rebuild it with `video/tts.py`, `video/record.mjs`, `video/cards.mjs` and `video/compose.py`; each file says how to run it.
 - Pitch deck: [deck.pdf](docs/submission/pdf/deck.pdf)
-- Idea document: [idea.pdf](docs/submission/pdf/idea.pdf)
 - Idea submission: [`docs/submission/pdf/idea.pdf`](docs/submission/pdf/idea.pdf)
 
 ## 8. Team
