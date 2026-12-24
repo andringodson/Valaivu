@@ -31,7 +31,7 @@ def test_extrapolated_only_outside_the_fitted_range():
 
 
 def test_approach_after_a_long_straight_is_the_free_speed():
-    assert speeds.approach([(20, 5000)]) == round(MODEL["v85_curve"]["a"])
+    assert round(speeds.approach([(20, 5000)])) == round(MODEL["v85_curve"]["a"])
 
 
 def test_approach_is_limited_by_a_sharp_bend_just_before():
@@ -43,4 +43,22 @@ def test_approach_uses_the_slowest_preceding_feature():
 
 
 def test_approach_with_nothing_before_it_is_the_free_speed():
-    assert speeds.approach([]) == round(MODEL["v85_curve"]["a"])
+    assert round(speeds.approach([])) == round(MODEL["v85_curve"]["a"])
+
+
+def test_free_speed_is_the_legal_limit_on_undivided_roads():
+    assert speeds.free_speed(oneway=False, posted=None) == 70
+    assert speeds.free_speed(oneway=True, posted=None) == MODEL["v85_curve"]["a"]
+
+
+def test_free_speed_follows_a_lower_posted_limit():
+    assert speeds.free_speed(oneway=False, posted=40) == 40
+    assert speeds.free_speed(oneway=True, posted=120) == MODEL["v85_curve"]["a"]
+
+
+def test_approach_never_exceeds_the_free_speed_given():
+    assert speeds.approach([(20, 5000)], free=50) == 50
+
+
+def test_approach_separates_bends_with_close_radii():
+    assert speeds.approach([(40, 50)]) != speeds.approach([(41, 50)])
