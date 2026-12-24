@@ -10,7 +10,12 @@ import terrain
 M_PER_DEG = 111_320
 NEAR_ROUNDABOUT_M = 40
 DUPLICATE_M = 40  # dual carriageway halves are closer than this
-KINK_SHARE = 0.5  # a bend with more than this share of its turn at one node is a drawing kink
+KINK_SHARE = 0.5  # a bend with more than this share of its turn within KINK_M is a drawn corner, not a curve
+KINK_M = 10
+HAIRPIN_DEG = 120  # a sharply drawn turn this large is a real hairpin with an unmeasurable tip
+# IRC SP:48 builds hairpins to at least 14 m at the inner edge; tighter fits are drawing artefacts.
+RADIUS_FLOOR_M = 12
+TURNAROUND_DEG = 150  # a one-way carriageway turning this far is the link between the two halves
 PROFILE_M = 200  # length of road around the apex used for its grade
 APPROACH_LOOKBACK_M = 1000  # beyond this a driver is back at the free speed
 
@@ -52,6 +57,12 @@ def _profile(s, lonlat, apex_m):
     return np.c_[np.interp(d, s, lonlat[:, 0]), np.interp(d, s, lonlat[:, 1])], d
 
 
+def _densest_turn(s, turn):
+    """Largest sum of node turns within any KINK_M stretch."""
+    c = np.r_[0, np.cumsum(turn)]
+    return (c[np.searchsorted(s, s + KINK_M, "right")] - c[np.arange(len(s))]).max()
+
+
 def from_chain(chain, arms, roundabouts, chain_no=0):
     nodes, lonlat, ways = chain_line(chain)
     xy = to_metres(lonlat)
@@ -63,15 +74,20 @@ def from_chain(chain, arms, roundabouts, chain_no=0):
     out = []
     for i, b in enumerate(found):
         span = (s >= b.start_m) & (s <= b.end_m)
-        if turn_at[span].max() > KINK_SHARE * abs(b.turn_deg):
+        first = b.nodes[0]
+        way = ways[first]
+        turn = abs(b.turn_deg)
+        if way.oneway and turn >= TURNAROUND_DEG:
+            continue
+        sharp = _densest_turn(s[span], turn_at[span]) > KINK_SHARE * turn
+        if sharp and turn < HAIRPIN_DEG:
             continue
         if turn_at[span & at_junction].sum() >= abs(b.turn_deg) / 2:
             continue
         if np.any((near_roundabout >= b.start_m - NEAR_ROUNDABOUT_M) & (near_roundabout <= b.end_m + NEAR_ROUNDABOUT_M)):
             continue
-        first = b.nodes[0]
-        way = ways[first]
-        radius = max(round(b.radius), 1)
+        radius = max(round(b.radius), RADIUS_FLOOR_M)
+        floored = sharp or b.radius < RADIUS_FLOOR_M
         v_safe = speeds.safe(radius)
         out.append({
             "id": f"w{way.id}-n{nodes[first]}",
@@ -88,7 +104,7 @@ def from_chain(chain, arms, roundabouts, chain_no=0):
             "v_approach": _approach(found, i, way.oneway),
             "posted": way.posted,
             "extrapolated": speeds.extrapolated(radius),
-            "conf": score.confidence(len(b.nodes), b.max_gap_m, b.radius, b.rms_m),
+            "conf": "C" if floored else score.confidence(len(b.nodes), b.max_gap_m, b.radius, b.rms_m),
             "_oneway": way.oneway,
             "_chain": chain_no,
             "_profile": _profile(s, lonlat, b.apex_m),
