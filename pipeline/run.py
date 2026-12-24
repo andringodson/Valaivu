@@ -39,7 +39,7 @@ def build(data):
     for i, b in enumerate(found):
         b["district"] = names[district[i]] if i in district else None
         b["grade_pct"] = grades[i]
-        b["score"] = score.risk(b["v_typical"] - b["v_safe"], b["v_approach"] - b["v_safe"], b["grade_pct"])
+        b["score"] = score.risk(b["_excess"], b["_slowdown"], b["grade_pct"])
         b["lat"], b["lon"] = round(b["lat"], 5), round(b["lon"], 5)
     found.sort(key=lambda b: (-b["score"], b["id"]))
     return [{k: b[k] for k in FIELDS[:-1]} | {"rank": r} for r, b in enumerate(found, 1)]
