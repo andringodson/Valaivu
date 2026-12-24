@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T18:41:02+00:00",
+ "generated_at": "2026-12-24T18:55:56+00:00",
  "osm_timestamp": "2026-12-20T21:21:20Z",
  "state": {
   "count": 10708,
@@ -13,11 +13,11 @@
    "secondary": 6467,
    "trunk": 1007
   },
-  "score_50_plus": 2612,
+  "score_50_plus": 2608,
   "extrapolated": 6008,
   "grade_known": 10529,
-  "distinct_scores": 4778,
-  "largest_tie": 126
+  "distinct_scores": 4777,
+  "largest_tie": 125
  },
  "districts": {
   "Ariyalur": {
@@ -68,10 +68,10 @@
     "secondary": 79,
     "trunk": 6
    },
-   "score_50_plus": 40,
+   "score_50_plus": 41,
    "extrapolated": 93,
    "grade_known": 188,
-   "distinct_scores": 171,
+   "distinct_scores": 172,
    "largest_tie": 4
   },
   "Coimbatore": {
@@ -140,7 +140,7 @@
     "secondary": 677,
     "trunk": 23
    },
-   "score_50_plus": 269,
+   "score_50_plus": 268,
    "extrapolated": 597,
    "grade_known": 810,
    "distinct_scores": 735,
@@ -194,7 +194,7 @@
     "secondary": 58,
     "trunk": 11
    },
-   "score_50_plus": 32,
+   "score_50_plus": 30,
    "extrapolated": 69,
    "grade_known": 139,
    "distinct_scores": 132,
@@ -248,7 +248,7 @@
     "secondary": 264,
     "trunk": 41
    },
-   "score_50_plus": 80,
+   "score_50_plus": 81,
    "extrapolated": 189,
    "grade_known": 401,
    "distinct_scores": 347,
@@ -266,10 +266,10 @@
     "secondary": 176,
     "trunk": 38
    },
-   "score_50_plus": 48,
+   "score_50_plus": 47,
    "extrapolated": 152,
    "grade_known": 300,
-   "distinct_scores": 251,
+   "distinct_scores": 252,
    "largest_tie": 7
   },
   "Mayiladuthurai": {
@@ -485,7 +485,7 @@
    "score_50_plus": 58,
    "extrapolated": 141,
    "grade_known": 299,
-   "distinct_scores": 240,
+   "distinct_scores": 241,
    "largest_tie": 9
   },
   "Theni": {
@@ -518,7 +518,7 @@
     "secondary": 145,
     "trunk": 16
    },
-   "score_50_plus": 51,
+   "score_50_plus": 50,
    "extrapolated": 147,
    "grade_known": 284,
    "distinct_scores": 252,
@@ -572,7 +572,7 @@
     "secondary": 257,
     "trunk": 28
    },
-   "score_50_plus": 68,
+   "score_50_plus": 67,
    "extrapolated": 165,
    "grade_known": 322,
    "distinct_scores": 273,
