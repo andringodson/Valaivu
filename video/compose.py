@@ -1,6 +1,6 @@
 """Cuts the recorded scenes to the narration, adds captions and a quiet synthesised pad.
 python video/compose.py   (after tts.py, record.mjs and cards.mjs; needs ffmpeg and numpy)   -> video/out/valaivu-demo.mp4"""
-import json, re, subprocess, wave
+import json, os, re, subprocess, wave
 from pathlib import Path
 import numpy as np
 
@@ -52,7 +52,7 @@ PlayResX: 1920
 PlayResY: 1080
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
-Style: C,Segoe UI Semibold,42,&H00FFFFFF,&H001A1812,&H001A1812,0,3,14,0,2,60,60,42
+Style: C,{os.environ.get('CAPTION_FONT', 'Segoe UI Semibold')},42,&H00FFFFFF,&H001A1812,&H001A1812,0,3,14,0,2,60,60,42
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """ + '\n'.join(lines), 'utf8')
