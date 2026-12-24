@@ -1,13 +1,15 @@
 import { useTable, type CrudFilter } from '@refinedev/core'
-import { useDeferredValue, useMemo, useState } from 'react'
+import { lazy, Suspense, useDeferredValue, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { matches, type Bend, type BendFile } from '../data'
 import { BendDetail } from '../parts/BendDetail'
-import { BendMap } from '../parts/BendMap'
 import { BendShape } from '../parts/BendShape'
 import { Confidence } from '../parts/Confidence'
 import { CLASS_NAME, Road } from '../parts/Road'
 import { count, day, number, WithBends } from '../ui'
+
+// The map code is large, so the list does not wait for it
+const BendMap = lazy(() => import('../parts/BendMap').then((m) => ({ default: m.BendMap })))
 
 const COLUMNS = [
   ['rank', 'Rank'],
@@ -57,7 +59,7 @@ function Bends({ file }: { file: BendFile }) {
 
   return (
     <div className="console">
-      <BendMap bends={onMap} top={top} selected={selected} pointed={id ? undefined : pointed} onSelect={(next) => navigate({ pathname: `/bend/${next}`, search })} />
+      <Suspense fallback={<div className="map-wrap" />}><BendMap bends={onMap} top={top} selected={selected} pointed={id ? undefined : pointed} onSelect={(next) => navigate({ pathname: `/bend/${next}`, search })} /></Suspense>
       <div className="panel">
         {place >= 0 && (
           <nav className="pager stepper" aria-label="Bends in rank order">

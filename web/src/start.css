@@ -11,7 +11,8 @@
 .hero .dark { background: var(--on-sign); color: #fff; }
 .hero .clear { background: transparent; color: var(--on-sign); }
 .story > .map-wrap { grid-area: 1 / 2 / span 2; position: sticky; top: 0; height: 100svh; }
-.wait { padding: var(--gap-l); }
+/* Holds the story's place, so nothing jumps when it arrives */
+.wait { min-height: 100svh; padding: var(--gap-l); }
 
 .big { display: flex; flex-wrap: wrap; gap: var(--gap) var(--gap-l); }
 .big > div { display: flex; flex-direction: column-reverse; }

@@ -1,13 +1,13 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import type { BendFile } from '../data'
-import { BendMap } from '../parts/BendMap'
 import { BendShape } from '../parts/BendShape'
 import { RideTheBend } from '../parts/RideTheBend'
 import { defaultCosts, pickBest, treat } from '../plan'
 import { count, number, rupees, useBends } from '../ui'
 import '../start.css'
 
+const BendMap = lazy(() => import('../parts/BendMap').then((m) => ({ default: m.BendMap })))
 const VIDEO = 'https://github.com/andringodson/Valaivu/releases/download/demo/valaivu-demo.mp4'
 
 /** The idea in one scroll: the map stays put and follows the text from the whole state to the bend ranked first. */
@@ -61,7 +61,7 @@ function Story({ file }: { file: BendFile }) {
   const speeds = [['Arrives at', first.v_approach, 'arrive'], ['Typical on the bend', first.v_typical, ''], ['Safe on the bend', first.v_safe, 'safe']] as const
   return (
     <>
-      <BendMap still bends={file.bends} top={first.score} selected={view === 'close' ? first : undefined} chosen={view === 'plan' ? chosen : undefined} />
+      <Suspense fallback={<div className="map-wrap" />}><BendMap still bends={file.bends} top={first.score} selected={view === 'close' ? first : undefined} chosen={view === 'plan' ? chosen : undefined} /></Suspense>
       <div className="steps" ref={steps}>
         <section>
           <h2>No state has more crashes on curved roads</h2>
