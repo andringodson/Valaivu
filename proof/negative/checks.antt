@@ -1,0 +1,10 @@
+
+-- Appended to a copy of Lib.antt in CI. The checker must admit the first and reject the second.
+-- 127 * 22 * 100 = 279400, and 100 * 50 * 50 = 250000 fits but 100 * 55 * 55 = 302500 does not.
+value_100 : advisory 7 15 100 ≡ 50
+unfolding advisory, search, pick
+value_100 = refl
+
+wrong_100 : advisory 7 15 100 ≡ 55
+unfolding advisory, search, pick
+wrong_100 = refl

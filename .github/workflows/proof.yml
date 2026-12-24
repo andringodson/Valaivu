@@ -62,6 +62,17 @@ jobs:
           export ANTT_CACHE_DIR
           bin/antt check proof/src
 
+      # A true value must be admitted and a false one rejected, or the check proves nothing.
+      - name: Check that a false claim is rejected
+        run: |
+          mkdir -p negative/src
+          cp proof/antt-project.json negative/
+          cat proof/src/Lib.antt proof/negative/checks.antt > negative/src/Lib.antt
+          if bin/antt check negative/src > out.txt 2>&1; then cat out.txt; echo "false claim accepted"; exit 1; fi
+          cat out.txt
+          grep -q "19 declaration(s) admitted\|18 declaration(s) admitted, 1 rejected" out.txt || { echo "unexpected result"; exit 1; }
+          grep -q "wrong_100" out.txt
+
       - name: Recheck with the slow kernel and print the statements
         run: |
           bin/antt-core --allow-native-ext nat --show valaivu.safe --show valaivu.multiple_of_5 \
