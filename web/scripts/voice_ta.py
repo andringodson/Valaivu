@@ -100,7 +100,7 @@ def main(out, part, parts, style, only=None):
 
     for v in speeds:
         best = None
-        for seed in range(1, TRIES + 1):
+        for seed in range(int(part) * TRIES + 1, (int(part) + 1) * TRIES + 1):  # repeat a speed to get more takes of it
             audio = say(TEXT.format(NUMBERS[v]), seed)
             if len(audio) < RATE:
                 continue
