@@ -11,7 +11,7 @@ type Lang = 'en' | 'ta'
 
 export const TEXT = {
   en: (v: number) => `Bend ahead. Slow to ${v}.`,
-  ta: (v: number) => `முன்னால் வளைவு. வேகம் ${v} கி.மீ.`,
+  ta: (v: number) => `கவனமா போங்க! முன்னாடி வளைவு இருக்கு. வேகம் ${v}.`,
 }
 
 let audio: AudioContext | undefined
