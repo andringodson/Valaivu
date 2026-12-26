@@ -2,6 +2,10 @@ name: voice
 
 on:
   workflow_dispatch:
+    inputs:
+      styles: { description: 'Voice and emotion, as a JSON list', default: '["Female happy"]' }
+      parts: { description: 'Shares to split the speeds into, as a JSON list', default: '[0,1,2,3,4,5,6,7]' }
+      speeds: { description: 'Only these speeds, such as 25,40,60', default: '' }
 
 permissions:
   contents: read
@@ -12,7 +16,9 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7] }
+      matrix:
+        style: ${{ fromJSON(inputs.styles) }}
+        part: ${{ fromJSON(inputs.parts) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,7 +29,8 @@ jobs:
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           pip install "transformers<5" librosa soundfile onnxruntime huggingface_hub
           pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
-      - run: python web/scripts/voice_ta.py voice-out ${{ matrix.part }} 8
+      - run: python web/scripts/voice_ta.py voice-out ${{ matrix.part }} $(jq length <<< '${{ inputs.parts }}') "$STYLE" $SPEEDS
+        env: { STYLE: "${{ matrix.style }}", SPEEDS: "${{ inputs.speeds }}" }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: "tamil-clips-${{ matrix.part }}", path: voice-out }
+        with: { name: "tamil-${{ matrix.style }}-${{ matrix.part }}", path: voice-out }
