@@ -4,8 +4,7 @@
   Checker: whisper-tamil-small (Apache-2.0, IIT Madras SPRING Lab), the default model of the Mozhi app
 
 The checker never sees the text. A clip is kept when the sentence closest to what it heard is the right one,
-and the clip is at most 4 s (SPEAK_S in src/alerts.ts). Of the takes that pass, the one whose pitch moves most is used,
-because a flat pitch is what makes a voice sound like a machine.
+and the clip is at most 4 s (SPEAK_S in src/alerts.ts). Of the takes that pass, the clearest is used.
 Runs in .github/workflows/voice.yml:  python web/scripts/voice_ta.py OUT_DIR PART PARTS "Female happy" [SPEED,SPEED]
 """
 import json
@@ -25,8 +24,8 @@ NUMBERS = {
     100: 'நூறு', 105: 'நூற்றைந்து', 110: 'நூற்றுப்பத்து', 115: 'நூற்றுப்பதினைந்து', 120: 'நூற்றிருபது',
 }
 # Everyday spoken Tamil: "Go carefully! There's a bend ahead. Speed forty."
-TEXT = 'கவனமா போங்க! முன்னாடி வளைவு இருக்கு. வேகம் {}.'
-MAX_S, TRIES, RATE = 4.0, 6, 24000
+TEXT = 'கவனமா போங்க! முன்னாடி வளைவு இருக்கு. வேகம், {}.'  # the comma is a pause: without it "sixty" was often heard as "twenty"
+MAX_S, TRIES, RATE = 4.0, 10, 24000
 
 
 def plain(text):
@@ -76,17 +75,9 @@ def main(out, part, parts, style, only=None):
         text = asr({'raw': audio, 'sampling_rate': 16000}, generate_kwargs={'language': 'ta', 'task': 'transcribe'})['text']
         return text, *closest(text)
 
-    def liveliness(audio, rate):
-        """How far the pitch moves, in semitones (standard deviation over voiced frames)."""
-        f0, voiced, _ = librosa.pyin(audio.astype(np.float32), fmin=70, fmax=500, sr=rate)
-        f0 = f0[voiced]
-        return round(float(np.std(12 * np.log2(f0))), 2) if len(f0) > 10 else 0.0
-
     report = {}
     gender, _, mood = style.partition(' ')
     speeds = ([int(v) for v in only.split(',')] if only else list(SPEEDS))[int(part)::int(parts)]
-    old = Path(__file__).resolve().parent.parent / 'public' / 'voice'
-    before = {v: liveliness(*librosa.load(old / f'ta-{v}.mp3', sr=None)) for v in speeds}
 
     llm = Llama(hf_hub_download('mradermacher/svara-tts-v1-GGUF', 'svara-tts-v1.Q4_K_M.gguf'), n_ctx=2048, n_threads=4, verbose=False)
     snac = ort.InferenceSession(hf_hub_download('onnx-community/snac_24khz-ONNX', 'onnx/decoder_model.onnx'))
@@ -114,13 +105,14 @@ def main(out, part, parts, style, only=None):
             if len(audio) < RATE:
                 continue
             text, speed, wrong = hear(audio, RATE)
-            got = {'heard': text, 'speed': speed, 'letters_wrong': round(wrong, 2), 'seconds': round(len(audio) / RATE, 2), 'take': seed,
-                   'pitch_movement': liveliness(audio, RATE), 'pitch_movement_before': before[v]}
-            got['ok'] = speed == v and wrong <= 0.2 and got['seconds'] <= MAX_S
+            got = {'heard': text, 'speed': speed, 'letters_wrong': round(wrong, 2), 'seconds': round(len(audio) / RATE, 2), 'take': seed}
+            got['ok'] = speed == v and wrong <= 0.1 and got['seconds'] <= MAX_S
             print('new', v, got, flush=True)
-            rank = (got['ok'], got['pitch_movement'] if got['ok'] else -wrong)
+            rank = (got['ok'], -wrong)
             if best is None or rank > best[2]:
                 best = got, audio, rank
+            if got['ok'] and not wrong:
+                break
         if best:
             report[v] = best[0]
             wav = out / f'ta-{v}.wav'
