@@ -4,8 +4,9 @@
   Checker: whisper-tamil-small (Apache-2.0, IIT Madras SPRING Lab), the default model of the Mozhi app
 
 The checker never sees the text. A clip is kept when the sentence closest to what it heard is the right one,
-and the clip is at most 4 s (SPEAK_S in src/alerts.ts). The clips already on the site are scored the same way, as "old".
-Runs in .github/workflows/voice.yml:  python web/scripts/voice_ta.py OUT_DIR PART PARTS
+and the clip is at most 4 s (SPEAK_S in src/alerts.ts). Of the takes that pass, the one whose pitch moves most is used,
+because a flat pitch is what makes a voice sound like a machine.
+Runs in .github/workflows/voice.yml:  python web/scripts/voice_ta.py OUT_DIR PART PARTS "Female happy" [SPEED,SPEED]
 """
 import json
 import re
@@ -23,8 +24,9 @@ NUMBERS = {
     70: 'எழுபது', 75: 'எழுபத்தைந்து', 80: 'எண்பது', 85: 'எண்பத்தைந்து', 90: 'தொண்ணூறு', 95: 'தொண்ணூற்றைந்து',
     100: 'நூறு', 105: 'நூற்றைந்து', 110: 'நூற்றுப்பத்து', 115: 'நூற்றுப்பதினைந்து', 120: 'நூற்றிருபது',
 }
-TEXT = 'முன்னால் வளைவு. வேகம் {} கிலோமீட்டர்.'
-MAX_S, TRIES, RATE = 4.0, 8, 24000
+# Everyday spoken Tamil: "Go carefully! There's a bend ahead. Speed forty."
+TEXT = 'கவனமா போங்க! முன்னாடி வளைவு இருக்கு. வேகம் {}.'
+MAX_S, TRIES, RATE = 4.0, 6, 24000
 
 
 def plain(text):
@@ -55,7 +57,7 @@ def trim(x, level=0.01, pad=0.05):
     return x[max(0, loud[0] - p): loud[-1] + p] if len(loud) else x[:0]
 
 
-def main(out, part, parts):
+def main(out, part, parts, style, only=None):
     import librosa
     import onnxruntime as ort
     import soundfile as sf
@@ -74,23 +76,26 @@ def main(out, part, parts):
         text = asr({'raw': audio, 'sampling_rate': 16000}, generate_kwargs={'language': 'ta', 'task': 'transcribe'})['text']
         return text, *closest(text)
 
-    report = {'old': {}, 'new': {}}
-    speeds = list(SPEEDS)[int(part)::int(parts)]
+    def liveliness(audio, rate):
+        """How far the pitch moves, in semitones (standard deviation over voiced frames)."""
+        f0, voiced, _ = librosa.pyin(audio.astype(np.float32), fmin=70, fmax=500, sr=rate)
+        f0 = f0[voiced]
+        return round(float(np.std(12 * np.log2(f0))), 2) if len(f0) > 10 else 0.0
+
+    report = {}
+    gender, _, mood = style.partition(' ')
+    speeds = ([int(v) for v in only.split(',')] if only else list(SPEEDS))[int(part)::int(parts)]
     old = Path(__file__).resolve().parent.parent / 'public' / 'voice'
-    for v in speeds:
-        audio, rate = librosa.load(old / f'ta-{v}.mp3', sr=None)
-        text, speed, wrong = hear(audio, rate)
-        report['old'][v] = {'heard': text, 'speed': speed, 'letters_wrong': round(wrong, 2), 'ok': speed == v}
-        print('old', v, report['old'][v], flush=True)
+    before = {v: liveliness(*librosa.load(old / f'ta-{v}.mp3', sr=None)) for v in speeds}
 
     llm = Llama(hf_hub_download('mradermacher/svara-tts-v1-GGUF', 'svara-tts-v1.Q4_K_M.gguf'), n_ctx=2048, n_threads=4, verbose=False)
     snac = ort.InferenceSession(hf_hub_download('onnx-community/snac_24khz-ONNX', 'onnx/decoder_model.onnx'))
 
-    def say(text, voice, seed):
-        prompt = llm.tokenize(f'{voice}: {text} <clear>'.encode(), add_bos=True, special=False)
+    def say(text, seed):
+        prompt = llm.tokenize((f'Tamil ({gender}): {text}' + (f' <{mood}>' if mood else '')).encode(), add_bos=True, special=False)
         codes = []
         llm.reset(); llm.set_seed(seed)
-        for tok in llm.generate([128259, *prompt, 128009, 128260, 128261, 128257], temp=0.6, top_p=0.9, top_k=40, repeat_penalty=1.1):
+        for tok in llm.generate([128259, *prompt, 128009, 128260, 128261, 128257], temp=0.8, top_p=0.9, top_k=40, repeat_penalty=1.1):
             if tok == 128258 or len(codes) >= 7 * 90:  # end of speech, or over 7 s: a runaway
                 break
             c = tok - 128266 - (len(codes) % 7) * 4096
@@ -105,32 +110,31 @@ def main(out, part, parts):
     for v in speeds:
         best = None
         for seed in range(1, TRIES + 1):
-            audio = say(TEXT.format(NUMBERS[v]), 'Tamil (Female)', seed)
+            audio = say(TEXT.format(NUMBERS[v]), seed)
             if len(audio) < RATE:
                 continue
             text, speed, wrong = hear(audio, RATE)
-            got = {'heard': text, 'speed': speed, 'letters_wrong': round(wrong, 2), 'seconds': round(len(audio) / RATE, 2), 'tries': seed}
-            got['ok'] = speed == v and got['seconds'] <= MAX_S
+            got = {'heard': text, 'speed': speed, 'letters_wrong': round(wrong, 2), 'seconds': round(len(audio) / RATE, 2), 'take': seed,
+                   'pitch_movement': liveliness(audio, RATE), 'pitch_movement_before': before[v]}
+            got['ok'] = speed == v and wrong <= 0.2 and got['seconds'] <= MAX_S
             print('new', v, got, flush=True)
-            if best is None or (got['ok'], -wrong) > (best[0]['ok'], -best[0]['letters_wrong']):
-                best = got, audio
-            if got['ok'] and wrong <= 0.1:
-                break
+            rank = (got['ok'], got['pitch_movement'] if got['ok'] else -wrong)
+            if best is None or rank > best[2]:
+                best = got, audio, rank
         if best:
-            report['new'][v] = best[0]
+            report[v] = best[0]
             wav = out / f'ta-{v}.wav'
             sf.write(wav, best[1] / np.abs(best[1]).max() * 0.9, RATE)
-            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-ac', '1', '-b:a', '40k', wav.with_suffix('.mp3')], check=True)
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', wav, '-ac', '1', '-b:a', '64k', wav.with_suffix('.mp3')], check=True)
             wav.unlink()
     (out / f'check-{part}.json').write_text(json.dumps(report, ensure_ascii=False, indent=1), 'utf8')
-    for k, r in report.items():
-        print(k, sum(x['ok'] for x in r.values()), 'of', len(speeds), 'heard as the right speed')
+    print(style, sum(x['ok'] for x in report.values()), 'of', len(speeds), 'heard as the right speed')
 
 
 def test():
     for v, w in NUMBERS.items():
         assert closest(TEXT.format(w)) == (v, 0)
-        assert closest(f'முன்னால் வளைவு வேகம் {v} கிலோமீட்டர்') == (v, 0)
+        assert closest(f'கவனமா போங்க முன்னாடி வளைவு இருக்கு வேகம் {v}') == (v, 0)
     assert closest('')[1] == 1
     assert edits('kitten', 'sitting') == 3
 
@@ -138,4 +142,4 @@ def test():
 if __name__ == '__main__':
     test()
     if len(sys.argv) > 1:
-        main(*sys.argv[1:4])
+        main(*sys.argv[1:6])
