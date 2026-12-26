@@ -82,6 +82,7 @@ test('rider saves a district and runs a labelled simulation', async ({ page }) =
 
 test('opens a bend from anywhere on its row', async ({ page }) => {
   await page.goto('/')
+  await page.getByRole('row').nth(1).getByRole('link').click({ trial: true }) // waits for the list to stop moving; a forced click does not
   await page.getByRole('row').nth(1).locator('.col-v_approach').click({ force: true }) // the row's link lies over the cell on purpose
   await expect(page).toHaveURL(/\/bend\/w1-n1/)
 })
