@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-24T18:55:56+00:00",
- "osm_timestamp": "2026-12-20T21:21:20Z",
+ "generated_at": "2026-12-28T00:10:52+00:00",
+ "osm_timestamp": "2026-12-26T21:21:21Z",
  "state": {
-  "count": 10708,
+  "count": 10713,
   "by_conf": {
    "A": 2263,
-   "B": 4579,
-   "C": 3866
+   "B": 4580,
+   "C": 3870
   },
   "by_class": {
-   "primary": 3234,
-   "secondary": 6467,
-   "trunk": 1007
+   "primary": 3237,
+   "secondary": 6468,
+   "trunk": 1008
   },
   "score_50_plus": 2608,
   "extrapolated": 6008,
-  "grade_known": 10529,
-  "distinct_scores": 4777,
-  "largest_tie": 125
+  "grade_known": 10534,
+  "distinct_scores": 4774,
+  "largest_tie": 128
  },
  "districts": {
   "Ariyalur": {
@@ -147,21 +147,21 @@
    "largest_tie": 15
   },
   "Erode": {
-   "count": 406,
+   "count": 407,
    "by_conf": {
     "A": 62,
     "B": 163,
-    "C": 181
+    "C": 182
    },
    "by_class": {
     "primary": 118,
-    "secondary": 227,
+    "secondary": 228,
     "trunk": 61
    },
    "score_50_plus": 94,
    "extrapolated": 214,
-   "grade_known": 403,
-   "distinct_scores": 343,
+   "grade_known": 404,
+   "distinct_scores": 344,
    "largest_tie": 10
   },
   "Kallakurichi": {
@@ -201,22 +201,22 @@
    "largest_tie": 4
   },
   "Kanniyakumari": {
-   "count": 209,
+   "count": 210,
    "by_conf": {
     "A": 30,
-    "B": 90,
+    "B": 91,
     "C": 89
    },
    "by_class": {
-    "primary": 74,
+    "primary": 75,
     "secondary": 106,
     "trunk": 29
    },
    "score_50_plus": 39,
    "extrapolated": 90,
-   "grade_known": 204,
+   "grade_known": 205,
    "distinct_scores": 185,
-   "largest_tie": 3
+   "largest_tie": 4
   },
   "Karur": {
    "count": 183,
@@ -237,21 +237,21 @@
    "largest_tie": 4
   },
   "Krishnagiri": {
-   "count": 403,
+   "count": 405,
    "by_conf": {
     "A": 103,
-    "B": 173,
-    "C": 127
+    "B": 174,
+    "C": 128
    },
    "by_class": {
     "primary": 98,
-    "secondary": 264,
-    "trunk": 41
+    "secondary": 265,
+    "trunk": 42
    },
-   "score_50_plus": 81,
-   "extrapolated": 189,
-   "grade_known": 401,
-   "distinct_scores": 347,
+   "score_50_plus": 82,
+   "extrapolated": 190,
+   "grade_known": 403,
+   "distinct_scores": 349,
    "largest_tie": 6
   },
   "Madurai": {
@@ -275,19 +275,19 @@
   "Mayiladuthurai": {
    "count": 119,
    "by_conf": {
-    "A": 22,
+    "A": 21,
     "B": 60,
-    "C": 37
+    "C": 38
    },
    "by_class": {
     "primary": 28,
     "secondary": 66,
     "trunk": 25
    },
-   "score_50_plus": 30,
-   "extrapolated": 63,
+   "score_50_plus": 29,
+   "extrapolated": 62,
    "grade_known": 119,
-   "distinct_scores": 107,
+   "distinct_scores": 106,
    "largest_tie": 4
   },
   "Nagapattinam": {
@@ -507,21 +507,21 @@
    "largest_tie": 4
   },
   "Thiruvallur": {
-   "count": 286,
+   "count": 287,
    "by_conf": {
-    "A": 108,
-    "B": 99,
-    "C": 79
+    "A": 109,
+    "B": 98,
+    "C": 80
    },
    "by_class": {
-    "primary": 125,
-    "secondary": 145,
+    "primary": 127,
+    "secondary": 144,
     "trunk": 16
    },
    "score_50_plus": 50,
    "extrapolated": 147,
-   "grade_known": 284,
-   "distinct_scores": 252,
+   "grade_known": 285,
+   "distinct_scores": 254,
    "largest_tie": 7
   },
   "Thiruvarur": {
@@ -611,7 +611,7 @@
    "score_50_plus": 40,
    "extrapolated": 79,
    "grade_known": 146,
-   "distinct_scores": 138,
+   "distinct_scores": 139,
    "largest_tie": 2
   },
   "Tiruppur": {
